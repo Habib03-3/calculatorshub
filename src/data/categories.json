@@ -1,0 +1,77 @@
+[
+  {
+    "name": "Construction",
+    "slug": "construction",
+    "description": "Estimate building and landscape quantities, including paving materials, masonry units, lumber, insulation, roof geometry and basic beam behavior. Each tool states its units and the limits of its simplified model.",
+    "faqs": [
+      {
+        "q": "How should I measure a material quantity?",
+        "a": "Measure the actual project dimensions and use the units shown on each calculator. Irregular shapes, openings, slopes, and compaction may need separate sections or additional allowances."
+      },
+      {
+        "q": "Are construction calculator results engineering approvals?",
+        "a": "No. Quantity and geometry estimates do not establish structural capacity, code compliance, drainage performance, or site suitability."
+      }
+    ]
+  },
+  {
+    "name": "Math",
+    "slug": "math",
+    "description": "Solve algebra problems and number-theory tasks with tools that show the operations, intermediate steps and mathematical relationships behind each answer.",
+    "faqs": [
+      {
+        "q": "What happens when a pair of linear equations has no unique solution?",
+        "a": "The system is classified as either inconsistent (no solution) or dependent (infinitely many solutions), based on whether the equations describe parallel distinct lines or the same line."
+      },
+      {
+        "q": "Can I enter negative or decimal coefficients?",
+        "a": "Yes. The substitution and elimination tools accept positive, negative and decimal coefficients, including equations with a zero coefficient for one variable."
+      }
+    ]
+  },
+  {
+    "name": "Conversion",
+    "slug": "conversion",
+    "description": "Convert common measurement, color and power values with the relevant relationship shown alongside the result. Check whether a conversion is linear, logarithmic or dependent on a defined reference unit.",
+    "faqs": [
+      {
+        "q": "Are conversions exact?",
+        "a": "Defined unit relationships such as feet to inches or dBm to watts follow their mathematical conversion formula. Rounding affects only the displayed result."
+      },
+      {
+        "q": "Do I need to include units?",
+        "a": "Yes. Check the input and output units carefully, especially when comparing power, volume, or area values."
+      }
+    ]
+  },
+  {
+    "name": "Health",
+    "slug": "health",
+    "description": "Explore general exercise and body-measurement estimates for education. Results depend on the selected equation and measurement method and should not be treated as diagnosis or individualized medical advice.",
+    "faqs": [
+      {
+        "q": "Are health calculators medical advice?",
+        "a": "No. They provide educational estimates only and cannot diagnose, prescribe, or account for every individual factor."
+      },
+      {
+        "q": "Should I discuss results with a clinician?",
+        "a": "Yes, especially before changing exercise intensity or making health decisions based on an estimate."
+      }
+    ]
+  },
+  {
+    "name": "Food",
+    "slug": "food",
+    "description": "Use food-related planning estimates with clear assumptions and safety reminders. For thawing and handling, follow current government food-safety instructions rather than relying on a time estimate alone.",
+    "faqs": [
+      {
+        "q": "Are food planning estimates a food-safety guarantee?",
+        "a": "No. Follow current government food-safety guidance and use safe temperatures and handling practices."
+      },
+      {
+        "q": "Where can I find turkey thawing guidance?",
+        "a": "FoodSafety.gov provides recommended refrigerator and cold-water thawing times and safe handling instructions."
+      }
+    ]
+  }
+]

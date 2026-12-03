@@ -1,0 +1,13 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+---
+<BaseLayout title="Calculation Methodology | CalculatorsHub" description="How CalculatorsHub selects formulas, handles units, documents assumptions, and reviews calculator results.">
+  <section class="page-hero"><div class="container"><span class="eyebrow">HOW OUR TOOLS WORK</span><h1>Calculation Methodology</h1><p>We aim to make each calculator's inputs, formula, units, and limitations understandable.</p></div></section>
+  <section class="section"><div class="container narrow">
+    <h2>Formula selection</h2><p>Each calculator should use a method that matches the task described on its page. The formula and the variables used are displayed with the tool. Where more than one accepted method exists, the page should identify the selected method rather than imply that it is universal.</p>
+    <h2>Units and rounding</h2><p>Input labels identify the expected units. Conversions are performed explicitly in the calculation logic. Displayed results are rounded for readability; intermediate values may retain additional precision. Check source measurements and unit labels before using a result.</p>
+    <h2>Estimates and assumptions</h2><p>Material quantities, food planning times, health estimates, and engineering-related calculations may depend on assumptions. Those assumptions should be visible near the calculator result and in the page disclaimer. A simple calculator is not a substitute for a professional design, diagnosis, or site assessment.</p>
+    <h2>Corrections and feedback</h2><p>If you find a formula, unit, accessibility, or content issue, use the Contact Us page and include the calculator URL, the inputs used, and the result you believe is incorrect. We can investigate reproducible reports.</p>
+    <h2>Review status</h2><p>We do not claim independent professional review unless a named, appropriately qualified reviewer has actually completed it. Pages that need engineering, clinical, or food-safety review should remain clearly identified as estimates until that review is documented.</p>
+  </div></section>
+</BaseLayout>

@@ -1,0 +1,169 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import calculators from '../../data/calculators.json';
+import { site } from '../../lib/site';
+import { calculate } from '../../lib/calculations.js';
+import { getHiddenFieldKeys } from '../../lib/conditional-fields.js';
+
+export function getStaticPaths() {
+  return calculators.map(calculator => ({ params: { slug: calculator.slug }, props: { calculator } }));
+}
+
+const { calculator: c } = Astro.props;
+const canonical = `${site.url}/calculators/${c.slug}/`;
+const related = (c.relatedSlugs || []).map(slug => calculators.find(item => item.slug === slug)).filter(Boolean).slice(0, 4);
+const defaults = Object.fromEntries(c.inputs.map(input => [input.key, input.default]));
+let sample = null;
+try { sample = calculate(c, defaults); } catch { sample = null; }
+const hiddenDefaultKeys = getHiddenFieldKeys(c.profile, defaults);
+const sidebarDescription = typeof c.description === 'string' && c.description.trim()
+  ? c.description.trim()
+  : `This ${c.name.toLowerCase()} explains the inputs, calculation method, and assumptions used to produce an estimate.`;
+const inputSummary = c.inputs.filter(input => !hiddenDefaultKeys.has(input.key)).map(input => `${input.label}: ${input.default}${input.unit ? ` ${input.unit}` : ''}`).join('; ');
+const mistakes = {
+  asphalt: 'Using loose depth instead of the specified compacted thickness, entering density in the wrong units, or treating the estimate as a guaranteed delivery quantity.',
+  lumber: 'Confusing nominal lumber dimensions with actual surfaced dimensions, or mixing inches and feet in the board-foot formula.',
+  mortar: 'Ignoring the masonry unit size, wall thickness, or joint width; these change the estimated joint volume and product yield.',
+  insulation: 'Treating a package coverage figure as coverage for multiple layers, or assuming nominal R-value equals installed assembly performance.',
+  heart: 'Using an inaccurate resting heart rate or treating age-predicted heart rate as an individualized clinical measurement.',
+  glycemic: 'Entering net carbohydrates when the form asks for total carbohydrates, which would cause fiber to be subtracted twice.',
+  pool: 'Measuring the deck or coping instead of the inside water dimensions, or using maximum depth instead of the average shallow/deep water depth.',
+  drain: 'Counting the pipe as gravel, applying the waste allowance twice, or using static slope percentage as inches of drop.',
+  substitution: 'Solving for the wrong variable when its coefficient is zero, or failing to substitute the isolated expression into the other equation.',
+  elimination: 'Scaling only one term in an equation, adding instead of subtracting without checking signs, or forgetting to back-substitute.' ,
+  retaining_wall: 'Confusing the volume estimate with a structural design; drainage, soil pressure, reinforcement, and foundations are not evaluated.',
+  snow: 'Using a generic factor in place of locally adopted code values, or overlooking drift, unbalanced loading, rain-on-snow, and roof geometry.',
+  angle: 'Entering the saw setting instead of the included corner angle, or assuming an unequal-angle joint uses equal cuts.',
+  truss: 'Confusing geometric top-chord length with a structurally sized truss member; member capacity and web design are not calculated here.',
+  thaw: 'Thawing at room temperature, failing to change cold water every 30 minutes, or delaying cooking after cold-water thawing.',
+  fence: 'Using a post-spacing value as an exact span count without rounding up, or forgetting gates, corners, slope changes and terminal assemblies.',
+  pond: 'Using outside dimensions or maximum depth instead of inside water dimensions and usable average depth.',
+  rock: 'Selecting a density for a different aggregate gradation or entering depth in feet when the calculator expects inches.',
+  tank: 'Using outside tank dimensions or including headspace that is not filled with liquid.',
+  beam: 'Mixing pounds, feet, psi and inches without converting to the consistent unit system required by the deflection equation.',
+  beam_load: 'Entering a point load as though it were a uniform load per foot, or applying the simply supported uniform-load equation to a different support condition.',
+  blocks: 'Using nominal block module dimensions and then adding the mortar joint a second time, or forgetting openings and specialty units.',
+  board_batten: 'Entering clear spacing instead of on-center spacing, or forgetting that end offsets, openings and trim change the final layout.',
+  bodyfat: 'Using the wrong measurement protocol or entering waist, abdomen and hip measurements into the wrong equation set.',
+  brick: 'Entering a mortar joint larger than the brick face dimensions, or using outside wall area without subtracting large openings.',
+  construction_area: 'Entering depth in feet when the field expects inches, or applying a waste allowance that has already been included in the measured quantity.',
+  cost: 'Entering a total project price as a unit rate, or including waste in the rate and then applying the waste percentage again.',
+  dbm: 'Treating a negative dBm value as negative physical power, or rounding very small watt values to zero instead of retaining scientific notation.',
+  foil: 'Dropping a negative sign in one of the four products, or adding the outer and inner terms with the wrong signs.',
+  framing: 'Using clear stud spacing rather than on-center spacing, or forgetting extra studs around corners, openings and intersections.',
+  hex: 'Entering a CSS color name or RGB decimal triplet instead of a three- or six-digit hexadecimal color code.',
+  joist: 'Treating the reported layout count as a joist size recommendation; span capacity and code tables are not evaluated.',
+  million_lakh: 'Multiplying by 100 instead of 10, or interpreting lakh as a different numbering convention.',
+  number: 'Entering a decimal, negative value, zero or one; prime factorization here accepts integers from 2 through the supported maximum.',
+  posts: 'Using a frost depth from another locality or assuming the one-third-height rule overrides site-specific soil, wind and code requirements.',
+  radical: 'Entering a decimal or negative radicand, or assuming the simplified result must be an integer rather than a coefficient times a radical.',
+  roof_pitch: 'Mixing rise in feet with run in feet even though the rise field is in inches, or measuring run along the roof slope instead of horizontally.',
+  square_yards: 'Entering dimensions in inches or yards when the calculator expects feet, or dividing by 3 instead of 9 for square-foot conversion.',
+  stain: 'Using coverage for one coat but forgetting to enter the total number of coats, or omitting railings and steps from the measured surface area.',
+  stone_weight: 'Using particle/solid-rock density instead of bulk density that includes voids between pieces, or confusing cubic yards with short tons.',
+  synthetic: 'Entering coefficients from constant term to highest power, or omitting a zero coefficient for a missing polynomial term.',
+  wall_cover: 'Entering panel coverage as linear feet rather than square feet per unit, or counting openings inconsistently with the coverage figure.',
+  psi_gpm: 'Entering upstream supply pressure instead of pressure drop across the valve, or using a Cv value for a different valve or fluid.',
+};
+const mistake = mistakes[c.profile] || `For the ${c.name.toLowerCase()}, verify the selected inputs, unit conventions, and model assumptions before using the estimate.`;
+const crumbs = { '@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: [
+  { '@type': 'ListItem', position: 1, name: 'Home', item: site.url + '/' },
+  { '@type': 'ListItem', position: 2, name: c.category, item: site.url + `/categories/${c.categorySlug}/` },
+  { '@type': 'ListItem', position: 3, name: c.name, item: canonical }
+]};
+const pageSchema = { '@context': 'https://schema.org', '@type': 'WebPage', name: c.name, description: c.metaDescription, url: canonical, isPartOf: { '@type': 'WebSite', name: 'CalculatorsHub', url: site.url } };
+---
+<BaseLayout title={c.seoTitle} description={c.metaDescription} canonical={canonical}>
+  <script type="application/ld+json" set:html={JSON.stringify(pageSchema)} />
+  <script type="application/ld+json" set:html={JSON.stringify(crumbs)} />
+  <div class="container breadcrumb"><a href="/">Home</a><span>/</span><a href="/categories/">Categories</a><span>/</span><a href={`/categories/${c.categorySlug}/`}>{c.category}</a><span>/</span><span aria-current="page">{c.name}</span></div>
+  <section class="calculator-page-head"><div class="container"><span class="eyebrow">{c.category.toUpperCase()} CALCULATOR</span><h1>{c.name}</h1><p>{c.intro}</p></div></section>
+  <section class="container calculator-layout">
+    <div class="calculator-panel">
+      <div class="panel-heading"><div><span class="eyebrow">INTERACTIVE TOOL</span><h2>Enter your values</h2></div><span class="live-pill">Ready to calculate</span></div>
+      <form id="calc-form" data-profile={c.profile} data-keyword={c.keyword} novalidate>
+        <div class="input-grid">{c.inputs.map(input => <div class="field" data-field-key={input.key}><label for={`field-${input.key}`}>{input.label}{input.unit && <span class="unit">({input.unit})</span>}</label>{input.options ? <select id={`field-${input.key}`} name={input.key}>{input.options.map(option => <option value={option.value} selected={option.value === input.default}>{option.label}</option>)}</select> : <input id={`field-${input.key}`} name={input.key} type={['hex','coefficients'].includes(input.key) ? 'text' : 'number'} step="any" value={input.default} required={input.key !== 'hip'} />}</div>)}</div>
+        <div class="form-actions"><button class="button button-primary" type="submit">Calculate</button><button class="button button-secondary" type="reset">Reset</button></div>
+      </form>
+      <div id="calc-error" class="calc-error" role="alert" hidden></div>
+      <section id="calc-result" class="calc-result" aria-live="polite" hidden><span class="eyebrow">YOUR RESULT</span><h3 id="result-primary"></h3><dl id="result-details"></dl><button id="copy-result" class="button button-secondary" type="button" disabled>Copy result</button><span id="copy-status" class="copy-status" aria-live="polite"></span></section>
+      <div class="formula-box"><h3>Formula used</h3><p>{c.formula}</p></div>
+      <p class="muted small">Inputs are processed locally in your browser; this calculator does not require an account.</p>
+    </div>
+    <aside class="calculator-aside"><div class="aside-card"><h2>About this calculator</h2><p>{sidebarDescription}</p><h3>Before you calculate</h3><ul>{c.inputs.map(input => <li data-field-summary-key={input.key} hidden={hiddenDefaultKeys.has(input.key)}>{input.label}{input.unit ? ` (${input.unit})` : ''}</li>)}</ul></div><div class="aside-note"><strong>Important limitation</strong><p>{c.disclaimer}</p></div></aside>
+  </section>
+  <section class="section content-section"><div class="container narrow">
+    <h2>How to use the {c.name.toLowerCase()}</h2><ol>{c.steps.map(step => <li>{step}</li>)}</ol>
+    <h2>Inputs and measurement units</h2><p>Use the units shown beside each field. The current example starts with: {inputSummary}.</p>
+    <h2>Formula and calculation method</h2><p>{c.formula}</p><p>The calculation uses the entered values and displays key intermediate quantities with the result. Review the assumptions carefully; an omitted variable is not automatically accounted for.</p>
+    <h2>Worked example using the default inputs</h2>{sample ? <><p>{c.example}</p><p><strong>Calculated output:</strong> {sample.primary}.</p><ul>{sample.details.map(([label,value]) => <li><strong>{label}:</strong> {String(value)}</li>)}</ul></> : <p>{c.example}</p>}
+    <h2>Understanding your result</h2><p>{c.interpretation}</p>
+    <h2>Common input mistakes</h2><p>{mistake}</p>
+    <h2>Frequently asked questions</h2><div class="faq-list">{c.faqs.map(faq => <details><summary>{faq.q}</summary><p>{faq.a}</p></details>)}</div>
+    {c.profile === 'bodyfat' && <p class="source-note">Formula reference: <a href="https://www.nationalacademies.org/read/11511/chapter/7" rel="noopener noreferrer">National Academies review of DoD circumference-based body-fat equations</a>. This tool does not reproduce the Navy's official measurement and rounding workflow.</p>}
+    {c.profile === 'heart' && <p class="source-note">Maximum-heart-rate estimate reference: <a href="https://pubmed.ncbi.nlm.nih.gov/11153730/" rel="noopener noreferrer">Tanaka, Monahan and Seals (2001)</a>. The age equation describes a population estimate and does not predict an individual's exact maximum heart rate. The heart-rate-reserve calculation is explained by <a href="https://www.mayoclinic.org/healthy-lifestyle/fitness/in-depth/exercise-intensity/art-20046887" rel="noopener noreferrer">Mayo Clinic</a>.</p>}
+    {c.profile === 'glycemic' && <p class="source-note">Glycemic-load formula reference: <a href="https://glycemicindex.com/faqs/" rel="noopener noreferrer">University of Sydney Glycemic Index FAQ</a>. Results depend on the accuracy and preparation context of the entered GI and carbohydrate values.</p>}
+    {c.profile === 'thaw' && <p class="source-note">Food-safety guidance: <a href="https://www.foodsafety.gov/food-safety-charts/meat-poultry-charts" rel="noopener noreferrer">FoodSafety.gov turkey thawing guidance</a>. Keep refrigerator temperature at 40°F or below; change cold water every 30 minutes; cook immediately after cold-water thawing.</p>}
+    {c.profile === 'snow' && <p class="source-note">Reference context: <a href="https://www.iccsafe.org/wp-content/uploads/DemystifyingLoads_24IBC_ASCE7-22_EC-85122-Part1.pdf" rel="noopener noreferrer">ICC educational material on 2024 IBC / ASCE 7-22 snow loads</a>. Obtain site-specific ground snow load from the <a href="https://ascehazardtool.org/" rel="noopener noreferrer">ASCE Hazard Tool</a> and verify all applicable provisions in the adopted standard.</p>}
+    <h2>Disclaimer</h2><p>{c.disclaimer}</p>
+  </div></section>
+  {related.length > 0 && <section class="section section-soft"><div class="container"><div class="section-heading"><div><span class="eyebrow">RELATED TOOLS</span><h2>Calculators related to {c.name.toLowerCase()}</h2></div><a class="text-link" href={`/categories/${c.categorySlug}/`}>View {c.category.toLowerCase()} category →</a></div><div class="calculator-grid">{related.map(calculator => <a class="calculator-card" href={`/calculators/${calculator.slug}/`}><span class="card-category">{calculator.category}</span><h3>{calculator.name}</h3><p>{calculator.description}</p><span class="card-link">Open calculator →</span></a>)}</div></div></section>}
+  <script>
+    import { calculate } from '../../lib/calculations.js';
+    import { getHiddenFieldKeys } from '../../lib/conditional-fields.js';
+    const form = document.querySelector('#calc-form');
+    const error = document.querySelector('#calc-error');
+    const result = document.querySelector('#calc-result');
+    const primary = document.querySelector('#result-primary');
+    const details = document.querySelector('#result-details');
+    const copy = document.querySelector('#copy-result');
+    const copyStatus = document.querySelector('#copy-status');
+    let copyText = '';
+    function syncConditionalFields() {
+      const values = Object.fromEntries(new FormData(form).entries());
+      const hiddenKeys = getHiddenFieldKeys(form?.dataset.profile, values);
+      form?.querySelectorAll('[data-field-key]').forEach(wrapper => {
+        const input = wrapper.querySelector('input, select');
+        const hide = hiddenKeys.has(wrapper.dataset.fieldKey);
+        wrapper.hidden = hide;
+        if (input) {
+          input.disabled = hide;
+          input.required = !hide && (input.name !== 'hip' || (form.dataset.profile === 'bodyfat' && values.equation === 'women'));
+        }
+      });
+      document.querySelectorAll('[data-field-summary-key]').forEach(item => {
+        item.hidden = hiddenKeys.has(item.dataset.fieldSummaryKey);
+      });
+    }
+    function invalidateResult() {
+      result.hidden = true;
+      error.hidden = true;
+      copyText = '';
+      if (copy) copy.disabled = true;
+      if (copyStatus) copyStatus.textContent = '';
+    }
+    function run(event, scroll = true) {
+      event?.preventDefault(); error.hidden = true;
+      try {
+        const values = Object.fromEntries(new FormData(form).entries());
+        const output = calculate({ profile: form.dataset.profile, keyword: form.dataset.keyword }, values);
+        primary.textContent = output.primary; details.replaceChildren();
+        output.details.forEach(([label, value]) => { const dt = document.createElement('dt'); const dd = document.createElement('dd'); dt.textContent = label; dd.textContent = String(value); details.append(dt, dd); });
+        copyText = `${form.dataset.keyword}: ${output.primary}\n` + output.details.map(item => item.join(': ')).join('\n');
+        result.hidden = false; if (copy) copy.disabled = false; if (scroll) result.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+      } catch (exception) { error.textContent = exception.message || 'Please check your inputs.'; error.hidden = false; result.hidden = true; copyText = ''; if (copy) copy.disabled = true; }
+    }
+    form?.addEventListener('submit', run);
+    form?.addEventListener('input', invalidateResult);
+    form?.addEventListener('change', () => { syncConditionalFields(); invalidateResult(); });
+    syncConditionalFields();
+    form?.addEventListener('reset', () => {
+      result.hidden = true; error.hidden = true; copyStatus.textContent = ''; copyText = ''; if (copy) copy.disabled = true;
+      // The reset event fires before the browser restores default control values.
+      // Run after the reset algorithm, before the next paint, so visibility matches those defaults.
+      requestAnimationFrame(() => syncConditionalFields());
+    });
+    copy?.addEventListener('click', async () => { try { await navigator.clipboard.writeText(copyText); copyStatus.textContent = 'Copied to clipboard.'; } catch { copyStatus.textContent = 'Copy is unavailable in this browser.'; } });
+    run(null, false);
+  </script>
+</BaseLayout>

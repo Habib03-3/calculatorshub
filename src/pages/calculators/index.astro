@@ -1,0 +1,4 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro'; import CalculatorCard from '../../components/CalculatorCard.astro'; import calculators from '../../data/calculators.json'; import Search from '../../components/Search.astro';
+---
+<BaseLayout title="All Calculators | CalculatorsHub" description="Browse all 50 free online calculators across construction, math, conversion, health, and food topics."><section class="page-hero"><div class="container"><span class="eyebrow">THE CALCULATOR DIRECTORY</span><h1>All Calculators</h1><p>Explore the full collection of practical tools and transparent calculation methods.</p><Search /></div></section><section class="section"><div class="container"><p class="results-count">{calculators.length} calculators available</p><div class="calculator-grid">{calculators.map(calculator=><CalculatorCard calculator={calculator}/>)}</div></div></section></BaseLayout>
