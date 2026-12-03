@@ -1,9 +1,9 @@
 # CalculatorsHub
 
-Astro static website for CalculatorsHub, targeting a US English audience and deployed on Cloudflare Pages. The original keyword workbook is preserved as `keyword-research-source.xlsx`; all 50 calculator records and their SEO research fields are imported into `src/data/calculators.json`. Search volume, KD, CPC, competitive density, intent, SERP features, priority tier, and source batch are kept in project data and are not rendered on public pages.
+Astro 5 static website for CalculatorsHub, targeting a US English audience and deployed on Cloudflare Workers Static Assets. The original keyword workbook is preserved as `keyword-research-source.xlsx`; all 50 calculator records and their SEO research fields are imported into `src/data/calculators.json`. Search volume, KD, CPC, competitive density, intent, SERP features, priority tier, and source batch are kept in project data and are not rendered on public pages.
 
 ## Requirements
-- Node.js 22 (recommended for Cloudflare Pages)
+- Node.js 22 or newer (required)
 - npm
 
 ## Local development
@@ -21,24 +21,28 @@ npm run preview
 
 `npm test` uses Node's built-in test runner. The test suite covers all 50 default calculator executions and independent regression cases for the corrected calculation methods. Astro dependencies must be installed before a production build.
 
-## Cloudflare Pages
-1. Push this folder to a Git repository.
-2. Create a Cloudflare Pages project and connect the repository.
-3. Framework preset: Astro (or configure manually).
-4. Build command: `npm run build`.
-5. Build output directory: `dist`.
-6. Set Node.js version to 22.
-7. Set `SITE_URL` to the canonical production origin, for example `https://calculatorshub.com`.
-8. Keep `PUBLIC_ALLOW_INDEXING=false` in all preview and testing environments.
+## Cloudflare Workers Static Assets deployment
 
-The project uses Astro static output and requires no Worker adapter, database, or backend for calculator execution. `wrangler.toml` declares `dist` as the Pages output directory.
+This project uses a Cloudflare Worker to serve the built static site and handle the contact API. It does **not** use the Cloudflare Pages adapter.
+
+1. Install dependencies with `npm install` (Node.js 22+).
+2. Build the static site with `npm run build`.
+3. In the Cloudflare dashboard, create or select the `calculatorshub` Worker.
+4. Set the Worker build/deploy command to `npx wrangler deploy` (or deploy from a local environment with Wrangler).
+5. Add the Worker secret `RESEND_API_KEY` using `npx wrangler secret put RESEND_API_KEY`.
+6. Add Worker variable `ALLOWED_ORIGIN` to the exact production origin after the custom domain is attached, for example `https://calcultorshub.online`.
+7. Keep `RESEND_FROM` unset for Resend's test sender (`CalculatorsHub <onboarding@resend.dev>`). For production delivery, verify a sending domain in Resend and set `RESEND_FROM` to an address on that verified domain.
+8. Configure the custom domain in Cloudflare only after its DNS records and domain ownership are verified. Then set the build environment variable `SITE_URL` to the verified canonical origin and rebuild.
+9. Keep `PUBLIC_ALLOW_INDEXING=false` until production QA is complete. Enable it only in the production build after all release checks pass.
+
+The Worker intercepts `/api/contact` and forwards all other requests to the `ASSETS` binding. `/api/*` is configured to run through the Worker first. The `CONTACT_LIMITER` binding is configured for five requests per IP per 60 seconds.
 
 ## Indexing and noindex testing mode
 The default is deliberately `noindex, nofollow` on all HTML pages. `robots.txt` allows crawling during this phase so search engines can fetch HTML and discover the robots meta directive. The testing sitemap returns an empty URL set rather than advertising noindex pages.
 
 When the production site is ready to be indexed:
 1. Complete formula, content, accessibility, and browser QA.
-2. In the **Production** Cloudflare Pages environment only, set `PUBLIC_ALLOW_INDEXING=true` and `SITE_URL` to the canonical production domain.
+2. In the **Production Worker build environment** only, set `PUBLIC_ALLOW_INDEXING=true` and `SITE_URL` to the verified canonical production domain.
 3. Keep `PUBLIC_ALLOW_INDEXING=false` for Preview deployments and branch builds.
 4. Deploy a new production build.
 5. Confirm the HTML source contains `robots` and `googlebot` values of `index, follow`.
@@ -48,7 +52,10 @@ When the production site is ready to be indexed:
 Do not enable indexing on preview deployments. If the production environment variable is missing or not exactly `true`, global noindex remains active.
 
 ## Contact form
-Set `PUBLIC_CONTACT_EMAIL` to a monitored team mailbox to enable the contact form. The form opens the visitor’s configured email application with the message prefilled; it does not submit or store messages on the website. If the variable is blank, the page clearly explains that no contact mailbox is configured.
+
+The contact form posts JSON to `/api/contact`; it does not use `mailto:` and does not expose the Resend API key to the browser. The Worker validates the request origin, content type, required fields, email format, and field lengths; silently discards honeypot submissions; applies the Cloudflare rate-limit binding; and sends plain-text email through Resend to `habibwebdeveloper3@gmail.com`.
+
+For local or preview deployments, add `RESEND_API_KEY` as a Worker secret. The default sender is Resend's test sender `onboarding@resend.dev`; Resend's test sender is limited to the account's authorized test recipient. To deliver to the production inbox, verify a domain in Resend and set the Worker variable `RESEND_FROM` to an address on that verified domain. Never commit the API key to the repository or expose it as a `PUBLIC_` variable.
 
 ## Calculation scope and important limitations
 - Calculation logic is centralized in `src/lib/calculations.js`.
@@ -99,7 +106,7 @@ Current measured results in this environment:
 - `package-lock.json`: not generated. Do not use a fabricated lockfile; generate it with a network-enabled install.
 - `npm run build`: failed to start because Astro is not installed (`astro: not found`, exit code 127).
 - Browser QA: not completed; Playwright/Puppeteer are absent and Chromium headless attempts timed out before returning a DOM.
-- Cloudflare Pages deployment: not tested.
+- Cloudflare Workers deployment: not tested.
 
 The project is **not yet approved for production deployment or indexing**. Keep `PUBLIC_ALLOW_INDEXING=false` until a clean install, lockfile, successful build, actual desktop/mobile browser QA, and Cloudflare preview have all passed.
 
@@ -118,3 +125,12 @@ Those reports retain their historical counts for traceability. They are not curr
 See [`FINAL-PRODUCTION-AUDIT.md`](./FINAL-PRODUCTION-AUDIT.md), [`FORMULA-REVIEW.md`](./FORMULA-REVIEW.md), [`TEST-RESULTS.md`](./TEST-RESULTS.md), [`CHANGELOG-PHASE5.md`](./CHANGELOG-PHASE5.md), and [`PHASE5-ISSUE-CHECKLIST.md`](./PHASE5-ISSUE-CHECKLIST.md). Phase 5 fixes the duplicate calculator intro, clarifies the Miter Angle default, broadens supported snow factor ranges, adds health input guards, improves selected contrast/focus colors, and raises the automated test count to **65 passing tests**.
 
 **Release verdict: NOT APPROVED — RELEASE BLOCKERS REMAIN.** npm registry DNS failure prevented a valid package-lock, `npm ci`, and Astro build. Browser route QA, Lighthouse, full WCAG 2.2 AA, viewport rendering and Cloudflare preview remain unverified. Keep `PUBLIC_ALLOW_INDEXING=false`.
+
+
+## Phase 5 implementation updates
+
+- Contact form now submits to the Cloudflare Worker route `/api/contact` and uses Resend server-side.
+- `wrangler.jsonc` configures Workers Static Assets, the `ASSETS` binding, `/api/*` worker-first routing, and a per-IP contact rate limiter. The obsolete Pages `wrangler.toml` was removed to avoid conflicting deployment targets.
+- Navigation now has one Categories dropdown (with the original category links) and a Blog link. `/blog/` is a noindex Coming Soon page and is deliberately excluded from the sitemap.
+- Production canonical host is controlled by `SITE_URL`. Do not set it to `https://calcultorshub.online` until Cloudflare custom-domain ownership/DNS and HTTPS have been verified. The current repository fallback remains unchanged until that verification.
+- Added Worker endpoint regression tests in `tests/contact-worker.test.js`.

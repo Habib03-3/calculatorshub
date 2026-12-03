@@ -1,31 +1,57 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
-const contactEmail = import.meta.env.PUBLIC_CONTACT_EMAIL || '';
 ---
 <BaseLayout title="Contact Us | CalculatorsHub" description="Contact CalculatorsHub with feedback, questions, or calculator corrections.">
   <section class="page-hero"><div class="container"><span class="eyebrow">WE'RE LISTENING</span><h1>Contact Us</h1><p>Send feedback, report a possible calculation issue, or suggest a tool.</p></div></section>
   <section class="section"><div class="container narrow">
-    {contactEmail ? <>
-      <p>Use this form to prepare an email to the CalculatorsHub team. Your email application will open; the website does not upload or store the message.</p>
-      <form class="contact-form" id="contact-form" data-recipient={contactEmail}>
-        <label for="contact-name">Name<input id="contact-name" name="name" autocomplete="name" required maxlength="120" /></label>
-        <label for="contact-email">Email<input id="contact-email" name="email" type="email" autocomplete="email" required maxlength="254" /></label>
-        <label for="contact-subject">Subject<input id="contact-subject" name="subject" required maxlength="160" /></label>
-        <label for="contact-message">Message<textarea id="contact-message" name="message" rows="6" required maxlength="5000"></textarea></label>
-        <button class="button button-primary" type="submit">Open email application</button>
-        <p class="muted small" id="contact-status" aria-live="polite"></p>
-      </form>
-      <script is:inline>
-        const contactForm = document.querySelector('#contact-form');
-        contactForm?.addEventListener('submit', event => {
-          event.preventDefault();
-          if (!contactForm.reportValidity()) return;
-          const data = new FormData(contactForm);
-          const subject = encodeURIComponent(String(data.get('subject') || 'CalculatorsHub feedback'));
-          const body = encodeURIComponent(`Name: ${data.get('name')}\nEmail: ${data.get('email')}\n\n${data.get('message')}`);
-          window.location.href = `mailto:${contactForm.dataset.recipient || ''}?subject=${subject}&body=${body}`;
-        });
-      </script>
-    </> : <div class="notice"><strong>Contact email is not configured yet.</strong><p>Set <code>PUBLIC_CONTACT_EMAIL</code> in the site environment to enable the email form. The form will open the visitor’s email application and will not send or store messages through this website.</p></div>}
+    <p>Complete the form below and we’ll send your message securely.</p>
+    <form class="contact-form" id="contact-form">
+      <label for="contact-name">Name<input id="contact-name" name="name" autocomplete="name" required maxlength="120" /></label>
+      <label for="contact-email">Email<input id="contact-email" name="email" type="email" autocomplete="email" required maxlength="254" /></label>
+      <label for="contact-subject">Subject<input id="contact-subject" name="subject" required maxlength="160" /></label>
+      <label for="contact-message">Message<textarea id="contact-message" name="message" rows="6" required maxlength="5000"></textarea></label>
+      <div class="contact-honeypot" aria-hidden="true"><label for="contact-website">Leave this field empty<input id="contact-website" name="website" tabindex="-1" autocomplete="off" /></label></div>
+      <button class="button button-primary" id="contact-submit" type="submit">Send message</button>
+      <p class="muted small" id="contact-status" role="status" aria-live="polite"></p>
+    </form>
+    <script is:inline>
+      const contactForm = document.querySelector('#contact-form');
+      const contactStatus = document.querySelector('#contact-status');
+      const contactSubmit = document.querySelector('#contact-submit');
+      contactForm?.addEventListener('submit', async (event) => {
+        event.preventDefault();
+        if (!contactForm.reportValidity()) return;
+        const formData = new FormData(contactForm);
+        const payload = {
+          name: String(formData.get('name') || '').trim(),
+          email: String(formData.get('email') || '').trim(),
+          subject: String(formData.get('subject') || '').trim(),
+          message: String(formData.get('message') || '').trim(),
+          website: String(formData.get('website') || '')
+        };
+        contactSubmit.disabled = true;
+        contactSubmit.textContent = 'Sending…';
+        contactStatus.textContent = 'Sending your message. Please wait.';
+        contactStatus.dataset.state = 'loading';
+        try {
+          const response = await fetch('/api/contact', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
+            body: JSON.stringify(payload)
+          });
+          const result = await response.json().catch(() => ({}));
+          if (!response.ok) throw new Error(result.error || 'Your message could not be sent. Please try again.');
+          contactForm.reset();
+          contactStatus.textContent = 'Thanks! Your message has been sent successfully.';
+          contactStatus.dataset.state = 'success';
+        } catch (error) {
+          contactStatus.textContent = error instanceof Error ? error.message : 'Something went wrong. Please try again.';
+          contactStatus.dataset.state = 'error';
+        } finally {
+          contactSubmit.disabled = false;
+          contactSubmit.textContent = 'Send message';
+        }
+      });
+    </script>
   </div></section>
 </BaseLayout>

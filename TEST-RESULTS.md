@@ -110,3 +110,13 @@ Built HTML, generated sitemap, canonical output, JSON-LD validity after Astro co
 ## Cloudflare
 
 `wrangler.toml` points Cloudflare Pages to `./dist`; Astro is configured for static output. No preview deployment or live deployment was run. Cloudflare compatibility is source-config reviewed only, not deployment-verified.
+
+
+## Updated GitHub main ZIP implementation verification
+
+- Automated tests after contact Worker, navigation, and Blog changes: **76 passed, 0 failed** (`npm test`).
+- Worker syntax check: passed (`node --check src/worker.js`).
+- `wrangler.jsonc` JSON syntax: passed.
+- Original calculator dataset remains 50 records; existing calculator routes/data were not rewritten.
+- Astro production build: **not verified**. `npm run build` could not run because Astro CLI is not installed in this environment (`astro: Permission denied`). Run `npm install` in a network-enabled environment, then `npm run build`.
+- Cloudflare deployment, DNS/custom-domain ownership, Resend key, and actual email delivery are not verified from this ZIP-only workflow.

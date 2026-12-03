@@ -4,6 +4,7 @@ import { site } from '../lib/site';
 
 export function GET() {
   // A testing deployment should not advertise a sitemap of noindex URLs.
+  // /blog/ is intentionally excluded while its page is marked noindex, follow.
   const paths = site.allowIndexing
     ? ['/', '/calculators/', '/categories/', '/about/', '/contact/', '/privacy/', '/terms/', '/disclaimer/', '/methodology/', ...categories.map(c => `/categories/${c.slug}/`), ...calculators.map(c => `/calculators/${c.slug}/`)]
     : [];

@@ -69,3 +69,14 @@ Full suite: **65 passed, 0 failed**.
 - `npm run build` could not run because Astro was not installed (`astro: not found`).
 - No `dist` build output, browser route QA, Lighthouse scores, full WCAG 2.2 AA verification, viewport visual testing or Cloudflare preview/deployment is claimed.
 - Professional structural and clinical sign-off remains required for real-world design/health decisions.
+
+
+## GitHub main ZIP follow-up
+
+- Replaced the `mailto:` contact interaction with a same-origin `/api/contact` Worker endpoint and Resend server-side email submission.
+- Added request validation, same-origin enforcement, honeypot handling, safe error responses, and a Cloudflare rate-limit binding.
+- Replaced the extra top-level Categories navigation link with Blog while preserving the Categories dropdown and all category routes.
+- Added `/blog/` Coming Soon page with `noindex, follow`; kept it out of the sitemap.
+- Configured Cloudflare Workers Static Assets in `wrangler.jsonc`; removed the legacy Pages `wrangler.toml`.
+- Added contact Worker regression tests and `.env.example`.
+- Latest automated result: 76 passed, 0 failed. Astro build and live deployment remain pending.
