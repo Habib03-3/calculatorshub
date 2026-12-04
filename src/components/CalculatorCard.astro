@@ -1,4 +1,4 @@
 ---
 const { calculator } = Astro.props;
 ---
-<a class="calculator-card" href={`/calculators/${calculator.slug}/`}><span class="card-icon" aria-hidden="true">{calculator.category === 'Construction' ? '⌂' : calculator.category === 'Math' ? '∑' : calculator.category === 'Health' ? '♡' : calculator.category === 'Food' ? '♨' : '⇄'}</span><span class="card-category">{calculator.category}</span><h3>{calculator.name}</h3><p>{calculator.description}</p><span class="card-link">Open calculator <span aria-hidden="true">→</span></span></a>
+<a class="calculator-card" data-cat={calculator.categorySlug} href={`/calculators/${calculator.slug}/`}><span class="card-icon" aria-hidden="true">{calculator.category === 'Construction' ? '⌂' : calculator.category === 'Math' ? '∑' : calculator.category === 'Health' ? '♡' : calculator.category === 'Food' ? '♨' : '⇄'}</span><span class="card-category">{calculator.category}</span><h3>{calculator.name}</h3><p>{calculator.description}</p><span class="card-link">Open calculator <span aria-hidden="true">→</span></span></a>
