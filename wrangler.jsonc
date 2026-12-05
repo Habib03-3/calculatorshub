@@ -32,7 +32,7 @@
     {
       "binding": "CMS_DB",
       "database_name": "calculatorshub-cms-preview",
-      "database_id": "REPLACE_WITH_D1_DATABASE_ID",
+      "database_id": "0fcd839d-6ed7-4ef5-8dcb-0c7aefb0b046",
       "migrations_dir": "migrations"
     }
   ],
