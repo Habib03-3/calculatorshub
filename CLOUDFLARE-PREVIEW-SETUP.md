@@ -72,7 +72,7 @@ After the local build succeeds and the Wrangler resource names/IDs have been rev
 npx wrangler deploy
 ```
 
-Confirm the deployment target is exactly `calculatorshub-cms-preview`. Do not add a production custom domain.
+Confirm the Cloudflare Workers Builds target matches the `name` in `wrangler.jsonc` (`calculatorshub` for the current repository build). The D1 database and R2 bucket configured here are still the isolated preview resources. Do not attach a production custom domain or change these bindings to production resources during preview testing.
 
 ## 7. Create the first admin
 
