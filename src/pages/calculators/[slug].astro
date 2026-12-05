@@ -86,7 +86,7 @@ const pageSchema = { '@context': 'https://schema.org', '@type': 'WebPage', name:
         <div class="form-actions"><button class="button button-primary" type="submit">Calculate</button><button class="button button-secondary" type="reset">Reset</button></div>
       </form>
       <div id="calc-error" class="calc-error" role="alert" hidden></div>
-      <section id="calc-result" class="calc-result" aria-live="polite" hidden><span class="eyebrow">YOUR RESULT</span><h3 id="result-primary"></h3><dl id="result-details"></dl><button id="copy-result" class="button button-secondary" type="button" disabled>Copy result</button><span id="copy-status" class="copy-status" aria-live="polite"></span></section>
+      <section id="calc-result" class="calc-result" aria-live="polite" hidden><span class="eyebrow">YOUR RESULT</span><h3 id="result-primary"></h3><dl id="result-details"></dl><div class="result-actions"><button id="copy-result" class="button button-secondary" type="button" disabled>Copy result</button><button id="download-pdf" class="button button-primary" type="button">Download PDF</button><button id="share-result" class="button button-secondary" type="button">Share Result</button><span id="copy-status" class="copy-status" aria-live="polite"></span><span id="share-status" class="copy-status" role="status" aria-live="polite"></span></div></section>
       <div class="formula-box"><h3>Formula used</h3><p>{c.formula}</p></div>
       <p class="muted small">Inputs are processed locally in your browser; this calculator does not require an account.</p>
     </div>
@@ -165,5 +165,9 @@ const pageSchema = { '@context': 'https://schema.org', '@type': 'WebPage', name:
     });
     copy?.addEventListener('click', async () => { try { await navigator.clipboard.writeText(copyText); copyStatus.textContent = 'Copied to clipboard.'; } catch { copyStatus.textContent = 'Copy is unavailable in this browser.'; } });
     run(null, false);
+  </script>
+  <script>
+    import { initResultActions } from '../../lib/result-actions.js';
+    initResultActions();
   </script>
 </BaseLayout>
