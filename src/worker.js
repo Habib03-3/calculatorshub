@@ -1,3 +1,4 @@
+import { handleCms, applyCmsToAsset, publishScheduledContent } from '../cms/worker.js';
 const RESEND_ENDPOINT = 'https://api.resend.com/emails';
 const DESTINATION_EMAIL = 'habibwebdeveloper3@gmail.com';
 const TEST_SENDER = 'CalculatorsHub <onboarding@resend.dev>';
@@ -108,9 +109,17 @@ async function handleContact(request, env) {
 }
 
 export default {
+  async scheduled(controller, env, ctx) {
+    ctx.waitUntil(publishScheduledContent(env).then(async result => {
+      if (env.CMS_DB) await env.CMS_DB.prepare('INSERT INTO activity_logs(id,admin_id,action,target,details) VALUES(lower(hex(randomblob(12))),NULL,?,?,?)').bind('scheduled_publish','system',JSON.stringify(result)).run();
+    }));
+  },
   async fetch(request, env) {
     const url = new URL(request.url);
+    const cmsResponse = await handleCms(request, env);
+    if (cmsResponse) return cmsResponse;
     if (url.pathname === '/api/contact') return handleContact(request, env);
-    return env.ASSETS.fetch(request);
+    const assetResponse = await env.ASSETS.fetch(request);
+    return applyCmsToAsset(request, env, assetResponse);
   }
 };

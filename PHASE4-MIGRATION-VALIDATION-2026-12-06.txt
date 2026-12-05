@@ -1,0 +1,10 @@
+(node:12651) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+0001_cms.sql: PASS
+0002_cms_completion.sql: PASS
+0003_editorial_workflows.sql: PASS
+0004_media_checksum.sql: PASS
+0005_calculator_category_assignments.sql: PASS
+foreign_key_violations: 0
+category_count: 5
+calculator_category_assignments: 50

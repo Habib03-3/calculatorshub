@@ -134,3 +134,20 @@ See [`FINAL-PRODUCTION-AUDIT.md`](./FINAL-PRODUCTION-AUDIT.md), [`FORMULA-REVIEW
 - Navigation now has one Categories dropdown (with the original category links) and a Blog link. `/blog/` is a noindex Coming Soon page and is deliberately excluded from the sitemap.
 - Production canonical host is controlled by `SITE_URL`. Do not set it to `https://calcultorshub.online` until Cloudflare custom-domain ownership/DNS and HTTPS have been verified. The current repository fallback remains unchanged until that verification.
 - Added Worker endpoint regression tests in `tests/contact-worker.test.js`.
+
+
+## Custom CMS integration
+
+See [`CMS-IMPLEMENTATION.md`](./CMS-IMPLEMENTATION.md) for the added `/admin/` CMS foundation, Cloudflare D1/R2 setup, security notes, implemented scope and remaining features. The CMS is not yet a complete WordPress-equivalent system; production deployment requires the documented setup and verification.
+
+See [`CMS-TEST-REPORT.md`](./CMS-TEST-REPORT.md) for the actual integration verification results and release blockers.
+
+## CMS continuation — 2026-12-05
+
+The CMS development project now includes blog publishing, user/role administration, additive CMS backup/restore, header/footer content slots, advanced page SEO controls, robots/sitemap controls, R2 media editing/replacement/deletion, redirect activation, and activity logs. See:
+
+- [`CMS-IMPLEMENTATION.md`](./CMS-IMPLEMENTATION.md) — architecture, implemented features, limitations and preview deployment instructions.
+- [`CMS-SECURITY-AUDIT.md`](./CMS-SECURITY-AUDIT.md) — source-level controls and unverified risks.
+- [`DEPLOYMENT-READINESS-REPORT.md`](./DEPLOYMENT-READINESS-REPORT.md) — current preservation comparison, tests and release verdict.
+
+Latest local test result: **84 passed, 0 failed**. Both CMS SQL migrations were executed against in-memory SQLite, and CMS Worker/admin JavaScript syntax checks passed. `npm ci` did not complete because dependency retrieval timed out in this environment, so `npm run build` remains blocked (`astro: not found`). Cloudflare preview and production deployment have not been run. **Do not deploy to production yet.**
