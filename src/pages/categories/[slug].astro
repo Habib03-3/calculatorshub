@@ -8,17 +8,18 @@ export function getStaticPaths(){return categories.map(category=>({params:{slug:
 const {category}=Astro.props;
 const items=calculators.filter(c=>c.categorySlug===category.slug);
 const canonical=`${site.url}/categories/${category.slug}/`;
+const metaDescription=`Browse ${items.length} free ${category.name.toLowerCase()} calculators with formulas, units and limitations explained.`;
 const crumbs={'@context':'https://schema.org','@type':'BreadcrumbList','itemListElement':[
  {'@type':'ListItem',position:1,name:'Home',item:site.url+'/'},
  {'@type':'ListItem',position:2,name:'Categories',item:site.url+'/categories/'},
  {'@type':'ListItem',position:3,name:category.name,item:canonical}
 ]};
 ---
-<BaseLayout title={`${category.name} Calculators | CalcucalculatorsHubs`} description={`${category.description} Browse ${items.length} ${category.name.toLowerCase()} calculators.`} canonical={canonical}>
+<BaseLayout title={`${category.name} Calculators | CalcucalculatorsHubs`} description={metaDescription} canonical={canonical}>
   <script type="application/ld+json" set:html={JSON.stringify(crumbs)} />
   <section class="page-hero"><div class="container"><span class="eyebrow">CALCULATOR CATEGORY</span><h1>{category.name} Calculators</h1><p>{category.description}</p><p class="muted">Browse {items.length} calculators in this category.</p></div></section>
   <section class="section"><div class="container"><div class="calculator-grid">{items.map(calculator=><CalculatorCard calculator={calculator}/>)}</div>
-    <section class="content-section"><h2>About {category.name.toLowerCase()} calculations</h2><p>{category.description} Each tool shows the required inputs, calculation method, result units, and relevant limitations. Choose the calculator that matches the problem you are trying to solve and check its assumptions before using the result.</p>
+    <section class="content-section"><h2>What these {category.name.toLowerCase()} calculators cover</h2><p>{category.intro}</p><h2>Choosing the right calculator</h2><p>{category.guide}</p><p class="inline-links">Related tools: {category.links.map((link, index) => <><a href={`/calculators/${link[1]}/`}>{link[0]}</a>{index < category.links.length - 1 ? ' · ' : ''}</>)}</p>
     <h2>Frequently asked questions</h2><div class="faq-list">{category.faqs.map(f=><details><summary>{f.q}</summary><p>{f.a}</p></details>)}</div></section>
     <div class="category-related"><h2>Explore other categories</h2><div class="inline-links">{categories.filter(c=>c.slug!==category.slug).map(c=><a href={`/categories/${c.slug}/`}>{c.name}</a>)}</div></div>
   </div></section>

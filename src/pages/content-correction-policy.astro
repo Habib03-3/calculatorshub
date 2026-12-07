@@ -1,0 +1,47 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { site } from '../lib/site';
+const canonical = `${site.url}/content-correction-policy/`;
+---
+<BaseLayout
+  title="Content Correction Policy | CalculatorsHub"
+  description="Find out how to report a possible calculator, formula, unit, rounding or content error on CalculatorsHub."
+  canonical={canonical}
+>
+  <section class="page-hero">
+    <div class="container">
+      <span class="eyebrow">FEEDBACK AND ACCURACY</span>
+      <h1>Content Correction Policy</h1>
+      <p>How to report a possible error in a calculator or on a CalculatorsHub page.</p>
+    </div>
+  </section>
+  <section class="section">
+    <div class="container narrow legal-copy">
+      <h2>Reporting a possible error</h2>
+      <p>If you notice a possible issue with a calculator or other website content, please send the details through our <a class="text-link" href="/contact/">Contact Us page</a>.</p>
+      <p>To help explain the issue, include as many of the following details as you can:</p>
+      <ul>
+        <li>The URL of the calculator or page.</li>
+        <li>The input values and units you entered.</li>
+        <li>The result displayed by the calculator.</li>
+        <li>The result you expected and, where available, the formula, reference or evidence supporting your concern.</li>
+        <li>A brief description of the suspected issue, such as a formula, unit, rounding, wording, accessibility or broken-link problem.</li>
+      </ul>
+      <p>Please do not include sensitive personal, financial or medical information in a correction report.</p>
+
+      <h2>Assessment of reports</h2>
+      <p>Reports should include enough information to identify and understand the issue. A reported calculation can depend on the inputs, units, selected method and assumptions shown on the relevant page. Providing reproducible input values and supporting information helps explain the concern.</p>
+      <p>A reported issue is not necessarily an error. Formula or result concerns need to be considered in the context of the calculator's stated method, assumptions and limitations. Where an error is identified, the relevant content or calculation may be corrected.</p>
+
+      <h2>Corrections and updates</h2>
+      <p>Corrections may involve a calculator formula, input label, unit, rounding behaviour, explanation or other page content. The appropriate change depends on the issue identified. This policy does not promise a particular response time, resolution time or public correction log.</p>
+      <p>Automated tests and internal formula notes may support technical checks, but they do not establish that every calculation has been independently reviewed or certified by a qualified specialist.</p>
+
+      <h2>Contact</h2>
+      <p>Submit a correction report using the <a class="text-link" href="/contact/">CalculatorsHub Contact Us page</a>. Please include the page URL and the details described above so the issue can be understood.</p>
+
+      <h2>Related information</h2>
+      <p>For information about how calculator content and methods are presented, read our <a class="text-link" href="/editorial-policy/">Editorial Policy</a> and <a class="text-link" href="/methodology/">Calculation Methodology</a>.</p>
+    </div>
+  </section>
+</BaseLayout>

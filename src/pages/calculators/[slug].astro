@@ -72,9 +72,11 @@ const crumbs = { '@context': 'https://schema.org', '@type': 'BreadcrumbList', it
   { '@type': 'ListItem', position: 3, name: c.name, item: canonical }
 ]};
 const pageSchema = { '@context': 'https://schema.org', '@type': 'WebPage', name: c.name, description: c.metaDescription, url: canonical, isPartOf: { '@type': 'WebSite', name: 'CalcucalculatorsHubs', url: site.url } };
+const appSchema = { '@context': 'https://schema.org', '@type': 'WebApplication', name: c.name, description: c.metaDescription, url: canonical, applicationCategory: 'UtilitiesApplication', operatingSystem: 'Any (web browser)', inLanguage: 'en-US', isAccessibleForFree: true, offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' } };
 ---
 <BaseLayout title={c.seoTitle} description={c.metaDescription} canonical={canonical}>
   <script type="application/ld+json" set:html={JSON.stringify(pageSchema)} />
+  <script type="application/ld+json" set:html={JSON.stringify(appSchema)} />
   <script type="application/ld+json" set:html={JSON.stringify(crumbs)} />
   <div class="container breadcrumb"><a href="/">Home</a><span>/</span><a href="/categories/">Categories</a><span>/</span><a href={`/categories/${c.categorySlug}/`}>{c.category}</a><span>/</span><span aria-current="page">{c.name}</span></div>
   <section class="calculator-page-head"><div class="container"><span class="eyebrow">{c.category.toUpperCase()} CALCULATOR</span><h1>{c.name}</h1><p>{c.intro}</p></div></section>
@@ -94,7 +96,7 @@ const pageSchema = { '@context': 'https://schema.org', '@type': 'WebPage', name:
   </section>
   <section class="section content-section"><div class="container narrow">
     <h2>How to use the {c.name.toLowerCase()}</h2><ol>{c.steps.map(step => <li>{step}</li>)}</ol>
-    <h2>Inputs and measurement units</h2><p>Use the units shown beside each field. The current example starts with: {inputSummary}.</p>
+    <h2>Inputs and measurement units</h2><p class="unit-guidance"><strong>Unit system:</strong> This calculator uses the units shown beside each input. It does not detect your location or automatically convert entered values. Convert measurements before calculating and check the displayed result units.</p><p>Use the units shown beside each field. The current example starts with: {inputSummary}.</p>
     <h2>Formula and calculation method</h2><p>{c.formula}</p><p>The calculation uses the entered values and displays key intermediate quantities with the result. Review the assumptions carefully; an omitted variable is not automatically accounted for.</p>
     <h2>Worked example using the default inputs</h2>{sample ? <><p>{c.example}</p><p><strong>Calculated output:</strong> {sample.primary}.</p><ul>{sample.details.map(([label,value]) => <li><strong>{label}:</strong> {String(value)}</li>)}</ul></> : <p>{c.example}</p>}
     <h2>Understanding your result</h2><p>{c.interpretation}</p>

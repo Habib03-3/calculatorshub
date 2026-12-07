@@ -113,7 +113,7 @@ test('public indexing is enabled and sitemap advertises the canonical public URL
   assert.match(layout, /'index, follow'/);
   assert.doesNotMatch(layout, /noindex|nofollow/i);
   assert.ok(robots.includes('Allow: /') && robots.includes('Sitemap:'));
-  assert.match(sitemap, /'\/blog\/'/);
+  assert.doesNotMatch(sitemap, /'\/blog\/'/);
   assert.match(sitemap, /calculators\.map/);
   assert.match(sitemap, /categories\.map/);
 });

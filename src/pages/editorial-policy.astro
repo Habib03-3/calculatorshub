@@ -1,0 +1,46 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { site } from '../lib/site';
+const canonical = `${site.url}/editorial-policy/`;
+---
+<BaseLayout
+  title="Editorial Policy | CalculatorsHub"
+  description="Learn who publishes CalculatorsHub, how calculator content presents methods and assumptions, and how editorial questions can be raised."
+  canonical={canonical}
+>
+  <section class="page-hero">
+    <div class="container">
+      <span class="eyebrow">OUR PUBLISHING APPROACH</span>
+      <h1>Editorial Policy</h1>
+      <p>How CalculatorsHub presents calculator information, methods, assumptions and limitations.</p>
+    </div>
+  </section>
+  <section class="section">
+    <div class="container narrow legal-copy">
+      <h2>Purpose</h2>
+      <p>CalculatorsHub publishes online calculator tools and explanatory material intended to make calculation methods, inputs, units and limitations easier to understand. The website currently provides calculators across construction, mathematics, conversion, health and food topics.</p>
+
+      <h2>Publisher and editorial responsibility</h2>
+      <p><strong>Owner and Publisher:</strong> Habib Ullah</p>
+      <p><strong>Editorial Team:</strong> Habib Ullah</p>
+      <p>Habib Ullah is responsible for the publication of content on CalculatorsHub. No additional editorial team members or independent expert reviewers are represented by this policy.</p>
+
+      <h2>Content and calculation information</h2>
+      <p>Calculator pages are designed to explain the purpose of a tool and identify the inputs, units, calculation method or key assumptions relevant to its result. Where a page provides an example or describes limitations, that information should be read alongside the calculator output.</p>
+      <p>The presence of a formula description, example, automated test or internal formula note does not mean that every calculator has received an independent professional review or certification.</p>
+
+      <h2>Sources, methods and assumptions</h2>
+      <p>Where a formula or method has a relevant source, the page should identify that source where available. Some results also depend on variable assumptions, such as product yields, material densities, local requirements or individual circumstances. These assumptions can affect the result and should be considered before relying on an estimate.</p>
+      <p>Where an authoritative source or specialist basis has not been established, CalculatorsHub does not represent the calculation as independently verified.</p>
+
+      <h2>Estimates and specialist topics</h2>
+      <p>Construction, structural, health and food-related calculations may have limitations or depend on conditions that a general online tool cannot assess. Calculator outputs are for general informational purposes and are not professional engineering approval, a medical diagnosis, or a food-safety guarantee. Seek appropriate professional guidance for decisions where safety, health, regulations or specialist judgment are involved.</p>
+
+      <h2>Corrections and editorial questions</h2>
+      <p>Visitors can report a possible error or raise an editorial question through the <a class="text-link" href="/contact/">Contact Us page</a>. For information about reporting a suspected error, see the <a class="text-link" href="/content-correction-policy/">Content Correction Policy</a>.</p>
+
+      <h2>Related information</h2>
+      <p>Read our <a class="text-link" href="/methodology/">Calculation Methodology</a> for information about formulas, units and assumptions, and our <a class="text-link" href="/disclaimer/">Disclaimer</a> for the limitations of using calculator results.</p>
+    </div>
+  </section>
+</BaseLayout>

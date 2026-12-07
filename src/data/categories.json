@@ -2,7 +2,7 @@
   {
     "name": "Construction",
     "slug": "construction",
-    "description": "Estimate building and landscape quantities, including paving materials, masonry units, lumber, insulation, roof geometry and basic beam behavior. Each tool states its units and the limits of its simplified model.",
+    "description": "Estimate construction materials, project quantities, roof geometry, drainage and simplified structural behaviour.",
     "faqs": [
       {
         "q": "How should I measure a material quantity?",
@@ -12,12 +12,32 @@
         "q": "Are construction calculator results engineering approvals?",
         "a": "No. Quantity and geometry estimates do not establish structural capacity, code compliance, drainage performance, or site suitability."
       }
+    ],
+    "intro": "This category groups quantity takeoffs and geometry tools for paving, masonry, landscaping, roofing, framing, drainage and basic beam calculations. Most material estimators need measured dimensions and, where relevant, a product-specific coverage, density or yield value.",
+    "guide": "Choose a material calculator when you know the area, dimensions and layer depth; choose a geometry tool for lengths, volumes or roof shapes; and treat beam, snow-load and retaining-wall outputs as simplified estimates rather than engineered designs.",
+    "links": [
+      [
+        "Asphalt Calculator",
+        "asphalt-calculator"
+      ],
+      [
+        "Concrete Block Calculator",
+        "concrete-block-calculator"
+      ],
+      [
+        "French Drain Calculator",
+        "french-drain-calculator"
+      ],
+      [
+        "Beam Deflection Calculator",
+        "beam-deflection-calculator"
+      ]
     ]
   },
   {
     "name": "Math",
     "slug": "math",
-    "description": "Solve algebra problems and number-theory tasks with tools that show the operations, intermediate steps and mathematical relationships behind each answer.",
+    "description": "Work through algebra, polynomial operations, radicals and integer factorization with step-by-step mathematical tools.",
     "faqs": [
       {
         "q": "What happens when a pair of linear equations has no unique solution?",
@@ -27,12 +47,32 @@
         "q": "Can I enter negative or decimal coefficients?",
         "a": "Yes. The substitution and elimination tools accept positive, negative and decimal coefficients, including equations with a zero coefficient for one variable."
       }
+    ],
+    "intro": "These tools cover several common school and general-math tasks: expanding expressions, simplifying radicals, factoring integers, dividing polynomials and solving pairs of linear equations.",
+    "guide": "Choose the equation solver that matches your method: substitution isolates a variable first, while elimination combines equations to cancel a variable. Use synthetic division for suitable polynomial division, and check whether the input format asks for coefficients in descending powers.",
+    "links": [
+      [
+        "Substitution Method Calculator",
+        "substitution-method-calculator"
+      ],
+      [
+        "Elimination Method Calculator",
+        "elimination-method-calculator"
+      ],
+      [
+        "Synthetic Division Calculator",
+        "synthetic-division-calculator"
+      ],
+      [
+        "Simplifying Radicals Calculator",
+        "simplifying-radicals-calculator"
+      ]
     ]
   },
   {
     "name": "Conversion",
     "slug": "conversion",
-    "description": "Convert common measurement, color and power values with the relevant relationship shown alongside the result. Check whether a conversion is linear, logarithmic or dependent on a defined reference unit.",
+    "description": "Convert measurement, colour and power values, including logarithmic and parameter-dependent calculations.",
     "faqs": [
       {
         "q": "Are conversions exact?",
@@ -42,12 +82,32 @@
         "q": "Do I need to include units?",
         "a": "Yes. Check the input and output units carefully, especially when comparing power, volume, or area values."
       }
+    ],
+    "intro": "The conversion tools cover different kinds of relationships: decimal place-value conversion, colour-code translation, power conversion and a control-valve flow estimate. They are not all simple scale conversions.",
+    "guide": "For dBm to watts, remember that the relationship is logarithmic. The PSI-to-GPM tool also needs valve and fluid parameters, so pressure alone is not enough to determine flow. Check the stated input and output units before comparing values.",
+    "links": [
+      [
+        "dBm to Watts Calculator",
+        "dbm-to-watts"
+      ],
+      [
+        "PSI to GPM Calculator",
+        "psi-to-gpm"
+      ],
+      [
+        "Hex to RGB",
+        "hex-to-rgb"
+      ],
+      [
+        "Million to Lakh",
+        "million-to-lakh"
+      ]
     ]
   },
   {
     "name": "Health",
     "slug": "health",
-    "description": "Explore general exercise and body-measurement estimates for education. Results depend on the selected equation and measurement method and should not be treated as diagnosis or individualized medical advice.",
+    "description": "Explore educational estimates for heart-rate training zones, body-fat measurements and glycemic load.",
     "faqs": [
       {
         "q": "Are health calculators medical advice?",
@@ -57,12 +117,28 @@
         "q": "Should I discuss results with a clinician?",
         "a": "Yes, especially before changing exercise intensity or making health decisions based on an estimate."
       }
+    ],
+    "intro": "The health category contains three different estimation tools: heart-rate zones, circumference-based body-fat percentage and glycemic load. Each depends on a specific equation and correctly measured or entered values.",
+    "guide": "Read the method and measurement instructions before entering values. Heart-rate estimates vary by individual, body-fat estimates depend on the selected circumference equation and measurement technique, and glycemic-load results depend on the carbohydrate amount used. These tools do not diagnose or provide individualized medical advice.",
+    "links": [
+      [
+        "Heart Rate Zone Calculator",
+        "heart-rate-zone-calculator"
+      ],
+      [
+        "Navy Body Fat Calculator",
+        "navy-body-fat-calculator"
+      ],
+      [
+        "Glycemic Load Calculator",
+        "glycemic-load-calculator"
+      ]
     ]
   },
   {
     "name": "Food",
     "slug": "food",
-    "description": "Use food-related planning estimates with clear assumptions and safety reminders. For thawing and handling, follow current government food-safety instructions rather than relying on a time estimate alone.",
+    "description": "Estimate turkey thawing time using refrigerator or cold-water planning methods, alongside food-safety reminders.",
     "faqs": [
       {
         "q": "Are food planning estimates a food-safety guarantee?",
@@ -72,6 +148,14 @@
         "q": "Where can I find turkey thawing guidance?",
         "a": "FoodSafety.gov provides recommended refrigerator and cold-water thawing times and safe handling instructions."
       }
+    ],
+    "intro": "This category currently contains a turkey thawing-time estimator. Select the thawing method and enter the turkey weight to get a planning estimate for the method described by the tool.",
+    "guide": "A time estimate is not a food-safety check. Follow current food-safety instructions for safe temperatures, cold-water changes and cooking after thawing; do not thaw poultry at room temperature.",
+    "links": [
+      [
+        "Turkey Thawing Calculator",
+        "turkey-thawing-calculator"
+      ]
     ]
   }
 ]

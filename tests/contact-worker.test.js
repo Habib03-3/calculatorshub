@@ -106,12 +106,12 @@ test('navigation replaces the duplicate Categories link with Blog and keeps the 
   assert.equal((layout.match(/>Categories</g) || []).length, 1);
 });
 
-test('public blog index is indexable and included in the sitemap paths', async () => {
+test('empty blog index is noindex and excluded from sitemap paths', async () => {
   const fs = await import('node:fs');
   const blog = fs.readFileSync(new URL('../src/pages/blog/index.astro', import.meta.url), 'utf8');
   const sitemap = fs.readFileSync(new URL('../src/pages/sitemap.xml.ts', import.meta.url), 'utf8');
-  assert.doesNotMatch(blog, /noindex|nofollow/i);
-  assert.match(sitemap, /'\/blog\/'/);
+  assert.match(blog, /robots="noindex, follow"/);
+  assert.doesNotMatch(sitemap, /'\/blog\/'/);
 });
 
 test('contact form uses the Worker API and contains no mailto fallback', async () => {

@@ -5,7 +5,8 @@ import { site } from '../lib/site';
 export function GET() {
   const paths = [
     '/', '/calculators/', '/categories/', '/about/', '/contact/',
-    '/privacy/', '/terms/', '/disclaimer/', '/methodology/', '/blog/',
+    '/privacy/', '/terms/', '/disclaimer/', '/methodology/',
+    '/editorial-policy/', '/content-correction-policy/',
     ...categories.map(category => `/categories/${category.slug}/`),
     ...calculators.map(calculator => `/calculators/${calculator.slug}/`)
   ];
