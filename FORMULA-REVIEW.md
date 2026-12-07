@@ -1,7 +1,7 @@
 # FORMULA-REVIEW.md
 
-**Project:** CalculatorsHub  | **Phase:** 5  | **Review date:** 2026-12-03
-**Source archive:** `CalculatorsHub-Phase4.1-Final(2).zip` (SHA-256 `f6be12abdb9473a4d6f70092d31f936120b0c3ea6a83c643c0af505a8ccea126`)
+**Project:** CalcucalculatorsHubs  | **Phase:** 5  | **Review date:** 2026-12-03
+**Source archive:** `CalcucalculatorsHubs-Phase4.1-Final(2).zip` (SHA-256 `f6be12abdb9473a4d6f70092d31f936120b0c3ea6a83c643c0af505a8ccea126`)
 
 ## Review scope and status
 

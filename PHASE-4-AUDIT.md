@@ -1,9 +1,9 @@
 > **Historical report notice:** This is the pre-remediation Phase 4 independent audit snapshot. Its findings describe the project before Phase 4 remediation; use PHASE-4.1-FINAL-AUDIT.md for current status.
 
-# CalculatorsHub — Phase 4 Audit & Implementation Report
+# CalcucalculatorsHubs — Phase 4 Audit & Implementation Report
 
 **Audit date:** 2026-12-03  
-**Project basis:** `CalculatorsHub-Phase3-Updated.zip` supplied in this conversation  
+**Project basis:** `CalcucalculatorsHubs-Phase3-Updated.zip` supplied in this conversation  
 **Target:** United States / English (US)  
 **Framework / hosting:** Astro static output / Cloudflare Pages  
 **Status:** Phase 4 targeted fixes implemented; production acceptance remains incomplete.

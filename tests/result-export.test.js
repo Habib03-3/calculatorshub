@@ -8,7 +8,7 @@ const sample = {
   primary: '4.5675 short tons of asphalt',
   details: [['Paved area', '240 sq ft']],
   formula: 'Volume = length × width × thickness.',
-  url: 'https://calculatorshub.com/calculators/asphalt-calculator/',
+  url: 'https://calcucalculatorshubs.online/calculators/asphalt-calculator/',
   date: 'December 4, 2026'
 };
 const asText = bytes => Buffer.from(bytes).toString('latin1');
@@ -42,7 +42,7 @@ test('unsupported characters degrade safely and parentheses are escaped', () => 
 
 test('share text carries calculator name, inputs and result', () => {
   const text = buildShareText(sample);
-  assert.match(text, /^Asphalt Calculator - CalculatorsHub/);
+  assert.match(text, /^Asphalt Calculator - CalcucalculatorsHubs/);
   assert.match(text, /Result: 4\.5675 short tons of asphalt/);
   assert.match(text, /- Paved length \(ft\): 20/);
 });

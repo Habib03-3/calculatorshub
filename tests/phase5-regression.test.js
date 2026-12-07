@@ -103,15 +103,19 @@ test('50-record SEO metadata, categories, slugs and related links remain consist
   for (const metric of ['volumeUS','competitiveDensity','cpcUSD','priorityTier']) assert.doesNotMatch(calculatorPage, new RegExp(metric));
 });
 
-test('indexing stays disabled by default and sitemap is suppressed during QA', () => {
-  const env = fs.readFileSync(new URL('../.env.example', import.meta.url), 'utf8');
+test('public indexing is enabled and sitemap advertises the canonical public URLs', () => {
   const site = fs.readFileSync(new URL('../src/lib/site.ts', import.meta.url), 'utf8');
   const robots = fs.readFileSync(new URL('../src/pages/robots.txt.ts', import.meta.url), 'utf8');
   const sitemap = fs.readFileSync(new URL('../src/pages/sitemap.xml.ts', import.meta.url), 'utf8');
-  assert.match(env, /PUBLIC_ALLOW_INDEXING=false/);
-  assert.match(site, /PUBLIC_ALLOW_INDEXING === 'true'/);
-  assert.match(robots, /noindex/);
-  assert.match(sitemap, /site\.allowIndexing[\s\S]*\? \[/);
+  const layout = fs.readFileSync(new URL('../src/layouts/BaseLayout.astro', import.meta.url), 'utf8');
+  assert.match(site, /https:\/\/calcucalculatorshubs\.online/);
+  assert.match(site, /allowIndexing: true/);
+  assert.match(layout, /'index, follow'/);
+  assert.doesNotMatch(layout, /noindex|nofollow/i);
+  assert.ok(robots.includes('Allow: /') && robots.includes('Sitemap:'));
+  assert.match(sitemap, /'\/blog\/'/);
+  assert.match(sitemap, /calculators\.map/);
+  assert.match(sitemap, /categories\.map/);
 });
 
 test('site templates provide skip navigation, labeled search/forms and live result/error regions', () => {

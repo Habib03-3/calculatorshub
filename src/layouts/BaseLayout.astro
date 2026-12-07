@@ -1,14 +1,15 @@
 ---
 import '../styles/global.css';
 import { site } from '../lib/site';
-const { title = 'CalculatorsHub | Free Online Calculators', description = 'Practical online calculators with transparent formulas and clear explanations.', canonical = site.url + Astro.url.pathname, robots: robotsOverride } = Astro.props;
-const robots = robotsOverride || (site.allowIndexing ? 'index, follow' : 'noindex, nofollow');
+const { title = 'CalcucalculatorsHubs | Free Online Calculators', description = 'Practical online calculators with transparent formulas and clear explanations.', canonical = site.url + Astro.url.pathname, robots: robotsOverride } = Astro.props;
+const robots = robotsOverride || 'index, follow';
 ---
 <!doctype html>
 <html lang="en-US">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="google-site-verification" content="FrjaznQM8yDPpIpp1CUa-kxyJC4MCtkFLmYpLIWCQZs" />
     <meta name="robots" content={robots} />
     <meta name="googlebot" content={robots} />
     <title>{title}</title>
@@ -16,26 +17,30 @@ const robots = robotsOverride || (site.allowIndexing ? 'index, follow' : 'noinde
     <link rel="canonical" href={canonical} />
     <meta property="og:type" content="website" />
     <meta property="og:locale" content="en_US" />
-    <meta property="og:site_name" content="CalculatorsHub" />
+    <meta property="og:site_name" content="CalcucalculatorsHubs" />
     <meta property="og:title" content={title} />
     <meta property="og:description" content={description} />
     <meta property="og:url" content={canonical} />
-    <meta property="og:image" content={site.url + '/assets/calculatorshub-logo.webp'} />
-    <meta property="og:image:alt" content="CalculatorsHub online calculator tools" />
+    <meta property="og:image" content={site.url + '/assets/calcucalculatorshubs-logo.webp'} />
+    <meta property="og:image:alt" content="CalcucalculatorsHubs online calculator tools" />
     <meta name="twitter:card" content="summary_large_image" />
-    <meta name="twitter:site" content="@CalculatorsHub" />
+    
     <meta name="twitter:title" content={title} />
     <meta name="twitter:description" content={description} />
-    <meta name="twitter:image" content={site.url + '/assets/calculatorshub-logo.webp'} />
-    <meta name="twitter:image:alt" content="CalculatorsHub online calculator tools" />
+    <meta name="twitter:image" content={site.url + '/assets/calcucalculatorshubs-logo.webp'} />
+    <meta name="twitter:image:alt" content="CalcucalculatorsHubs online calculator tools" />
     <meta name="theme-color" content="#ffffff" />
-    <link rel="icon" type="image/png" href="/assets/calculatorshub-logo-small.png" />
+    <link rel="icon" href="/favicon.ico" sizes="any" />
+    <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png" />
+    <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png" />
+    <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
+    <link rel="manifest" href="/site.webmanifest" />
   </head>
   <body>
     <a class="skip-link" href="#main">Skip to content</a>
     <header class="site-header">
       <div class="container header-inner">
-        <a class="brand" href="/" aria-label="CalculatorsHub home"><img src="/assets/calculatorshub-logo.webp" alt="CalculatorsHub logo" width="190" height="110" decoding="async" fetchpriority="high" /></a>
+        <a class="brand" href="/" aria-label="CalcucalculatorsHubs home"><img src="/assets/calcucalculatorshubs-logo.webp" alt="CalcucalculatorsHubs logo" width="190" height="107" decoding="async" fetchpriority="high" /></a>
         <button class="menu-toggle" aria-expanded="false" aria-controls="main-nav">Menu</button>
         <nav id="main-nav" class="main-nav" aria-label="Main navigation">
           <a href="/">Home</a><a href="/calculators/">All Calculators</a><a href="/blog/">Blog</a>
@@ -45,7 +50,7 @@ const robots = robotsOverride || (site.allowIndexing ? 'index, follow' : 'noinde
       </div>
     </header>
     <main id="main"><slot /></main>
-    <footer class="site-footer"><div class="container footer-grid"><div><a href="/" class="footer-brand">CalculatorsHub</a><p>Clear calculations. Practical answers.</p><p class="muted">Tools and estimates are provided for informational purposes.</p></div><div><h2>Explore</h2><a href="/calculators/">All Calculators</a><a href="/categories/construction/">Construction</a><a href="/categories/math/">Math</a><a href="/categories/conversion/">Conversion</a><a href="/categories/health/">Health</a><a href="/categories/food/">Food</a></div><div><h2>Company</h2><a href="/about/">About Us</a><a href="/contact/">Contact Us</a><a href="/privacy/">Privacy Policy</a><a href="/terms/">Terms</a><a href="/disclaimer/">Disclaimer</a><a href="/methodology/">Calculation Methodology</a></div></div><div class="container footer-bottom">© {new Date().getFullYear()} CalculatorsHub. All rights reserved.</div></footer>
+    <footer class="site-footer"><div class="container footer-grid"><div><a href="/" class="footer-brand">CalcucalculatorsHubs</a><p>Clear calculations. Practical answers.</p><p class="muted">Tools and estimates are provided for informational purposes.</p></div><div><h2>Explore</h2><a href="/calculators/">All Calculators</a><a href="/categories/construction/">Construction</a><a href="/categories/math/">Math</a><a href="/categories/conversion/">Conversion</a><a href="/categories/health/">Health</a><a href="/categories/food/">Food</a></div><div><h2>Company</h2><a href="/about/">About Us</a><a href="/contact/">Contact Us</a><a href="/privacy/">Privacy Policy</a><a href="/terms/">Terms</a><a href="/disclaimer/">Disclaimer</a><a href="/methodology/">Calculation Methodology</a></div></div><div class="container footer-bottom">© {new Date().getFullYear()} CalcucalculatorsHubs. All rights reserved.</div></footer>
     <script is:inline>
       const menu=document.querySelector('.menu-toggle'); const nav=document.querySelector('#main-nav');
       menu?.addEventListener('click',()=>{const open=menu.getAttribute('aria-expanded')==='true';menu.setAttribute('aria-expanded',String(!open));nav?.classList.toggle('is-open',!open)});

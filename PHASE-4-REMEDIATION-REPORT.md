@@ -1,9 +1,9 @@
 > **Historical report notice:** This is the Phase 4 remediation snapshot. Its 49-test count is historical for that revision, not the current Phase 4.1 result. The current suite reports 55 passed, 0 failed; see PHASE-4.1-FINAL-AUDIT.md for the complete latest audit.
 
-# CalculatorsHub Phase 4 — Remediation Report
+# CalcucalculatorsHubs Phase 4 — Remediation Report
 
 **Date:** 2026-12-03  
-**Base:** `CalculatorsHub-Phase4-Updated.zip`  
+**Base:** `CalcucalculatorsHubs-Phase4-Updated.zip`  
 **Scope:** Applied code/content remediations to a separate extracted working copy. The original uploaded ZIP was not modified.
 
 ## Executive result
@@ -68,8 +68,8 @@ The independent audit identified 23 issues. This remediation addresses **20 issu
 - `src/layouts/BaseLayout.astro`
 - `src/pages/index.astro`
 - `public/_headers`
-- `public/assets/calculatorshub-logo.webp`
-- `public/assets/calculatorshub-logo-small.png`
+- `public/assets/calcucalculatorshubs-logo.webp`
+- `public/assets/calcucalculatorshubs-logo-small.png`
 - Removed unused `public/assets/calculatorshub-logo.png`
 - `tests/calculations.test.js`
 - `package.json`

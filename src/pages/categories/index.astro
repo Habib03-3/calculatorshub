@@ -4,7 +4,7 @@ import CalculatorCard from '../../components/CalculatorCard.astro';
 import categories from '../../data/categories.json';
 import calculators from '../../data/calculators.json';
 ---
-<BaseLayout title="Calculator Categories | CalculatorsHub" description="Browse construction, math, conversion, health, and food calculator categories.">
+<BaseLayout title="Calculator Categories | CalcucalculatorsHubs" description="Browse construction, math, conversion, health, and food calculator categories.">
   <section class="page-hero"><div class="container"><span class="eyebrow">EXPLORE BY TOPIC</span><h1>Calculator Categories</h1><p>Choose a subject to find tools grouped by the type of problem they help solve.</p></div></section>
   <section class="section"><div class="container">{categories.map(category => <section class="category-group"><h2><a href={`/categories/${category.slug}/`}>{category.name} calculators</a></h2><p>{category.description}</p><div class="calculator-grid">{calculators.filter(c => c.categorySlug === category.slug).map(calculator => <CalculatorCard calculator={calculator}/>)}</div></section>)}</div></section>
 </BaseLayout>

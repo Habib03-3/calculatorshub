@@ -1,8 +1,8 @@
 # Phase 5 Issue Checklist
 
 **Audit date:** 2026-12-03  
-**Primary Phase 5 source:** `CalculatorsHub-Phase4.1-Final(2).zip`  
-**Supplementary comparison archive:** `CalculatorsHub-Phase4-Updated(2).zip`
+**Primary Phase 5 source:** `CalcucalculatorsHubs-Phase4.1-Final(2).zip`  
+**Supplementary comparison archive:** `CalcucalculatorsHubs-Phase4-Updated(2).zip`
 
 | ID | Work item | Status | Evidence / notes |
 |---|---|---|---|
@@ -25,7 +25,7 @@
 | P5-17 | Responsive viewport tests at requested widths | NOT VERIFIED | CSS breakpoints inspected; no rendered browser tests at 320–1920 px. |
 | P5-18 | Cloudflare Pages build/preview/deployment | NOT VERIFIED | Static Astro + `dist` Pages config inspected; no successful build, preview or deployment. |
 | P5-19 | Correct report provenance | PASS | Phase 5 reports identify the exact inspected `(2)` source archive and SHA-256; earlier reports remain explicitly historical. |
-| P5-20 | Generate final ZIP and verify archive integrity | PASS | Final archive `CalculatorsHub-Phase5-Final-Production-Ready.zip` created without `node_modules`, `dist`, secrets or old ZIPs; `unzip -t` verified. |
+| P5-20 | Generate final ZIP and verify archive integrity | PASS | Final archive `CalcucalculatorsHubs-Phase5-Final-Production-Ready.zip` created without `node_modules`, `dist`, secrets or old ZIPs; `unzip -t` verified. |
 
 ## Release decision
 

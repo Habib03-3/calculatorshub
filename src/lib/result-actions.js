@@ -93,7 +93,7 @@ export function initResultActions() {
     const data = readResult();
     if (!data) return say('Calculate a result first.');
     const text = buildShareText(data);
-    const payload = { title: `${data.name} - CalculatorsHub`, text, url: data.url };
+    const payload = { title: `${data.name} - CalcucalculatorsHubs`, text, url: data.url };
     if (typeof navigator.share === 'function' && (typeof navigator.canShare !== 'function' || navigator.canShare(payload))) {
       try {
         await navigator.share(payload);

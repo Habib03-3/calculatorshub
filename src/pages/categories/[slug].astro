@@ -14,7 +14,7 @@ const crumbs={'@context':'https://schema.org','@type':'BreadcrumbList','itemList
  {'@type':'ListItem',position:3,name:category.name,item:canonical}
 ]};
 ---
-<BaseLayout title={`${category.name} Calculators | CalculatorsHub`} description={`${category.description} Browse ${items.length} ${category.name.toLowerCase()} calculators.`} canonical={canonical}>
+<BaseLayout title={`${category.name} Calculators | CalcucalculatorsHubs`} description={`${category.description} Browse ${items.length} ${category.name.toLowerCase()} calculators.`} canonical={canonical}>
   <script type="application/ld+json" set:html={JSON.stringify(crumbs)} />
   <section class="page-hero"><div class="container"><span class="eyebrow">CALCULATOR CATEGORY</span><h1>{category.name} Calculators</h1><p>{category.description}</p><p class="muted">Browse {items.length} calculators in this category.</p></div></section>
   <section class="section"><div class="container"><div class="calculator-grid">{items.map(calculator=><CalculatorCard calculator={calculator}/>)}</div>

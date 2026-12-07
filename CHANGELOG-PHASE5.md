@@ -1,7 +1,7 @@
 # CHANGELOG-PHASE5.md
 
 **Date:** 2026-12-03  
-**Phase 5 source:** `CalculatorsHub-Phase4.1-Final(2).zip`
+**Phase 5 source:** `CalcucalculatorsHubs-Phase4.1-Final(2).zip`
 
 ## Files changed
 

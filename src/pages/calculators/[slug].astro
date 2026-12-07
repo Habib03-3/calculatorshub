@@ -71,7 +71,7 @@ const crumbs = { '@context': 'https://schema.org', '@type': 'BreadcrumbList', it
   { '@type': 'ListItem', position: 2, name: c.category, item: site.url + `/categories/${c.categorySlug}/` },
   { '@type': 'ListItem', position: 3, name: c.name, item: canonical }
 ]};
-const pageSchema = { '@context': 'https://schema.org', '@type': 'WebPage', name: c.name, description: c.metaDescription, url: canonical, isPartOf: { '@type': 'WebSite', name: 'CalculatorsHub', url: site.url } };
+const pageSchema = { '@context': 'https://schema.org', '@type': 'WebPage', name: c.name, description: c.metaDescription, url: canonical, isPartOf: { '@type': 'WebSite', name: 'CalcucalculatorsHubs', url: site.url } };
 ---
 <BaseLayout title={c.seoTitle} description={c.metaDescription} canonical={canonical}>
   <script type="application/ld+json" set:html={JSON.stringify(pageSchema)} />

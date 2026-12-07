@@ -2,10 +2,10 @@
 
 > **Historical report:** This file records Phase 3 implementation. Phase 4 adds conditional reset synchronization and content-quality changes; current test/build status is in [PHASE-4-AUDIT.md](./PHASE-4-AUDIT.md).
 
-# CalculatorsHub — Phase 3 Audit & Implementation Report
+# CalcucalculatorsHubs — Phase 3 Audit & Implementation Report
 
 **Audit date:** 2026-12-03  
-**Project:** Existing Astro.js project from `CalculatorsHub-Phase2-Improved.zip`  
+**Project:** Existing Astro.js project from `CalcucalculatorsHubs-Phase2-Improved.zip`  
 **Audience:** United States / English (US)  
 **Deployment target:** Cloudflare Pages  
 **Status:** Targeted Phase 3 corrections implemented; full Phase 3 acceptance is **not yet complete**. The site is not certified production-ready.
@@ -151,7 +151,7 @@ The following parts of the master brief are not fully completed and must not be 
 
 1. Use Node.js 22 and run `npm install`, `npm test`, and `npm run build` in an environment with npm registry access.
 2. Set the Cloudflare Pages build command to `npm run build` and output directory to `dist`.
-3. Set `SITE_URL` to the final canonical origin (currently configured for `https://calculatorshub.com` unless deployment configuration is intentionally changed).
+3. Set `SITE_URL` to the final canonical origin (currently configured for `https://calcucalculatorshubs.online` unless deployment configuration is intentionally changed).
 4. Keep `PUBLIC_ALLOW_INDEXING=false` for all preview/testing builds. Verify `noindex, nofollow` and an empty `/sitemap.xml` on the deployed preview.
 5. Only after all remaining formula, content, accessibility, security, and browser QA is approved should the owner set `PUBLIC_ALLOW_INDEXING=true` in the production build environment, redeploy, and verify the sitemap contains only canonical indexable URLs.
 

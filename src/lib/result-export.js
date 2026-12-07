@@ -90,7 +90,7 @@ class Doc {
     // Brand band
     ops.push(`${NAVY} rg 0 ${num(PAGE_H - 62)} ${num(PAGE_W)} 62 re f`);
     ops.push(`${ORANGE} rg 0 ${num(PAGE_H - 65)} ${num(PAGE_W)} 3 re f`);
-    this.text(MARGIN, 40, 'CalculatorsHub', 19, true, '1 1 1');
+    this.text(MARGIN, 40, 'CalcucalculatorsHubs', 19, true, '1 1 1');
     const tag = 'Calculation Result';
     this.text(PAGE_W - MARGIN - textWidth(tag, 10), 38, tag, 10, false, '0.85 0.9 0.97');
     this.y = 98;
@@ -192,7 +192,7 @@ export function buildResultPdf(payload) {
     kids.push(add(`<< /Type /Page /Parent 2 0 R /MediaBox [0 0 ${PAGE_W} ${PAGE_H}] /Resources << /Font << /F1 3 0 R /F2 4 0 R >> >> /Contents ${cId} 0 R >>`));
   });
   objs[1] = `<< /Type /Pages /Count ${kids.length} /Kids [${kids.map(k => k + ' 0 R').join(' ')}] >>`;
-  const infoId = add(`<< /Title (${esc(name + ' - Result')}) /Producer (CalculatorsHub) /Creator (CalculatorsHub) >>`);
+  const infoId = add(`<< /Title (${esc(name + ' - Result')}) /Producer (CalcucalculatorsHubs) /Creator (CalcucalculatorsHubs) >>`);
 
   let out = '%PDF-1.4\n';
   const offsets = [];
@@ -208,7 +208,7 @@ export function buildResultPdf(payload) {
 
 /** Plain-text summary used for sharing / copy fallback (URL is added by the caller). */
 export function buildShareText(payload) {
-  const lines = [`${payload.name} - CalculatorsHub`, '', `Result: ${payload.primary}`];
+  const lines = [`${payload.name} - CalcucalculatorsHubs`, '', `Result: ${payload.primary}`];
   const inputs = (payload.inputs || []).filter(([l, v]) => l && v !== '');
   if (inputs.length) { lines.push('', 'Inputs:'); inputs.forEach(([l, v]) => lines.push(`- ${l}: ${v}`)); }
   return lines.join('\n');

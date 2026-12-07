@@ -1,7 +1,6 @@
-import { handleCms, applyCmsToAsset, publishScheduledContent } from '../cms/worker.js';
 const RESEND_ENDPOINT = 'https://api.resend.com/emails';
 const DESTINATION_EMAIL = 'habibwebdeveloper3@gmail.com';
-const TEST_SENDER = 'CalculatorsHub <onboarding@resend.dev>';
+const TEST_SENDER = 'CalcucalculatorsHubs <onboarding@resend.dev>';
 const MAX_BODY_BYTES = 12_000;
 
 function json(data, status = 200) {
@@ -71,7 +70,7 @@ async function handleContact(request, env) {
 
   const safeSubject = subject.replace(/[\r\n]+/g, ' ').slice(0, 160);
   const text = [
-    'New CalculatorsHub contact form submission',
+    'New CalcucalculatorsHubs contact form submission',
     '',
     `Name: ${name}`,
     `Email: ${email}`,
@@ -93,7 +92,7 @@ async function handleContact(request, env) {
         from: env.RESEND_FROM || TEST_SENDER,
         to: [DESTINATION_EMAIL],
         reply_to: email,
-        subject: `CalculatorsHub contact: ${safeSubject}`,
+        subject: `CalcucalculatorsHubs contact: ${safeSubject}`,
         text
       })
     });
@@ -109,17 +108,9 @@ async function handleContact(request, env) {
 }
 
 export default {
-  async scheduled(controller, env, ctx) {
-    ctx.waitUntil(publishScheduledContent(env).then(async result => {
-      if (env.CMS_DB) await env.CMS_DB.prepare('INSERT INTO activity_logs(id,admin_id,action,target,details) VALUES(lower(hex(randomblob(12))),NULL,?,?,?)').bind('scheduled_publish','system',JSON.stringify(result)).run();
-    }));
-  },
   async fetch(request, env) {
     const url = new URL(request.url);
-    const cmsResponse = await handleCms(request, env);
-    if (cmsResponse) return cmsResponse;
     if (url.pathname === '/api/contact') return handleContact(request, env);
-    const assetResponse = await env.ASSETS.fetch(request);
-    return applyCmsToAsset(request, env, assetResponse);
+    return env.ASSETS.fetch(request);
   }
 };

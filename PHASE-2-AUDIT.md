@@ -4,9 +4,9 @@
 
 > **Historical report:** This file records the Phase 2 state. For the current implementation and Phase 3 fixes, see [PHASE-3-AUDIT.md](./PHASE-3-AUDIT.md). Phase 2 test counts and statements below are historical and are superseded where the Phase 3 report differs.
 
-# CalculatorsHub — Phase 2 Audit and Implementation Report
+# CalcucalculatorsHubs — Phase 2 Audit and Implementation Report
 
-**Project basis:** Existing audited Astro project supplied in the conversation (`CalculatorsHub-Audited-Project.zip`), preserved and incrementally modified.  
+**Project basis:** Existing audited Astro project supplied in the conversation (`CalcucalculatorsHubs-Audited-Project.zip`), preserved and incrementally modified.  
 **Target:** United States, English (US), Astro static output, Cloudflare Pages.  
 **Indexing:** `PUBLIC_ALLOW_INDEXING=false` remains the default.  
 **Date:** 2026-12-03

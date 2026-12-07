@@ -1,7 +1,7 @@
-# CalculatorsHub — Phase 4.1 Final Audit
+# CalcucalculatorsHubs — Phase 4.1 Final Audit
 
 **Audit date:** 2026-12-03  
-**Input archive:** `CalculatorsHub-Phase4-Fixed.zip`  
+**Input archive:** `CalcucalculatorsHubs-Phase4-Fixed.zip`  
 **Project:** Astro static site; Cloudflare Pages target  
 **Scope:** Inspect the supplied project, preserve existing calculation logic, independently check all 50 default outputs, add regression coverage, improve repeated FAQ content, and attempt the requested install/build/browser checks. The original ZIP and the earlier extracted project were not modified; this is a separate working copy.
 
@@ -144,4 +144,4 @@ Keep indexing disabled until all release gates are closed. Do not enable `PUBLIC
 
 ## Phase 5 provenance clarification (2026-12-03)
 
-This Phase 4.1 report is retained as a historical audit snapshot; its original recorded input archive name above describes the earlier phase context. For Phase 5, the exact primary archive independently re-opened and inspected was `CalculatorsHub-Phase4.1-Final(2).zip`, SHA-256 `f6be12abdb9473a4d6f70092d31f936120b0c3ea6a83c643c0af505a8ccea126`. The Phase 5 source is byte-identical to the previously generated `CalculatorsHub-Phase4.1-Final.zip` artifact. Do not treat the earlier report's source name as the Phase 5 source filename. See `FINAL-PRODUCTION-AUDIT.md` for Phase 5 provenance and current release status.
+This Phase 4.1 report is retained as a historical audit snapshot; its original recorded input archive name above describes the earlier phase context. For Phase 5, the exact primary archive independently re-opened and inspected was `CalcucalculatorsHubs-Phase4.1-Final(2).zip`, SHA-256 `f6be12abdb9473a4d6f70092d31f936120b0c3ea6a83c643c0af505a8ccea126`. The Phase 5 source is byte-identical to the previously generated `CalcucalculatorsHubs-Phase4.1-Final.zip` artifact. Do not treat the earlier report's source name as the Phase 5 source filename. See `FINAL-PRODUCTION-AUDIT.md` for Phase 5 provenance and current release status.

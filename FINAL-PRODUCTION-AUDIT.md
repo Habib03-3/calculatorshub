@@ -1,12 +1,12 @@
-# CalculatorsHub — Phase 5 Final Production Audit
+# CalcucalculatorsHubs — Phase 5 Final Production Audit
 
 **Audit date:** 2026-12-03  
 **Phase:** 5 — Final Production Fix, Professional Validation & Release Approval  
-**Primary inspected source archive:** `CalculatorsHub-Phase4.1-Final(2).zip`  
+**Primary inspected source archive:** `CalcucalculatorsHubs-Phase4.1-Final(2).zip`  
 **Primary source SHA-256:** `f6be12abdb9473a4d6f70092d31f936120b0c3ea6a83c643c0af505a8ccea126`  
-**Supplementary comparison archive:** `CalculatorsHub-Phase4-Updated(2).zip`  
+**Supplementary comparison archive:** `CalcucalculatorsHubs-Phase4-Updated(2).zip`  
 **Supplementary SHA-256:** `fd9144c0b8d8ecac3723ae22bbdfac106de739fe0ed6cf46bee9b4357efcd2d8`  
-**Requested final archive name:** `CalculatorsHub-Phase5-Final-Production-Ready.zip`
+**Requested final archive name:** `CalcucalculatorsHubs-Phase5-Final-Production-Ready.zip`
 
 ## 1. Executive summary
 
@@ -33,10 +33,10 @@ A valid `package-lock.json` could not be generated because the npm registry coul
 
 | Archive | Role | Integrity | SHA-256 |
 |---|---|---|---|
-| `CalculatorsHub-Phase4.1-Final(2).zip` | Primary Phase 5 source of truth | PASS | `f6be12abdb9473a4d6f70092d31f936120b0c3ea6a83c643c0af505a8ccea126` |
-| `CalculatorsHub-Phase4-Updated(2).zip` | Supplementary historical comparison | PASS | `fd9144c0b8d8ecac3723ae22bbdfac106de739fe0ed6cf46bee9b4357efcd2d8` |
+| `CalcucalculatorsHubs-Phase4.1-Final(2).zip` | Primary Phase 5 source of truth | PASS | `f6be12abdb9473a4d6f70092d31f936120b0c3ea6a83c643c0af505a8ccea126` |
+| `CalcucalculatorsHubs-Phase4-Updated(2).zip` | Supplementary historical comparison | PASS | `fd9144c0b8d8ecac3723ae22bbdfac106de739fe0ed6cf46bee9b4357efcd2d8` |
 
-The Phase 4.1 archive is byte-identical to the earlier generated `CalculatorsHub-Phase4.1-Final.zip` artifact (same SHA-256). The Phase 5 report uses the exact newly uploaded filename `(2)` as its inspected source. Earlier Phase 2–4 reports retain their own historical source names; they are not Phase 5 provenance claims.
+The Phase 4.1 archive is byte-identical to the earlier generated `CalcucalculatorsHubs-Phase4.1-Final.zip` artifact (same SHA-256). The Phase 5 report uses the exact newly uploaded filename `(2)` as its inspected source. Earlier Phase 2–4 reports retain their own historical source names; they are not Phase 5 provenance claims.
 
 ### Project structure
 
@@ -136,8 +136,8 @@ Source sizes observed before packaging:
 | `src/lib/calculations.js` | 31,915 bytes |
 | `src/lib/conditional-fields.js` | 748 bytes |
 | `src/data/calculators.json` | 222,403 bytes |
-| `public/assets/calculatorshub-logo.webp` | 20,324 bytes |
-| `public/assets/calculatorshub-logo-small.png` | 148,309 bytes |
+| `public/assets/calcucalculatorshubs-logo.webp` | 20,324 bytes |
+| `public/assets/calcucalculatorshubs-logo-small.png` | 148,309 bytes |
 
 These are source sizes, not downloaded page weight or transfer sizes. Image rendering, browser cache, generated bundles and font loading need measurement after build. No obvious large third-party dependency or webfont is configured in source.
 
@@ -188,7 +188,7 @@ Source configuration is consistent with a static Cloudflare Pages project:
 - Build command: `npm run build`.
 - Output directory: `dist` (`wrangler.toml` `pages_build_output_dir = "./dist"`).
 - Node engine: `>=22.0.0`.
-- Site origin: `SITE_URL`, default `https://calculatorshub.com`.
+- Site origin: `SITE_URL`, default `https://calcucalculatorshubs.online`.
 - Indexing: `PUBLIC_ALLOW_INDEXING=false` in `.env.example` and default code path.
 - Contact mail: optional `PUBLIC_CONTACT_EMAIL`.
 - Headers: security headers and CSP in `public/_headers`.

@@ -1,8 +1,8 @@
-# CalculatorsHub — Current Audit Summary
+# CalcucalculatorsHubs — Current Audit Summary
 
 **Current phase:** Phase 5  
 **Audit date:** 2026-12-03  
-**Primary source archive:** `CalculatorsHub-Phase4.1-Final(2).zip`  
+**Primary source archive:** `CalcucalculatorsHubs-Phase4.1-Final(2).zip`  
 **Verdict:** **NOT APPROVED — RELEASE BLOCKERS REMAIN**
 
 Phase 5 retained all 50 calculators and implemented confirmed source-level fixes. The automated test suite currently passes **65/65**. See [`FINAL-PRODUCTION-AUDIT.md`](./FINAL-PRODUCTION-AUDIT.md) for full findings, [`FORMULA-REVIEW.md`](./FORMULA-REVIEW.md) for all 50 formula records, [`TEST-RESULTS.md`](./TEST-RESULTS.md) for exact commands/results, [`CHANGELOG-PHASE5.md`](./CHANGELOG-PHASE5.md) for changes, and [`PHASE5-ISSUE-CHECKLIST.md`](./PHASE5-ISSUE-CHECKLIST.md) for gate status.
