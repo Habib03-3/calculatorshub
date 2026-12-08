@@ -5,7 +5,7 @@ import BaseLayout from '../layouts/BaseLayout.astro';
   <section class="page-hero"><div class="container"><span class="eyebrow">WE'RE LISTENING</span><h1>Contact Us</h1><p>Send feedback, report a possible calculation issue, or suggest a tool.</p></div></section>
   <section class="section"><div class="container narrow">
     <p>Complete the form below and we’ll send your message securely.</p>
-    <form class="contact-form" id="contact-form">
+    <form class="contact-form" id="contact-form" method="post" action="/api/contact" enctype="application/x-www-form-urlencoded">
       <label for="contact-name">Name<input id="contact-name" name="name" autocomplete="name" required maxlength="120" /></label>
       <label for="contact-email">Email<input id="contact-email" name="email" type="email" autocomplete="email" required maxlength="254" /></label>
       <label for="contact-subject">Subject<input id="contact-subject" name="subject" required maxlength="160" /></label>
@@ -18,6 +18,10 @@ import BaseLayout from '../layouts/BaseLayout.astro';
       const contactForm = document.querySelector('#contact-form');
       const contactStatus = document.querySelector('#contact-status');
       const contactSubmit = document.querySelector('#contact-submit');
+      if (new URLSearchParams(window.location.search).get('sent') === '1' && contactStatus) {
+        contactStatus.textContent = 'Thanks! Your message has been sent successfully.';
+        contactStatus.dataset.state = 'success';
+      }
       contactForm?.addEventListener('submit', async (event) => {
         event.preventDefault();
         if (!contactForm.reportValidity()) return;

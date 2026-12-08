@@ -105,6 +105,27 @@ test('sends a plain-text email through Resend without exposing the API key', asy
   }
 });
 
+
+test('accepts native browser form POST submissions as URL-encoded data', async () => {
+  const originalFetch = globalThis.fetch;
+  let called = false;
+  globalThis.fetch = async () => { called = true; return new Response(JSON.stringify({ id: 'native_form_test' }), { status: 200 }); };
+  try {
+    const body = new URLSearchParams(valid).toString();
+    const nativeRequest = new Request(`${origin}/api/contact`, {
+      method: 'POST',
+      headers: { Origin: origin, 'Content-Type': 'application/x-www-form-urlencoded', Accept: 'text/html' },
+      body
+    });
+    const response = await worker.fetch(nativeRequest, baseEnv);
+    assert.equal(response.status, 303);
+    assert.equal(response.headers.get('Location'), `${origin}/contact/?sent=1`);
+    assert.equal(called, true);
+  } finally {
+    globalThis.fetch = originalFetch;
+  }
+});
+
 test('returns a safe error when Resend is not configured', async () => {
   const response = await worker.fetch(request(valid), { ALLOWED_ORIGIN: origin, CONTACT_TO_EMAIL: 'owner@example.test', RESEND_FROM: 'CalculatorsHub <contact@example.test>' });
   assert.equal(response.status, 503);
@@ -133,6 +154,7 @@ test('contact form uses the Worker API and contains no mailto fallback', async (
   const fs = await import('node:fs');
   const contact = fs.readFileSync(new URL('../src/pages/contact.astro', import.meta.url), 'utf8');
   assert.match(contact, /fetch\('\/api\/contact'/);
+  assert.match(contact, /method="post" action="\/api\/contact"/);
   assert.match(contact, /aria-live="polite"/);
   assert.match(contact, /name="website"/);
   assert.doesNotMatch(contact, /mailto:/);
