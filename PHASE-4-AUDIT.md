@@ -1,3 +1,5 @@
+> **Historical report:** This document records an earlier phase and is superseded by `FINAL_REMEDIATION_REPORT.md` for the current source status. Use `TECHNICAL_SEO_VERIFICATION.md` and `REMAINING_ISSUES.md` for current verification and outstanding manual checks.
+
 > **Historical report notice:** This is the pre-remediation Phase 4 independent audit snapshot. Its findings describe the project before Phase 4 remediation; use PHASE-4.1-FINAL-AUDIT.md for current status.
 
 # CalcucalculatorsHubs — Phase 4 Audit & Implementation Report

@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import worker from '../src/worker.js';
 
 const origin = 'https://example.test';
-const baseEnv = { RESEND_API_KEY: 'test-secret' };
+const baseEnv = { RESEND_API_KEY: 'test-secret', CONTACT_TO_EMAIL: 'owner@example.test', RESEND_FROM: 'CalculatorsHub <contact@example.test>', ALLOWED_ORIGIN: origin };
 
 function request(body, options = {}) {
   return new Request(`${origin}/api/contact`, {
@@ -35,9 +35,22 @@ test('rejects a missing or mismatched origin', async () => {
   assert.equal(response.status, 403);
 });
 
+test('rejects contact submissions until an exact allowed origin is configured', async () => {
+  const env = { ...baseEnv };
+  delete env.ALLOWED_ORIGIN;
+  const response = await worker.fetch(request(valid), env);
+  assert.equal(response.status, 403);
+});
+
 test('rejects non-JSON requests', async () => {
   const response = await worker.fetch(request('name=test', { contentType: 'text/plain' }), baseEnv);
   assert.equal(response.status, 415);
+});
+
+test('enforces the request body limit using UTF-8 bytes even when Content-Length is absent', async () => {
+  const oversizedUnicode = JSON.stringify({ ...valid, message: '🙂'.repeat(4000) });
+  const response = await worker.fetch(request(oversizedUnicode), baseEnv);
+  assert.equal(response.status, 413);
 });
 
 test('validates required fields and email', async () => {
@@ -82,7 +95,8 @@ test('sends a plain-text email through Resend without exposing the API key', asy
     assert.equal(captured.url, 'https://api.resend.com/emails');
     assert.equal(captured.options.headers.Authorization, 'Bearer test-secret');
     const payload = JSON.parse(captured.options.body);
-    assert.deepEqual(payload.to, ['habibwebdeveloper3@gmail.com']);
+    assert.deepEqual(payload.to, ['owner@example.test']);
+    assert.equal(payload.from, 'CalculatorsHub <contact@example.test>');
     assert.equal(payload.reply_to, valid.email);
     assert.equal(typeof payload.text, 'string');
     assert.equal(payload.html, undefined);
@@ -92,17 +106,18 @@ test('sends a plain-text email through Resend without exposing the API key', asy
 });
 
 test('returns a safe error when Resend is not configured', async () => {
-  const response = await worker.fetch(request(valid), {});
+  const response = await worker.fetch(request(valid), { ALLOWED_ORIGIN: origin, CONTACT_TO_EMAIL: 'owner@example.test', RESEND_FROM: 'CalculatorsHub <contact@example.test>' });
   assert.equal(response.status, 503);
 });
 
 
-test('navigation removes Blog until articles are published and keeps the category dropdown', async () => {
+test('navigation includes the Coming Soon Blog link and all category links', async () => {
   const fs = await import('node:fs');
   const layout = fs.readFileSync(new URL('../src/layouts/BaseLayout.astro', import.meta.url), 'utf8');
-  assert.doesNotMatch(layout, /href="\/blog\/">Blog/);
+  assert.match(layout, /href="\/blog\/">Blog/);
   assert.match(layout, /nav-dropdown/);
   assert.match(layout, /href="\/categories\/construction\/"/);
+  assert.match(layout, /href="\/categories\/food\/">Food/);
   assert.equal((layout.match(/>Categories</g) || []).length, 1);
 });
 

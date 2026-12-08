@@ -1,3 +1,5 @@
+> **Historical report/checklist:** This file belongs to an earlier project phase. The current source status is documented in `FINAL_REMEDIATION_REPORT.md`, `TECHNICAL_SEO_VERIFICATION.md`, and `REMAINING_ISSUES.md`.
+
 # CalcucalculatorsHubs Rebrand & Domain Migration Report
 
 **Target brand:** CalcucalculatorsHubs  

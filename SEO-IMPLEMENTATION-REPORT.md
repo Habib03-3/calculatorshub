@@ -1,3 +1,5 @@
+> **Historical report:** This document records an earlier phase and is superseded by `FINAL_REMEDIATION_REPORT.md` for the current source status. Use `TECHNICAL_SEO_VERIFICATION.md` and `REMAINING_ISSUES.md` for current verification and outstanding manual checks.
+
 # SEO improvement implementation report
 
 Project: calcucalculatorshubs.online
@@ -8,7 +10,7 @@ Date: 2026-12-08
 - Preserved all 50 calculator slugs and page URLs.
 - Did not modify `src/lib/calculations.js` or calculation-engine formulas/logic.
 - Updated calculator metadata, body copy, templates, navigation, sitemap and social graphics.
-- Generated one unique 1200×630 PNG social image per calculator.
+- Uses one Astro dynamic route to generate a unique 1200×630 SVG social image for each calculator.
 - Did not create new conversion URLs.
 
 ## Old vs new titles and meta descriptions
@@ -72,7 +74,7 @@ Date: 2026-12-08
 - Confirm authoritative density references and acceptable ranges for sand, paver sand, crushed stone, road base, landscape rock, river rock, stone weight and rip-rap. No unverified density tables were added.
 - Approve calculator-by-calculator metric/imperial conversion specifications. Existing calculators use fixed unit contracts, so a toggle needs explicit conversion behavior and regression tests.
 - Confirm whether to create lakh-to-million, crore-to-million and lakh-to-crore pages. No new URLs were created.
-- Food has one calculator, so four genuinely topical related tools do not exist yet; its category page is noindex,follow and removed from navigation.
+- Food has one calculator, so four genuinely topical related tools do not exist yet. Its category page now uses `index, follow`; do not invent related tools or links.
 - Health has only four calculators total, so each health page can show at most three same-category alternatives.
 - Review expanded FAQs and construction use-case copy for editorial approval before publishing.
 
@@ -88,56 +90,7 @@ Date: 2026-12-08
 - `SEO-TITLE-META-CHANGES.csv`
 - `SEO_AUDIT_IMPLEMENTATION_REPORT.md`
 - `proposed-pages/EDITORIAL_POLICY_DRAFT.md`
-- `public/og/asphalt-calculator.png`
-- `public/og/beam-deflection-calculator.png`
-- `public/og/beam-load-calculator.png`
-- `public/og/board-and-batten-calculator.png`
-- `public/og/brick-calculator.png`
-- `public/og/concrete-block-calculator.png`
-- `public/og/crushed-stone-calculator.png`
-- `public/og/dbm-to-watts.png`
-- `public/og/deck-stain-calculator.png`
-- `public/og/elimination-method-calculator.png`
-- `public/og/fence-calculator.png`
-- `public/og/fence-post-depth-calculator.png`
-- `public/og/floor-joist-calculator.png`
-- `public/og/foil-calculator.png`
-- `public/og/framing-calculator.png`
-- `public/og/french-drain-calculator.png`
-- `public/og/glycemic-load-calculator.png`
-- `public/og/heart-rate-zone-calculator.png`
-- `public/og/hex-to-rgb.png`
-- `public/og/insulation-calculator.png`
-- `public/og/landscape-rock-calculator.png`
-- `public/og/lumber-calculator.png`
-- `public/og/metal-roof-cost-calculator.png`
-- `public/og/million-to-lakh.png`
-- `public/og/miter-angle-calculator.png`
-- `public/og/mortar-calculator.png`
-- `public/og/navy-body-fat-calculator.png`
-- `public/og/paver-sand-calculator.png`
-- `public/og/pond-volume-calculator.png`
-- `public/og/pool-volume-calculator.png`
-- `public/og/prime-factorization-calculator.png`
-- `public/og/psi-to-gpm.png`
-- `public/og/rafter-length-calculator.png`
-- `public/og/retaining-wall-calculator.png`
-- `public/og/rip-rap-calculator.png`
-- `public/og/river-rock-calculator.png`
-- `public/og/road-base-calculator.png`
-- `public/og/roof-truss-calculator.png`
-- `public/og/sand-calculator.png`
-- `public/og/shiplap-calculator.png`
-- `public/og/siding-calculator.png`
-- `public/og/simplifying-radicals-calculator.png`
-- `public/og/snow-load-calculator.png`
-- `public/og/square-yards-calculator.png`
-- `public/og/stone-weight-calculator.png`
-- `public/og/substitution-method-calculator.png`
-- `public/og/synthetic-division-calculator.png`
-- `public/og/tank-volume-calculator.png`
-- `public/og/turkey-thawing-calculator.png`
-- `public/og/wainscoting-calculator.png`
+- `src/pages/og/[slug].svg.ts` (replaces 50 individually stored PNG social-image assets)
 - `src/data/calculators.json`
 - `src/layouts/BaseLayout.astro`
 - `src/pages/about.astro`

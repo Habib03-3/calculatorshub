@@ -1,3 +1,5 @@
+> **Historical report:** This document records an earlier phase and is superseded by `FINAL_REMEDIATION_REPORT.md` for the current source status. Use `TECHNICAL_SEO_VERIFICATION.md` and `REMAINING_ISSUES.md` for current verification and outstanding manual checks.
+
 > **Historical report notice:** This is the Phase 4 remediation snapshot. Its 49-test count is historical for that revision, not the current Phase 4.1 result. The current suite reports 55 passed, 0 failed; see PHASE-4.1-FINAL-AUDIT.md for the complete latest audit.
 
 # CalcucalculatorsHubs Phase 4 — Remediation Report

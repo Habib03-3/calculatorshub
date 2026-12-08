@@ -3,10 +3,8 @@ import '../styles/global.css';
 import { site } from '../lib/site';
 const { title = 'CalcucalculatorsHubs | Free Online Calculators', description = 'Practical online calculators with transparent formulas and clear explanations.', canonical = site.url + Astro.url.pathname, robots: robotsOverride, ogImage, ogImageAlt = 'CalcucalculatorsHubs online calculator tools' } = Astro.props;
 const socialImage = ogImage || site.url + '/assets/calcucalculatorshubs-logo-1024.webp';
-const robots = robotsOverride || 'index, follow';
-const pathParts = Astro.url.pathname.split('/').filter(Boolean);
-const breadcrumbItems = pathParts.length ? [{ '@type': 'ListItem', position: 1, name: 'Home', item: site.url + '/' }, ...pathParts.map((part, index) => ({ '@type': 'ListItem', position: index + 2, name: part.replace(/-/g, ' ').replace(/\b\w/g, ch => ch.toUpperCase()), item: site.url + '/' + pathParts.slice(0, index + 1).join('/') + '/' }))] : [];
-const breadcrumbSchema = { '@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: breadcrumbItems };
+const robots = robotsOverride || (site.allowIndexing ? 'index, follow' : 'noindex, follow');
+const socialImageType = ogImage ? 'image/svg+xml' : 'image/webp';
 ---
 <!doctype html>
 <html lang="en-US">
@@ -25,17 +23,17 @@ const breadcrumbSchema = { '@context': 'https://schema.org', '@type': 'Breadcrum
     <meta property="og:title" content={title} />
     <meta property="og:description" content={description} />
     <meta property="og:url" content={canonical} />
-    <!-- og:image fallback: /assets/calcucalculatorshubs-logo-1024.webp; calculator pages override it with their own graphic. -->
+    <!-- og:image fallback: /assets/calcucalculatorshubs-logo-1024.webp; calculator pages use their own generated SVG graphic. -->
     <meta property="og:image" content={socialImage} />
+    <meta property="og:image:type" content={socialImageType} />
     <meta property="og:image:width" content={ogImage ? "1200" : "1024"} />
     <meta property="og:image:height" content={ogImage ? "630" : "576"} />
-    {ogImage && <meta property="og:image:type" content="image/svg+xml" />}
     <meta property="og:image:alt" content={ogImageAlt} />
     <meta name="twitter:card" content="summary_large_image" />
     
     <meta name="twitter:title" content={title} />
     <meta name="twitter:description" content={description} />
-    <!-- twitter:image fallback: /assets/calcucalculatorshubs-logo-1024.webp; calculator pages override it with their own graphic. -->
+    <!-- twitter:image fallback: /assets/calcucalculatorshubs-logo-1024.webp; calculator pages use their own generated SVG graphic. -->
     <meta name="twitter:image" content={socialImage} />
     <meta name="twitter:image:alt" content={ogImageAlt} />
     <meta name="theme-color" content="#ffffff" />
@@ -52,16 +50,15 @@ const breadcrumbSchema = { '@context': 'https://schema.org', '@type': 'Breadcrum
         <a class="brand" href="/" aria-label="CalcucalculatorsHubs home"><img src="/assets/calcucalculatorshubs-logo-380.webp" srcset="/assets/calcucalculatorshubs-logo-380.webp 2x" alt="CalcucalculatorsHubs logo" width="190" height="107" decoding="async" /></a>
         <button class="menu-toggle" aria-expanded="false" aria-controls="main-nav">Menu</button>
         <nav id="main-nav" class="main-nav" aria-label="Main navigation">
-          <a href="/">Home</a><a href="/calculators/">All Calculators</a>
-          <div class="nav-dropdown"><button type="button" aria-expanded="false">Categories</button><div class="dropdown-panel"><a href="/categories/construction/">Construction</a><a href="/categories/math/">Math</a><a href="/categories/conversion/">Conversion</a><a href="/categories/health/">Health</a></div></div>
+          <a href="/">Home</a><a href="/calculators/">All Calculators</a><a href="/blog/">Blog</a>
+          <div class="nav-dropdown"><button type="button" aria-expanded="false">Categories</button><div class="dropdown-panel"><a href="/categories/construction/">Construction</a><a href="/categories/math/">Math</a><a href="/categories/conversion/">Conversion</a><a href="/categories/health/">Health</a><a href="/categories/food/">Food</a></div></div>
           <a href="/about/">About Us</a><a href="/contact/">Contact Us</a>
         </nav>
       </div>
     </header>
-    {breadcrumbItems.length > 0 && <script type="application/ld+json" set:html={JSON.stringify(breadcrumbSchema)} />}
     <main id="main"><slot /></main>
-    <footer class="site-footer"><div class="container footer-grid"><div><a href="/" class="footer-brand">CalcucalculatorsHubs</a><p>Clear calculations. Practical answers.</p><p class="muted">Tools and estimates are provided for informational purposes.</p></div><div><h2>Explore</h2><a href="/calculators/">All Calculators</a><a href="/categories/construction/">Construction</a><a href="/categories/math/">Math</a><a href="/categories/conversion/">Conversion</a><a href="/categories/health/">Health</a></div><div><h2>Company</h2><a href="/about/">About Us</a><a href="/contact/">Contact Us</a><a href="/privacy/">Privacy Policy</a><a href="/terms/">Terms</a><a href="/disclaimer/">Disclaimer</a><a href="/methodology/">Calculation Methodology</a><a href="/editorial-policy/">Editorial Policy</a><a href="/content-correction-policy/">Content Correction Policy</a></div></div><div class="container footer-bottom">© {new Date().getFullYear()} CalcucalculatorsHubs. All rights reserved.</div></footer>
-    <script is:inline>
+    <footer class="site-footer"><div class="container footer-grid"><div><a href="/" class="footer-brand">CalcucalculatorsHubs</a><p>Clear calculations. Practical answers.</p><p class="muted">Tools and estimates are provided for informational purposes.</p></div><div><h2>Explore</h2><a href="/calculators/">All Calculators</a><a href="/categories/construction/">Construction</a><a href="/categories/math/">Math</a><a href="/categories/conversion/">Conversion</a><a href="/categories/health/">Health</a><a href="/categories/food/">Food</a></div><div><h2>Company</h2><a href="/about/">About Us</a><a href="/contact/">Contact Us</a><a href="/privacy/">Privacy Policy</a><a href="/terms/">Terms</a><a href="/disclaimer/">Disclaimer</a><a href="/methodology/">Calculation Methodology</a><a href="/editorial-policy/">Editorial Policy</a><a href="/content-correction-policy/">Content Correction Policy</a></div></div><div class="container footer-bottom">© {new Date().getFullYear()} CalcucalculatorsHubs. All rights reserved.</div></footer>
+    <script>
       const menu=document.querySelector('.menu-toggle'); const nav=document.querySelector('#main-nav');
       menu?.addEventListener('click',()=>{const open=menu.getAttribute('aria-expanded')==='true';menu.setAttribute('aria-expanded',String(!open));nav?.classList.toggle('is-open',!open)});
       document.querySelectorAll('.nav-dropdown>button').forEach(b=>b.addEventListener('click',()=>{const open=b.getAttribute('aria-expanded')==='true';b.setAttribute('aria-expanded',String(!open));b.parentElement?.classList.toggle('is-open',!open)}));

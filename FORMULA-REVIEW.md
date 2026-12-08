@@ -1,7 +1,7 @@
 # FORMULA-REVIEW.md
 
-**Project:** CalcucalculatorsHubs  | **Phase:** 5  | **Review date:** 2026-12-03
-**Source archive:** `CalcucalculatorsHubs-Phase4.1-Final(2).zip` (SHA-256 `f6be12abdb9473a4d6f70092d31f936120b0c3ea6a83c643c0af505a8ccea126`)
+**Project:** CalcucalculatorsHubs  | **Phase:** Final remediation  | **Review date:** 2026-12-08
+**Source archive:** User-supplied CalculatorsHub project archive, with the Food index fix carried forward.
 
 ## Review scope and status
 
@@ -36,8 +36,8 @@ The implementation contains simplified quantity estimators and idealized mechani
 - **Rounding:** Mass/volume shown to 4 decimals. 
 - **Valid range / boundaries:** Positive length, width, compacted thickness and density; waste 0–100%.
 - **Assumptions / limitations:** Asphalt tonnage is an estimate from compacted dimensions and the entered bulk density. Mix design, compaction, temperature, moisture, surface irregularities and supplier scale practices affect actual delivered tonnage. Confirm mix density and ordering quantity with the paving supplier.
-- **Reference:** GEN-01 for mathematical identities; NIST-01 for applicable customary-unit conversions; or user-supplied product/site parameter. Where a manufacturer yield, coverage, density, or layout convention is needed, the user must use the exact product/site documentation; no universal value is assumed.
-- **Review status:** Arithmetic and dimensions desk-checked; domain-specific inputs or assumptions require product/site verification.
+- **Reference:** GEN-01 for mathematical identities; NIST-01 for applicable customary-unit conversions; or user-supplied product/site parameter. GEN-01 is a general mathematical identity reference, not a domain-specific design standard. NIST-01 is relevant only to unit conversions that appear in a particular formula; it does not validate material density, product yield, coverage, installation practice, or local code assumptions. Where a manufacturer yield, coverage, density, or layout convention is needed, use the exact product/site documentation; no universal value is assumed.
+- **Review status:** Internal arithmetic and regression behavior checked; domain-specific inputs and assumptions require product/site verification. No independent professional validation is claimed.
 
 ### 2. Pool Volume Calculator
 
@@ -49,8 +49,8 @@ The implementation contains simplified quantity estimators and idealized mechani
 - **Rounding:** Displayed numeric values generally use four decimal places; integer material counts use ceiling where partial units cannot be purchased. 
 - **Valid range / boundaries:** Positive dimensions and depths; deep depth ≥ shallow depth; shape rectangle/circle/oval.
 - **Assumptions / limitations:** Pool capacity is an estimate based on the selected plan shape and average shallow/deep water depth. Steps, benches, ledges, freeboard, equipment and irregular outlines are not modeled. Use manufacturer capacity data or a sectional survey for complex pools.
-- **Reference:** GEN-01 for mathematical identities; NIST-01 for applicable customary-unit conversions; or user-supplied product/site parameter. Where a manufacturer yield, coverage, density, or layout convention is needed, the user must use the exact product/site documentation; no universal value is assumed.
-- **Review status:** Arithmetic and dimensions desk-checked; domain-specific inputs or assumptions require product/site verification.
+- **Reference:** GEN-01 for mathematical identities; NIST-01 for applicable customary-unit conversions; or user-supplied product/site parameter. GEN-01 is a general mathematical identity reference, not a domain-specific design standard. NIST-01 is relevant only to unit conversions that appear in a particular formula; it does not validate material density, product yield, coverage, installation practice, or local code assumptions. Where a manufacturer yield, coverage, density, or layout convention is needed, use the exact product/site documentation; no universal value is assumed.
+- **Review status:** Internal arithmetic and regression behavior checked; domain-specific inputs and assumptions require product/site verification. No independent professional validation is claimed.
 
 ### 3. Fence Calculator
 
@@ -62,8 +62,8 @@ The implementation contains simplified quantity estimators and idealized mechani
 - **Rounding:** Counts use ceiling; posts = spans + 1. 
 - **Valid range / boundaries:** Positive run, spacing, rail count and picket width; rails integer 1–20; gap ≥ 0.
 - **Assumptions / limitations:** This is a straight-run layout estimate. Gates, corners, end assemblies, slope changes, post embedment, wind exposure and local fence requirements are not evaluated. Confirm the layout and footing details before installation.
-- **Reference:** GEN-01 for mathematical identities; NIST-01 for applicable customary-unit conversions; or user-supplied product/site parameter. Where a manufacturer yield, coverage, density, or layout convention is needed, the user must use the exact product/site documentation; no universal value is assumed.
-- **Review status:** Arithmetic and dimensions desk-checked; domain-specific inputs or assumptions require product/site verification.
+- **Reference:** GEN-01 for mathematical identities; NIST-01 for applicable customary-unit conversions; or user-supplied product/site parameter. GEN-01 is a general mathematical identity reference, not a domain-specific design standard. NIST-01 is relevant only to unit conversions that appear in a particular formula; it does not validate material density, product yield, coverage, installation practice, or local code assumptions. Where a manufacturer yield, coverage, density, or layout convention is needed, use the exact product/site documentation; no universal value is assumed.
+- **Review status:** Internal arithmetic and regression behavior checked; domain-specific inputs and assumptions require product/site verification. No independent professional validation is claimed.
 
 ### 4. Sand Calculator
 
@@ -75,8 +75,8 @@ The implementation contains simplified quantity estimators and idealized mechani
 - **Rounding:** Displayed numeric values generally use four decimal places; integer material counts use ceiling where partial units cannot be purchased. 
 - **Valid range / boundaries:** Positive length/width/depth; waste 0–100%.
 - **Assumptions / limitations:** This is a geometric material-volume estimate. Aggregate grading, moisture, compaction, subgrade variation and supplier measurement practices affect the delivered quantity. Confirm the order quantity and conversion factors with the material supplier.
-- **Reference:** GEN-01 for mathematical identities; NIST-01 for applicable customary-unit conversions; or user-supplied product/site parameter. Where a manufacturer yield, coverage, density, or layout convention is needed, the user must use the exact product/site documentation; no universal value is assumed.
-- **Review status:** Arithmetic and dimensions desk-checked; domain-specific inputs or assumptions require product/site verification.
+- **Reference:** GEN-01 for mathematical identities; NIST-01 for applicable customary-unit conversions; or user-supplied product/site parameter. GEN-01 is a general mathematical identity reference, not a domain-specific design standard. NIST-01 is relevant only to unit conversions that appear in a particular formula; it does not validate material density, product yield, coverage, installation practice, or local code assumptions. Where a manufacturer yield, coverage, density, or layout convention is needed, use the exact product/site documentation; no universal value is assumed.
+- **Review status:** Internal arithmetic and regression behavior checked; domain-specific inputs and assumptions require product/site verification. No independent professional validation is claimed.
 
 ### 5. Heart Rate Zone Calculator
 
@@ -101,8 +101,8 @@ The implementation contains simplified quantity estimators and idealized mechani
 - **Rounding:** Counts use ceiling. 
 - **Valid range / boundaries:** Positive wall area and block face dimensions; waste 0–100%.
 - **Assumptions / limitations:** The block count is a wall-face quantity estimate. Openings, bond beams, lintels, corners, reinforcement, breakage and local masonry details are not fully modeled. Verify the takeoff against the construction drawings and supplier dimensions.
-- **Reference:** GEN-01 for mathematical identities; NIST-01 for applicable customary-unit conversions; or user-supplied product/site parameter. Where a manufacturer yield, coverage, density, or layout convention is needed, the user must use the exact product/site documentation; no universal value is assumed.
-- **Review status:** Arithmetic and dimensions desk-checked; domain-specific inputs or assumptions require product/site verification.
+- **Reference:** GEN-01 for mathematical identities; NIST-01 for applicable customary-unit conversions; or user-supplied product/site parameter. GEN-01 is a general mathematical identity reference, not a domain-specific design standard. NIST-01 is relevant only to unit conversions that appear in a particular formula; it does not validate material density, product yield, coverage, installation practice, or local code assumptions. Where a manufacturer yield, coverage, density, or layout convention is needed, use the exact product/site documentation; no universal value is assumed.
+- **Review status:** Internal arithmetic and regression behavior checked; domain-specific inputs and assumptions require product/site verification. No independent professional validation is claimed.
 
 ### 7. Hex To Rgb
 
@@ -114,8 +114,8 @@ The implementation contains simplified quantity estimators and idealized mechani
 - **Rounding:** Displayed numeric values generally use four decimal places; integer material counts use ceiling where partial units cannot be purchased. 
 - **Valid range / boundaries:** Exactly 3 or 6 hexadecimal digits, optional leading #.
 - **Assumptions / limitations:** Conversions are mathematical estimates based on the stated units and assumptions. Confirm precision and conventions required by your application.
-- **Reference:** GEN-01 for mathematical identities; NIST-01 for applicable customary-unit conversions; or user-supplied product/site parameter. Where a manufacturer yield, coverage, density, or layout convention is needed, the user must use the exact product/site documentation; no universal value is assumed.
-- **Review status:** Arithmetic and dimensions desk-checked; domain-specific inputs or assumptions require product/site verification.
+- **Reference:** GEN-01 for mathematical identities; NIST-01 for applicable customary-unit conversions; or user-supplied product/site parameter. GEN-01 is a general mathematical identity reference, not a domain-specific design standard. NIST-01 is relevant only to unit conversions that appear in a particular formula; it does not validate material density, product yield, coverage, installation practice, or local code assumptions. Where a manufacturer yield, coverage, density, or layout convention is needed, use the exact product/site documentation; no universal value is assumed.
+- **Review status:** Internal arithmetic and regression behavior checked; domain-specific inputs and assumptions require product/site verification. No independent professional validation is claimed.
 
 ### 8. Brick Calculator
 
@@ -127,8 +127,8 @@ The implementation contains simplified quantity estimators and idealized mechani
 - **Rounding:** Counts use ceiling. 
 - **Valid range / boundaries:** Positive area/dimensions; joint < both brick face dimensions; waste 0–100%.
 - **Assumptions / limitations:** Brick quantities are estimates based on a repeating face module. Openings, bond patterns, brick dimensions, joint variation, cuts and specialty details affect the final count. Confirm dimensions and ordering quantities with the brick supplier or mason.
-- **Reference:** GEN-01 for mathematical identities; NIST-01 for applicable customary-unit conversions; or user-supplied product/site parameter. Where a manufacturer yield, coverage, density, or layout convention is needed, the user must use the exact product/site documentation; no universal value is assumed.
-- **Review status:** Arithmetic and dimensions desk-checked; domain-specific inputs or assumptions require product/site verification.
+- **Reference:** GEN-01 for mathematical identities; NIST-01 for applicable customary-unit conversions; or user-supplied product/site parameter. GEN-01 is a general mathematical identity reference, not a domain-specific design standard. NIST-01 is relevant only to unit conversions that appear in a particular formula; it does not validate material density, product yield, coverage, installation practice, or local code assumptions. Where a manufacturer yield, coverage, density, or layout convention is needed, use the exact product/site documentation; no universal value is assumed.
+- **Review status:** Internal arithmetic and regression behavior checked; domain-specific inputs and assumptions require product/site verification. No independent professional validation is claimed.
 
 ### 9. Siding Calculator
 
@@ -140,8 +140,8 @@ The implementation contains simplified quantity estimators and idealized mechani
 - **Rounding:** Counts use ceiling. 
 - **Valid range / boundaries:** Positive wall length/height and coverage; waste 0–100%.
 - **Assumptions / limitations:** Coverage-unit quantities are estimates based on entered wall dimensions and product coverage. Actual requirements depend on panel exposure, overlap, openings, trim, cuts and installation instructions. Confirm coverage with the manufacturer.
-- **Reference:** GEN-01 for mathematical identities; NIST-01 for applicable customary-unit conversions; or user-supplied product/site parameter. Where a manufacturer yield, coverage, density, or layout convention is needed, the user must use the exact product/site documentation; no universal value is assumed.
-- **Review status:** Arithmetic and dimensions desk-checked; domain-specific inputs or assumptions require product/site verification.
+- **Reference:** GEN-01 for mathematical identities; NIST-01 for applicable customary-unit conversions; or user-supplied product/site parameter. GEN-01 is a general mathematical identity reference, not a domain-specific design standard. NIST-01 is relevant only to unit conversions that appear in a particular formula; it does not validate material density, product yield, coverage, installation practice, or local code assumptions. Where a manufacturer yield, coverage, density, or layout convention is needed, use the exact product/site documentation; no universal value is assumed.
+- **Review status:** Internal arithmetic and regression behavior checked; domain-specific inputs and assumptions require product/site verification. No independent professional validation is claimed.
 
 ### 10. Tank Volume Calculator
 
@@ -153,8 +153,8 @@ The implementation contains simplified quantity estimators and idealized mechani
 - **Rounding:** Displayed numeric values generally use four decimal places; integer material counts use ceiling where partial units cannot be purchased. 
 - **Valid range / boundaries:** Positive depth and inside dimensions for selected rectangular/cylindrical mode.
 - **Assumptions / limitations:** Tank capacity is estimated from inside dimensions and usable liquid height for a rectangular tank or vertical cylinder. Domed ends, sloped bottoms, fittings, internal structures, freeboard and operating limits are not modeled.
-- **Reference:** GEN-01 for mathematical identities; NIST-01 for applicable customary-unit conversions; or user-supplied product/site parameter. Where a manufacturer yield, coverage, density, or layout convention is needed, the user must use the exact product/site documentation; no universal value is assumed.
-- **Review status:** Arithmetic and dimensions desk-checked; domain-specific inputs or assumptions require product/site verification.
+- **Reference:** GEN-01 for mathematical identities; NIST-01 for applicable customary-unit conversions; or user-supplied product/site parameter. GEN-01 is a general mathematical identity reference, not a domain-specific design standard. NIST-01 is relevant only to unit conversions that appear in a particular formula; it does not validate material density, product yield, coverage, installation practice, or local code assumptions. Where a manufacturer yield, coverage, density, or layout convention is needed, use the exact product/site documentation; no universal value is assumed.
+- **Review status:** Internal arithmetic and regression behavior checked; domain-specific inputs and assumptions require product/site verification. No independent professional validation is claimed.
 
 ### 11. River Rock Calculator
 
@@ -166,8 +166,8 @@ The implementation contains simplified quantity estimators and idealized mechani
 - **Rounding:** Displayed numeric values generally use four decimal places; integer material counts use ceiling where partial units cannot be purchased. 
 - **Valid range / boundaries:** Positive area, depth and bulk density.
 - **Assumptions / limitations:** Stone volume and weight are planning estimates. Bulk density and void space vary with material type, gradation, moisture, and placement. Confirm the density and delivery units with the supplier; rip rap placement also requires project-specific erosion and hydraulic design.
-- **Reference:** GEN-01 for mathematical identities; NIST-01 for applicable customary-unit conversions; or user-supplied product/site parameter. Where a manufacturer yield, coverage, density, or layout convention is needed, the user must use the exact product/site documentation; no universal value is assumed.
-- **Review status:** Arithmetic and dimensions desk-checked; domain-specific inputs or assumptions require product/site verification.
+- **Reference:** GEN-01 for mathematical identities; NIST-01 for applicable customary-unit conversions; or user-supplied product/site parameter. GEN-01 is a general mathematical identity reference, not a domain-specific design standard. NIST-01 is relevant only to unit conversions that appear in a particular formula; it does not validate material density, product yield, coverage, installation practice, or local code assumptions. Where a manufacturer yield, coverage, density, or layout convention is needed, use the exact product/site documentation; no universal value is assumed.
+- **Review status:** Internal arithmetic and regression behavior checked; domain-specific inputs and assumptions require product/site verification. No independent professional validation is claimed.
 
 ### 12. Board And Batten Calculator
 
@@ -179,8 +179,8 @@ The implementation contains simplified quantity estimators and idealized mechani
 - **Rounding:** Count uses ceiling(width / spacing) + 1. 
 - **Valid range / boundaries:** Positive wall width/height, on-center spacing and batten width.
 - **Assumptions / limitations:** Results are estimates based on the information and assumptions entered. Actual quantities can vary with site conditions, material specifications, installation methods, compaction, waste, and local requirements. Verify plans and quantities with a qualified professional before purchasing or building.
-- **Reference:** GEN-01 for mathematical identities; NIST-01 for applicable customary-unit conversions; or user-supplied product/site parameter. Where a manufacturer yield, coverage, density, or layout convention is needed, the user must use the exact product/site documentation; no universal value is assumed.
-- **Review status:** Arithmetic and dimensions desk-checked; domain-specific inputs or assumptions require product/site verification.
+- **Reference:** GEN-01 for mathematical identities; NIST-01 for applicable customary-unit conversions; or user-supplied product/site parameter. GEN-01 is a general mathematical identity reference, not a domain-specific design standard. NIST-01 is relevant only to unit conversions that appear in a particular formula; it does not validate material density, product yield, coverage, installation practice, or local code assumptions. Where a manufacturer yield, coverage, density, or layout convention is needed, use the exact product/site documentation; no universal value is assumed.
+- **Review status:** Internal arithmetic and regression behavior checked; domain-specific inputs and assumptions require product/site verification. No independent professional validation is claimed.
 
 ### 13. Navy Body Fat Calculator
 
@@ -205,8 +205,8 @@ The implementation contains simplified quantity estimators and idealized mechani
 - **Rounding:** Exact integer factorization. 
 - **Valid range / boundaries:** Integer 2 through 1,000,000,000,000.
 - **Assumptions / limitations:** This tool illustrates a mathematical method. Check the input and interpretation for your specific assignment or application.
-- **Reference:** GEN-01 for mathematical identities; NIST-01 for applicable customary-unit conversions; or user-supplied product/site parameter. Where a manufacturer yield, coverage, density, or layout convention is needed, the user must use the exact product/site documentation; no universal value is assumed.
-- **Review status:** Arithmetic and dimensions desk-checked; domain-specific inputs or assumptions require product/site verification.
+- **Reference:** GEN-01 for mathematical identities; NIST-01 for applicable customary-unit conversions; or user-supplied product/site parameter. GEN-01 is a general mathematical identity reference, not a domain-specific design standard. NIST-01 is relevant only to unit conversions that appear in a particular formula; it does not validate material density, product yield, coverage, installation practice, or local code assumptions. Where a manufacturer yield, coverage, density, or layout convention is needed, use the exact product/site documentation; no universal value is assumed.
+- **Review status:** Internal arithmetic and regression behavior checked; domain-specific inputs and assumptions require product/site verification. No independent professional validation is claimed.
 
 ### 15. Insulation Calculator
 
@@ -218,8 +218,8 @@ The implementation contains simplified quantity estimators and idealized mechani
 - **Rounding:** Layers and packages use ceiling. 
 - **Valid range / boundaries:** Positive area, package coverage, target and per-layer R-value; waste 0–100%.
 - **Assumptions / limitations:** Package counts and nominal R-value layering are planning estimates. Installed performance depends on product certification, framing thermal bridges, compression, air sealing, moisture control and installation quality. Follow the product label and applicable building requirements.
-- **Reference:** GEN-01 for mathematical identities; NIST-01 for applicable customary-unit conversions; or user-supplied product/site parameter. Where a manufacturer yield, coverage, density, or layout convention is needed, the user must use the exact product/site documentation; no universal value is assumed.
-- **Review status:** Arithmetic and dimensions desk-checked; domain-specific inputs or assumptions require product/site verification.
+- **Reference:** GEN-01 for mathematical identities; NIST-01 for applicable customary-unit conversions; or user-supplied product/site parameter. GEN-01 is a general mathematical identity reference, not a domain-specific design standard. NIST-01 is relevant only to unit conversions that appear in a particular formula; it does not validate material density, product yield, coverage, installation practice, or local code assumptions. Where a manufacturer yield, coverage, density, or layout convention is needed, use the exact product/site documentation; no universal value is assumed.
+- **Review status:** Internal arithmetic and regression behavior checked; domain-specific inputs and assumptions require product/site verification. No independent professional validation is claimed.
 
 ### 16. Rafter Length Calculator
 
@@ -231,8 +231,8 @@ The implementation contains simplified quantity estimators and idealized mechani
 - **Rounding:** Displayed numeric values generally use four decimal places; integer material counts use ceiling where partial units cannot be purchased. 
 - **Valid range / boundaries:** Positive horizontal run and rise.
 - **Assumptions / limitations:** Results are estimates based on the information and assumptions entered. Actual quantities can vary with site conditions, material specifications, installation methods, compaction, waste, and local requirements. Verify plans and quantities with a qualified professional before purchasing or building.
-- **Reference:** GEN-01 for mathematical identities; NIST-01 for applicable customary-unit conversions; or user-supplied product/site parameter. Where a manufacturer yield, coverage, density, or layout convention is needed, the user must use the exact product/site documentation; no universal value is assumed.
-- **Review status:** Arithmetic and dimensions desk-checked; domain-specific inputs or assumptions require product/site verification.
+- **Reference:** GEN-01 for mathematical identities; NIST-01 for applicable customary-unit conversions; or user-supplied product/site parameter. GEN-01 is a general mathematical identity reference, not a domain-specific design standard. NIST-01 is relevant only to unit conversions that appear in a particular formula; it does not validate material density, product yield, coverage, installation practice, or local code assumptions. Where a manufacturer yield, coverage, density, or layout convention is needed, use the exact product/site documentation; no universal value is assumed.
+- **Review status:** Internal arithmetic and regression behavior checked; domain-specific inputs and assumptions require product/site verification. No independent professional validation is claimed.
 
 ### 17. Synthetic Division Calculator
 
@@ -244,8 +244,8 @@ The implementation contains simplified quantity estimators and idealized mechani
 - **Rounding:** Coefficients/remainder shown to 4 decimals. 
 - **Valid range / boundaries:** 2–101 finite coefficients and a finite root; coefficient magnitude ≤ 1e12.
 - **Assumptions / limitations:** This tool illustrates a mathematical method. Check the input and interpretation for your specific assignment or application.
-- **Reference:** GEN-01 for mathematical identities; NIST-01 for applicable customary-unit conversions; or user-supplied product/site parameter. Where a manufacturer yield, coverage, density, or layout convention is needed, the user must use the exact product/site documentation; no universal value is assumed.
-- **Review status:** Arithmetic and dimensions desk-checked; domain-specific inputs or assumptions require product/site verification.
+- **Reference:** GEN-01 for mathematical identities; NIST-01 for applicable customary-unit conversions; or user-supplied product/site parameter. GEN-01 is a general mathematical identity reference, not a domain-specific design standard. NIST-01 is relevant only to unit conversions that appear in a particular formula; it does not validate material density, product yield, coverage, installation practice, or local code assumptions. Where a manufacturer yield, coverage, density, or layout convention is needed, use the exact product/site documentation; no universal value is assumed.
+- **Review status:** Internal arithmetic and regression behavior checked; domain-specific inputs and assumptions require product/site verification. No independent professional validation is claimed.
 
 ### 18. Framing Calculator
 
@@ -257,8 +257,8 @@ The implementation contains simplified quantity estimators and idealized mechani
 - **Rounding:** Base studs and final count use ceiling. 
 - **Valid range / boundaries:** Positive length and spacing; waste 0–100%.
 - **Assumptions / limitations:** Results are estimates based on the information and assumptions entered. Actual quantities can vary with site conditions, material specifications, installation methods, compaction, waste, and local requirements. Verify plans and quantities with a qualified professional before purchasing or building.
-- **Reference:** GEN-01 for mathematical identities; NIST-01 for applicable customary-unit conversions; or user-supplied product/site parameter. Where a manufacturer yield, coverage, density, or layout convention is needed, the user must use the exact product/site documentation; no universal value is assumed.
-- **Review status:** Arithmetic and dimensions desk-checked; domain-specific inputs or assumptions require product/site verification.
+- **Reference:** GEN-01 for mathematical identities; NIST-01 for applicable customary-unit conversions; or user-supplied product/site parameter. GEN-01 is a general mathematical identity reference, not a domain-specific design standard. NIST-01 is relevant only to unit conversions that appear in a particular formula; it does not validate material density, product yield, coverage, installation practice, or local code assumptions. Where a manufacturer yield, coverage, density, or layout convention is needed, use the exact product/site documentation; no universal value is assumed.
+- **Review status:** Internal arithmetic and regression behavior checked; domain-specific inputs and assumptions require product/site verification. No independent professional validation is claimed.
 
 ### 19. Dbm To Watts
 
@@ -270,8 +270,8 @@ The implementation contains simplified quantity estimators and idealized mechani
 - **Rounding:** Power uses scientific notation for very small/large values; otherwise 4 decimals. 
 - **Valid range / boundaries:** −200 to +200 dBm.
 - **Assumptions / limitations:** Conversions are mathematical estimates based on the stated units and assumptions. Confirm precision and conventions required by your application.
-- **Reference:** GEN-01 for mathematical identities; NIST-01 for applicable customary-unit conversions; or user-supplied product/site parameter. Where a manufacturer yield, coverage, density, or layout convention is needed, the user must use the exact product/site documentation; no universal value is assumed.
-- **Review status:** Arithmetic and dimensions desk-checked; domain-specific inputs or assumptions require product/site verification.
+- **Reference:** GEN-01 for mathematical identities; NIST-01 for applicable customary-unit conversions; or user-supplied product/site parameter. GEN-01 is a general mathematical identity reference, not a domain-specific design standard. NIST-01 is relevant only to unit conversions that appear in a particular formula; it does not validate material density, product yield, coverage, installation practice, or local code assumptions. Where a manufacturer yield, coverage, density, or layout convention is needed, use the exact product/site documentation; no universal value is assumed.
+- **Review status:** Internal arithmetic and regression behavior checked; domain-specific inputs and assumptions require product/site verification. No independent professional validation is claimed.
 
 ### 20. Mortar Calculator
 
@@ -283,8 +283,8 @@ The implementation contains simplified quantity estimators and idealized mechani
 - **Rounding:** Bag count uses ceiling(volume / manufacturer yield). 
 - **Valid range / boundaries:** Positive geometry and manufacturer yield; waste 0–100%; joint < both unit face dimensions; unit depth ≤ wall thickness.
 - **Assumptions / limitations:** Mortar volume is a simplified estimate for regular rectangular masonry units and uniform joints. Actual consumption depends on unit profile, cores, joint tooling, workmanship and product mix. Bag count uses only the manufacturer yield entered by the user; confirm it on the product data sheet.
-- **Reference:** GEN-01 for mathematical identities; NIST-01 for applicable customary-unit conversions; or user-supplied product/site parameter. Where a manufacturer yield, coverage, density, or layout convention is needed, the user must use the exact product/site documentation; no universal value is assumed.
-- **Review status:** Arithmetic and dimensions desk-checked; domain-specific inputs or assumptions require product/site verification.
+- **Reference:** GEN-01 for mathematical identities; NIST-01 for applicable customary-unit conversions; or user-supplied product/site parameter. GEN-01 is a general mathematical identity reference, not a domain-specific design standard. NIST-01 is relevant only to unit conversions that appear in a particular formula; it does not validate material density, product yield, coverage, installation practice, or local code assumptions. Where a manufacturer yield, coverage, density, or layout convention is needed, use the exact product/site documentation; no universal value is assumed.
+- **Review status:** Internal arithmetic and regression behavior checked; domain-specific inputs and assumptions require product/site verification. No independent professional validation is claimed.
 
 ### 21. Metal Roof Cost Calculator
 
@@ -296,8 +296,8 @@ The implementation contains simplified quantity estimators and idealized mechani
 - **Rounding:** Displayed numeric values generally use four decimal places; integer material counts use ceiling where partial units cannot be purchased. 
 - **Valid range / boundaries:** Positive area and unit rate; waste 0–100%.
 - **Assumptions / limitations:** Results are estimates based on the information and assumptions entered. Actual quantities can vary with site conditions, material specifications, installation methods, compaction, waste, and local requirements. Verify plans and quantities with a qualified professional before purchasing or building.
-- **Reference:** GEN-01 for mathematical identities; NIST-01 for applicable customary-unit conversions; or user-supplied product/site parameter. Where a manufacturer yield, coverage, density, or layout convention is needed, the user must use the exact product/site documentation; no universal value is assumed.
-- **Review status:** Arithmetic and dimensions desk-checked; domain-specific inputs or assumptions require product/site verification.
+- **Reference:** GEN-01 for mathematical identities; NIST-01 for applicable customary-unit conversions; or user-supplied product/site parameter. GEN-01 is a general mathematical identity reference, not a domain-specific design standard. NIST-01 is relevant only to unit conversions that appear in a particular formula; it does not validate material density, product yield, coverage, installation practice, or local code assumptions. Where a manufacturer yield, coverage, density, or layout convention is needed, use the exact product/site documentation; no universal value is assumed.
+- **Review status:** Internal arithmetic and regression behavior checked; domain-specific inputs and assumptions require product/site verification. No independent professional validation is claimed.
 
 ### 22. Simplifying Radicals Calculator
 
@@ -309,8 +309,8 @@ The implementation contains simplified quantity estimators and idealized mechani
 - **Rounding:** Exact integer radical decomposition. 
 - **Valid range / boundaries:** Safe integer 0 through 1,000,000,000,000.
 - **Assumptions / limitations:** This tool illustrates a mathematical method. Check the input and interpretation for your specific assignment or application.
-- **Reference:** GEN-01 for mathematical identities; NIST-01 for applicable customary-unit conversions; or user-supplied product/site parameter. Where a manufacturer yield, coverage, density, or layout convention is needed, the user must use the exact product/site documentation; no universal value is assumed.
-- **Review status:** Arithmetic and dimensions desk-checked; domain-specific inputs or assumptions require product/site verification.
+- **Reference:** GEN-01 for mathematical identities; NIST-01 for applicable customary-unit conversions; or user-supplied product/site parameter. GEN-01 is a general mathematical identity reference, not a domain-specific design standard. NIST-01 is relevant only to unit conversions that appear in a particular formula; it does not validate material density, product yield, coverage, installation practice, or local code assumptions. Where a manufacturer yield, coverage, density, or layout convention is needed, use the exact product/site documentation; no universal value is assumed.
+- **Review status:** Internal arithmetic and regression behavior checked; domain-specific inputs and assumptions require product/site verification. No independent professional validation is claimed.
 
 ### 23. Landscape Rock Calculator
 
@@ -322,8 +322,8 @@ The implementation contains simplified quantity estimators and idealized mechani
 - **Rounding:** Displayed numeric values generally use four decimal places; integer material counts use ceiling where partial units cannot be purchased. 
 - **Valid range / boundaries:** Positive area, depth and bulk density.
 - **Assumptions / limitations:** Stone volume and weight are planning estimates. Bulk density and void space vary with material type, gradation, moisture, and placement. Confirm the density and delivery units with the supplier; rip rap placement also requires project-specific erosion and hydraulic design.
-- **Reference:** GEN-01 for mathematical identities; NIST-01 for applicable customary-unit conversions; or user-supplied product/site parameter. Where a manufacturer yield, coverage, density, or layout convention is needed, the user must use the exact product/site documentation; no universal value is assumed.
-- **Review status:** Arithmetic and dimensions desk-checked; domain-specific inputs or assumptions require product/site verification.
+- **Reference:** GEN-01 for mathematical identities; NIST-01 for applicable customary-unit conversions; or user-supplied product/site parameter. GEN-01 is a general mathematical identity reference, not a domain-specific design standard. NIST-01 is relevant only to unit conversions that appear in a particular formula; it does not validate material density, product yield, coverage, installation practice, or local code assumptions. Where a manufacturer yield, coverage, density, or layout convention is needed, use the exact product/site documentation; no universal value is assumed.
+- **Review status:** Internal arithmetic and regression behavior checked; domain-specific inputs and assumptions require product/site verification. No independent professional validation is claimed.
 
 ### 24. Paver Sand Calculator
 
@@ -335,8 +335,8 @@ The implementation contains simplified quantity estimators and idealized mechani
 - **Rounding:** Displayed numeric values generally use four decimal places; integer material counts use ceiling where partial units cannot be purchased. 
 - **Valid range / boundaries:** Positive length/width/depth; waste 0–100%.
 - **Assumptions / limitations:** This is a geometric material-volume estimate. Aggregate grading, moisture, compaction, subgrade variation and supplier measurement practices affect the delivered quantity. Confirm the order quantity and conversion factors with the material supplier.
-- **Reference:** GEN-01 for mathematical identities; NIST-01 for applicable customary-unit conversions; or user-supplied product/site parameter. Where a manufacturer yield, coverage, density, or layout convention is needed, the user must use the exact product/site documentation; no universal value is assumed.
-- **Review status:** Arithmetic and dimensions desk-checked; domain-specific inputs or assumptions require product/site verification.
+- **Reference:** GEN-01 for mathematical identities; NIST-01 for applicable customary-unit conversions; or user-supplied product/site parameter. GEN-01 is a general mathematical identity reference, not a domain-specific design standard. NIST-01 is relevant only to unit conversions that appear in a particular formula; it does not validate material density, product yield, coverage, installation practice, or local code assumptions. Where a manufacturer yield, coverage, density, or layout convention is needed, use the exact product/site documentation; no universal value is assumed.
+- **Review status:** Internal arithmetic and regression behavior checked; domain-specific inputs and assumptions require product/site verification. No independent professional validation is claimed.
 
 ### 25. Crushed Stone Calculator
 
@@ -348,8 +348,8 @@ The implementation contains simplified quantity estimators and idealized mechani
 - **Rounding:** Displayed numeric values generally use four decimal places; integer material counts use ceiling where partial units cannot be purchased. 
 - **Valid range / boundaries:** Positive length/width/depth; waste 0–100%.
 - **Assumptions / limitations:** This is a geometric material-volume estimate. Aggregate grading, moisture, compaction, subgrade variation and supplier measurement practices affect the delivered quantity. Confirm the order quantity and conversion factors with the material supplier.
-- **Reference:** GEN-01 for mathematical identities; NIST-01 for applicable customary-unit conversions; or user-supplied product/site parameter. Where a manufacturer yield, coverage, density, or layout convention is needed, the user must use the exact product/site documentation; no universal value is assumed.
-- **Review status:** Arithmetic and dimensions desk-checked; domain-specific inputs or assumptions require product/site verification.
+- **Reference:** GEN-01 for mathematical identities; NIST-01 for applicable customary-unit conversions; or user-supplied product/site parameter. GEN-01 is a general mathematical identity reference, not a domain-specific design standard. NIST-01 is relevant only to unit conversions that appear in a particular formula; it does not validate material density, product yield, coverage, installation practice, or local code assumptions. Where a manufacturer yield, coverage, density, or layout convention is needed, use the exact product/site documentation; no universal value is assumed.
+- **Review status:** Internal arithmetic and regression behavior checked; domain-specific inputs and assumptions require product/site verification. No independent professional validation is claimed.
 
 ### 26. Roof Truss Calculator
 
@@ -361,8 +361,8 @@ The implementation contains simplified quantity estimators and idealized mechani
 - **Rounding:** Displayed numeric values generally use four decimal places; integer material counts use ceiling where partial units cannot be purchased. 
 - **Valid range / boundaries:** Positive span and rise; symmetric gable only.
 - **Assumptions / limitations:** This tool provides a simplified geometry, quantity or idealized mechanics estimate only. It does not establish structural capacity, stability, connections, foundations, code compliance or site suitability. Do not use it as a substitute for project-specific engineering design.
-- **Reference:** GEN-01 for mathematical identities; NIST-01 for applicable customary-unit conversions; or user-supplied product/site parameter. Where a manufacturer yield, coverage, density, or layout convention is needed, the user must use the exact product/site documentation; no universal value is assumed.
-- **Review status:** Arithmetic and dimensions desk-checked; domain-specific inputs or assumptions require product/site verification.
+- **Reference:** GEN-01 for mathematical identities; NIST-01 for applicable customary-unit conversions; or user-supplied product/site parameter. GEN-01 is a general mathematical identity reference, not a domain-specific design standard. NIST-01 is relevant only to unit conversions that appear in a particular formula; it does not validate material density, product yield, coverage, installation practice, or local code assumptions. Where a manufacturer yield, coverage, density, or layout convention is needed, use the exact product/site documentation; no universal value is assumed.
+- **Review status:** Internal arithmetic and regression behavior checked; domain-specific inputs and assumptions require product/site verification. No independent professional validation is claimed.
 
 ### 27. Fence Post Depth Calculator
 
@@ -374,8 +374,8 @@ The implementation contains simplified quantity estimators and idealized mechani
 - **Rounding:** Displayed numeric values generally use four decimal places; integer material counts use ceiling where partial units cannot be purchased. 
 - **Valid range / boundaries:** Positive fence height, frost depth and hole diameter.
 - **Assumptions / limitations:** Results are estimates based on the information and assumptions entered. Actual quantities can vary with site conditions, material specifications, installation methods, compaction, waste, and local requirements. Verify plans and quantities with a qualified professional before purchasing or building.
-- **Reference:** GEN-01 for mathematical identities; NIST-01 for applicable customary-unit conversions; or user-supplied product/site parameter. Where a manufacturer yield, coverage, density, or layout convention is needed, the user must use the exact product/site documentation; no universal value is assumed.
-- **Review status:** Arithmetic and dimensions desk-checked; domain-specific inputs or assumptions require product/site verification.
+- **Reference:** GEN-01 for mathematical identities; NIST-01 for applicable customary-unit conversions; or user-supplied product/site parameter. GEN-01 is a general mathematical identity reference, not a domain-specific design standard. NIST-01 is relevant only to unit conversions that appear in a particular formula; it does not validate material density, product yield, coverage, installation practice, or local code assumptions. Where a manufacturer yield, coverage, density, or layout convention is needed, use the exact product/site documentation; no universal value is assumed.
+- **Review status:** Internal arithmetic and regression behavior checked; domain-specific inputs and assumptions require product/site verification. No independent professional validation is claimed.
 
 ### 28. Pond Volume Calculator
 
@@ -387,8 +387,8 @@ The implementation contains simplified quantity estimators and idealized mechani
 - **Rounding:** Displayed numeric values generally use four decimal places; integer material counts use ceiling where partial units cannot be purchased. 
 - **Valid range / boundaries:** Positive depth and dimensions for selected rectangle/circle mode.
 - **Assumptions / limitations:** Volume is estimated from ideal circular or rectangular geometry and average water depth. Irregular shorelines, shelves, sloped bottoms, rocks, and unusable water levels can change actual capacity.
-- **Reference:** GEN-01 for mathematical identities; NIST-01 for applicable customary-unit conversions; or user-supplied product/site parameter. Where a manufacturer yield, coverage, density, or layout convention is needed, the user must use the exact product/site documentation; no universal value is assumed.
-- **Review status:** Arithmetic and dimensions desk-checked; domain-specific inputs or assumptions require product/site verification.
+- **Reference:** GEN-01 for mathematical identities; NIST-01 for applicable customary-unit conversions; or user-supplied product/site parameter. GEN-01 is a general mathematical identity reference, not a domain-specific design standard. NIST-01 is relevant only to unit conversions that appear in a particular formula; it does not validate material density, product yield, coverage, installation practice, or local code assumptions. Where a manufacturer yield, coverage, density, or layout convention is needed, use the exact product/site documentation; no universal value is assumed.
+- **Review status:** Internal arithmetic and regression behavior checked; domain-specific inputs and assumptions require product/site verification. No independent professional validation is claimed.
 
 ### 29. Retaining Wall Calculator
 
@@ -400,8 +400,8 @@ The implementation contains simplified quantity estimators and idealized mechani
 - **Rounding:** Displayed numeric values generally use four decimal places; integer material counts use ceiling where partial units cannot be purchased. 
 - **Valid range / boundaries:** Positive length, height and average thickness; waste 0–100%.
 - **Assumptions / limitations:** This tool provides a simplified geometry, quantity or idealized mechanics estimate only. It does not establish structural capacity, stability, connections, foundations, code compliance or site suitability. Do not use it as a substitute for project-specific engineering design.
-- **Reference:** GEN-01 for mathematical identities; NIST-01 for applicable customary-unit conversions; or user-supplied product/site parameter. Where a manufacturer yield, coverage, density, or layout convention is needed, the user must use the exact product/site documentation; no universal value is assumed.
-- **Review status:** Arithmetic and dimensions desk-checked; domain-specific inputs or assumptions require product/site verification.
+- **Reference:** GEN-01 for mathematical identities; NIST-01 for applicable customary-unit conversions; or user-supplied product/site parameter. GEN-01 is a general mathematical identity reference, not a domain-specific design standard. NIST-01 is relevant only to unit conversions that appear in a particular formula; it does not validate material density, product yield, coverage, installation practice, or local code assumptions. Where a manufacturer yield, coverage, density, or layout convention is needed, use the exact product/site documentation; no universal value is assumed.
+- **Review status:** Internal arithmetic and regression behavior checked; domain-specific inputs and assumptions require product/site verification. No independent professional validation is claimed.
 
 ### 30. Foil Calculator
 
@@ -413,8 +413,8 @@ The implementation contains simplified quantity estimators and idealized mechani
 - **Rounding:** Displayed numeric values generally use four decimal places; integer material counts use ceiling where partial units cannot be purchased. 
 - **Valid range / boundaries:** Finite numeric coefficients within the shared ±1e12 input magnitude guard.
 - **Assumptions / limitations:** This tool illustrates a mathematical method. Check the input and interpretation for your specific assignment or application.
-- **Reference:** GEN-01 for mathematical identities; NIST-01 for applicable customary-unit conversions; or user-supplied product/site parameter. Where a manufacturer yield, coverage, density, or layout convention is needed, the user must use the exact product/site documentation; no universal value is assumed.
-- **Review status:** Arithmetic and dimensions desk-checked; domain-specific inputs or assumptions require product/site verification.
+- **Reference:** GEN-01 for mathematical identities; NIST-01 for applicable customary-unit conversions; or user-supplied product/site parameter. GEN-01 is a general mathematical identity reference, not a domain-specific design standard. NIST-01 is relevant only to unit conversions that appear in a particular formula; it does not validate material density, product yield, coverage, installation practice, or local code assumptions. Where a manufacturer yield, coverage, density, or layout convention is needed, use the exact product/site documentation; no universal value is assumed.
+- **Review status:** Internal arithmetic and regression behavior checked; domain-specific inputs and assumptions require product/site verification. No independent professional validation is claimed.
 
 ### 31. Substitution Method Calculator
 
@@ -426,8 +426,8 @@ The implementation contains simplified quantity estimators and idealized mechani
 - **Rounding:** Solution display rounded for readability; exact fractions are not guaranteed. 
 - **Valid range / boundaries:** Finite coefficients/constants within the shared ±1e12 input magnitude guard; degenerate and dependent systems classified.
 - **Assumptions / limitations:** This tool demonstrates a two-variable linear-system method using decimal arithmetic. Displayed values are rounded for readability; verify exact fractions or additional precision when required by coursework or technical work.
-- **Reference:** GEN-01 for mathematical identities; NIST-01 for applicable customary-unit conversions; or user-supplied product/site parameter. Where a manufacturer yield, coverage, density, or layout convention is needed, the user must use the exact product/site documentation; no universal value is assumed.
-- **Review status:** Arithmetic and dimensions desk-checked; domain-specific inputs or assumptions require product/site verification.
+- **Reference:** GEN-01 for mathematical identities; NIST-01 for applicable customary-unit conversions; or user-supplied product/site parameter. GEN-01 is a general mathematical identity reference, not a domain-specific design standard. NIST-01 is relevant only to unit conversions that appear in a particular formula; it does not validate material density, product yield, coverage, installation practice, or local code assumptions. Where a manufacturer yield, coverage, density, or layout convention is needed, use the exact product/site documentation; no universal value is assumed.
+- **Review status:** Internal arithmetic and regression behavior checked; domain-specific inputs and assumptions require product/site verification. No independent professional validation is claimed.
 
 ### 32. Lumber Calculator
 
@@ -439,8 +439,8 @@ The implementation contains simplified quantity estimators and idealized mechani
 - **Rounding:** Board feet shown to 4 decimals. 
 - **Valid range / boundaries:** Positive dimensions/quantity; quantity integer ≤ 100,000; waste 0–100%.
 - **Assumptions / limitations:** Board-foot totals are based on the dimensions entered and the conventional nominal-dimension formula. Actual surfaced sizes, rough-sawn stock, defects, grading and supplier billing practices can change the purchasable quantity.
-- **Reference:** GEN-01 for mathematical identities; NIST-01 for applicable customary-unit conversions; or user-supplied product/site parameter. Where a manufacturer yield, coverage, density, or layout convention is needed, the user must use the exact product/site documentation; no universal value is assumed.
-- **Review status:** Arithmetic and dimensions desk-checked; domain-specific inputs or assumptions require product/site verification.
+- **Reference:** GEN-01 for mathematical identities; NIST-01 for applicable customary-unit conversions; or user-supplied product/site parameter. GEN-01 is a general mathematical identity reference, not a domain-specific design standard. NIST-01 is relevant only to unit conversions that appear in a particular formula; it does not validate material density, product yield, coverage, installation practice, or local code assumptions. Where a manufacturer yield, coverage, density, or layout convention is needed, use the exact product/site documentation; no universal value is assumed.
+- **Review status:** Internal arithmetic and regression behavior checked; domain-specific inputs and assumptions require product/site verification. No independent professional validation is claimed.
 
 ### 33. Wainscoting Calculator
 
@@ -452,8 +452,8 @@ The implementation contains simplified quantity estimators and idealized mechani
 - **Rounding:** Counts use ceiling. 
 - **Valid range / boundaries:** Positive wall length/height and coverage; waste 0–100%.
 - **Assumptions / limitations:** Coverage-unit quantities are estimates based on entered wall dimensions and product coverage. Actual requirements depend on panel exposure, overlap, openings, trim, cuts and installation instructions. Confirm coverage with the manufacturer.
-- **Reference:** GEN-01 for mathematical identities; NIST-01 for applicable customary-unit conversions; or user-supplied product/site parameter. Where a manufacturer yield, coverage, density, or layout convention is needed, the user must use the exact product/site documentation; no universal value is assumed.
-- **Review status:** Arithmetic and dimensions desk-checked; domain-specific inputs or assumptions require product/site verification.
+- **Reference:** GEN-01 for mathematical identities; NIST-01 for applicable customary-unit conversions; or user-supplied product/site parameter. GEN-01 is a general mathematical identity reference, not a domain-specific design standard. NIST-01 is relevant only to unit conversions that appear in a particular formula; it does not validate material density, product yield, coverage, installation practice, or local code assumptions. Where a manufacturer yield, coverage, density, or layout convention is needed, use the exact product/site documentation; no universal value is assumed.
+- **Review status:** Internal arithmetic and regression behavior checked; domain-specific inputs and assumptions require product/site verification. No independent professional validation is claimed.
 
 ### 34. Snow Load Calculator
 
@@ -478,8 +478,8 @@ The implementation contains simplified quantity estimators and idealized mechani
 - **Rounding:** Displayed numeric values generally use four decimal places; integer material counts use ceiling where partial units cannot be purchased. 
 - **Valid range / boundaries:** Positive length/width/depth; waste 0–100%.
 - **Assumptions / limitations:** This is a geometric material-volume estimate. Aggregate grading, moisture, compaction, subgrade variation and supplier measurement practices affect the delivered quantity. Confirm the order quantity and conversion factors with the material supplier.
-- **Reference:** GEN-01 for mathematical identities; NIST-01 for applicable customary-unit conversions; or user-supplied product/site parameter. Where a manufacturer yield, coverage, density, or layout convention is needed, the user must use the exact product/site documentation; no universal value is assumed.
-- **Review status:** Arithmetic and dimensions desk-checked; domain-specific inputs or assumptions require product/site verification.
+- **Reference:** GEN-01 for mathematical identities; NIST-01 for applicable customary-unit conversions; or user-supplied product/site parameter. GEN-01 is a general mathematical identity reference, not a domain-specific design standard. NIST-01 is relevant only to unit conversions that appear in a particular formula; it does not validate material density, product yield, coverage, installation practice, or local code assumptions. Where a manufacturer yield, coverage, density, or layout convention is needed, use the exact product/site documentation; no universal value is assumed.
+- **Review status:** Internal arithmetic and regression behavior checked; domain-specific inputs and assumptions require product/site verification. No independent professional validation is claimed.
 
 ### 36. Rip Rap Calculator
 
@@ -491,8 +491,8 @@ The implementation contains simplified quantity estimators and idealized mechani
 - **Rounding:** Displayed numeric values generally use four decimal places; integer material counts use ceiling where partial units cannot be purchased. 
 - **Valid range / boundaries:** Positive area, depth and bulk density.
 - **Assumptions / limitations:** Stone volume and weight are planning estimates. Bulk density and void space vary with material type, gradation, moisture, and placement. Confirm the density and delivery units with the supplier; rip rap placement also requires project-specific erosion and hydraulic design.
-- **Reference:** GEN-01 for mathematical identities; NIST-01 for applicable customary-unit conversions; or user-supplied product/site parameter. Where a manufacturer yield, coverage, density, or layout convention is needed, the user must use the exact product/site documentation; no universal value is assumed.
-- **Review status:** Arithmetic and dimensions desk-checked; domain-specific inputs or assumptions require product/site verification.
+- **Reference:** GEN-01 for mathematical identities; NIST-01 for applicable customary-unit conversions; or user-supplied product/site parameter. GEN-01 is a general mathematical identity reference, not a domain-specific design standard. NIST-01 is relevant only to unit conversions that appear in a particular formula; it does not validate material density, product yield, coverage, installation practice, or local code assumptions. Where a manufacturer yield, coverage, density, or layout convention is needed, use the exact product/site documentation; no universal value is assumed.
+- **Review status:** Internal arithmetic and regression behavior checked; domain-specific inputs and assumptions require product/site verification. No independent professional validation is claimed.
 
 ### 37. Beam Deflection Calculator
 
@@ -517,8 +517,8 @@ The implementation contains simplified quantity estimators and idealized mechani
 - **Rounding:** Count uses ceiling(length / spacing) + 1. 
 - **Valid range / boundaries:** Positive span, on-center spacing and floor length; count is a layout estimate.
 - **Assumptions / limitations:** This tool provides a simplified geometry, quantity or idealized mechanics estimate only. It does not establish structural capacity, stability, connections, foundations, code compliance or site suitability. Do not use it as a substitute for project-specific engineering design.
-- **Reference:** GEN-01 for mathematical identities; NIST-01 for applicable customary-unit conversions; or user-supplied product/site parameter. Where a manufacturer yield, coverage, density, or layout convention is needed, the user must use the exact product/site documentation; no universal value is assumed.
-- **Review status:** Arithmetic and dimensions desk-checked; domain-specific inputs or assumptions require product/site verification.
+- **Reference:** GEN-01 for mathematical identities; NIST-01 for applicable customary-unit conversions; or user-supplied product/site parameter. GEN-01 is a general mathematical identity reference, not a domain-specific design standard. NIST-01 is relevant only to unit conversions that appear in a particular formula; it does not validate material density, product yield, coverage, installation practice, or local code assumptions. Where a manufacturer yield, coverage, density, or layout convention is needed, use the exact product/site documentation; no universal value is assumed.
+- **Review status:** Internal arithmetic and regression behavior checked; domain-specific inputs and assumptions require product/site verification. No independent professional validation is claimed.
 
 ### 39. Deck Stain Calculator
 
@@ -530,8 +530,8 @@ The implementation contains simplified quantity estimators and idealized mechani
 - **Rounding:** Gallons shown to 4 decimals. 
 - **Valid range / boundaries:** Positive area, coverage and coats; coats integer 1–10; waste 0–100%.
 - **Assumptions / limitations:** Results are estimates based on the information and assumptions entered. Actual quantities can vary with site conditions, material specifications, installation methods, compaction, waste, and local requirements. Verify plans and quantities with a qualified professional before purchasing or building.
-- **Reference:** GEN-01 for mathematical identities; NIST-01 for applicable customary-unit conversions; or user-supplied product/site parameter. Where a manufacturer yield, coverage, density, or layout convention is needed, the user must use the exact product/site documentation; no universal value is assumed.
-- **Review status:** Arithmetic and dimensions desk-checked; domain-specific inputs or assumptions require product/site verification.
+- **Reference:** GEN-01 for mathematical identities; NIST-01 for applicable customary-unit conversions; or user-supplied product/site parameter. GEN-01 is a general mathematical identity reference, not a domain-specific design standard. NIST-01 is relevant only to unit conversions that appear in a particular formula; it does not validate material density, product yield, coverage, installation practice, or local code assumptions. Where a manufacturer yield, coverage, density, or layout convention is needed, use the exact product/site documentation; no universal value is assumed.
+- **Review status:** Internal arithmetic and regression behavior checked; domain-specific inputs and assumptions require product/site verification. No independent professional validation is claimed.
 
 ### 40. Square Yards Calculator
 
@@ -543,8 +543,8 @@ The implementation contains simplified quantity estimators and idealized mechani
 - **Rounding:** Displayed numeric values generally use four decimal places; integer material counts use ceiling where partial units cannot be purchased. 
 - **Valid range / boundaries:** Positive length and width in feet.
 - **Assumptions / limitations:** Results are estimates based on the information and assumptions entered. Actual quantities can vary with site conditions, material specifications, installation methods, compaction, waste, and local requirements. Verify plans and quantities with a qualified professional before purchasing or building.
-- **Reference:** GEN-01 for mathematical identities; NIST-01 for applicable customary-unit conversions; or user-supplied product/site parameter. Where a manufacturer yield, coverage, density, or layout convention is needed, the user must use the exact product/site documentation; no universal value is assumed.
-- **Review status:** Arithmetic and dimensions desk-checked; domain-specific inputs or assumptions require product/site verification.
+- **Reference:** GEN-01 for mathematical identities; NIST-01 for applicable customary-unit conversions; or user-supplied product/site parameter. GEN-01 is a general mathematical identity reference, not a domain-specific design standard. NIST-01 is relevant only to unit conversions that appear in a particular formula; it does not validate material density, product yield, coverage, installation practice, or local code assumptions. Where a manufacturer yield, coverage, density, or layout convention is needed, use the exact product/site documentation; no universal value is assumed.
+- **Review status:** Internal arithmetic and regression behavior checked; domain-specific inputs and assumptions require product/site verification. No independent professional validation is claimed.
 
 ### 41. Beam Load Calculator
 
@@ -569,8 +569,8 @@ The implementation contains simplified quantity estimators and idealized mechani
 - **Rounding:** Counts use ceiling. 
 - **Valid range / boundaries:** Positive wall length/height and coverage; waste 0–100%.
 - **Assumptions / limitations:** Coverage-unit quantities are estimates based on entered wall dimensions and product coverage. Actual requirements depend on panel exposure, overlap, openings, trim, cuts and installation instructions. Confirm coverage with the manufacturer.
-- **Reference:** GEN-01 for mathematical identities; NIST-01 for applicable customary-unit conversions; or user-supplied product/site parameter. Where a manufacturer yield, coverage, density, or layout convention is needed, the user must use the exact product/site documentation; no universal value is assumed.
-- **Review status:** Arithmetic and dimensions desk-checked; domain-specific inputs or assumptions require product/site verification.
+- **Reference:** GEN-01 for mathematical identities; NIST-01 for applicable customary-unit conversions; or user-supplied product/site parameter. GEN-01 is a general mathematical identity reference, not a domain-specific design standard. NIST-01 is relevant only to unit conversions that appear in a particular formula; it does not validate material density, product yield, coverage, installation practice, or local code assumptions. Where a manufacturer yield, coverage, density, or layout convention is needed, use the exact product/site documentation; no universal value is assumed.
+- **Review status:** Internal arithmetic and regression behavior checked; domain-specific inputs and assumptions require product/site verification. No independent professional validation is claimed.
 
 ### 43. Stone Weight Calculator
 
@@ -582,8 +582,8 @@ The implementation contains simplified quantity estimators and idealized mechani
 - **Rounding:** Displayed numeric values generally use four decimal places; integer material counts use ceiling where partial units cannot be purchased. 
 - **Valid range / boundaries:** Positive area, depth and bulk density.
 - **Assumptions / limitations:** Results are estimates based on the information and assumptions entered. Actual quantities can vary with site conditions, material specifications, installation methods, compaction, waste, and local requirements. Verify plans and quantities with a qualified professional before purchasing or building.
-- **Reference:** GEN-01 for mathematical identities; NIST-01 for applicable customary-unit conversions; or user-supplied product/site parameter. Where a manufacturer yield, coverage, density, or layout convention is needed, the user must use the exact product/site documentation; no universal value is assumed.
-- **Review status:** Arithmetic and dimensions desk-checked; domain-specific inputs or assumptions require product/site verification.
+- **Reference:** GEN-01 for mathematical identities; NIST-01 for applicable customary-unit conversions; or user-supplied product/site parameter. GEN-01 is a general mathematical identity reference, not a domain-specific design standard. NIST-01 is relevant only to unit conversions that appear in a particular formula; it does not validate material density, product yield, coverage, installation practice, or local code assumptions. Where a manufacturer yield, coverage, density, or layout convention is needed, use the exact product/site documentation; no universal value is assumed.
+- **Review status:** Internal arithmetic and regression behavior checked; domain-specific inputs and assumptions require product/site verification. No independent professional validation is claimed.
 
 ### 44. Miter Angle Calculator
 
@@ -595,8 +595,8 @@ The implementation contains simplified quantity estimators and idealized mechani
 - **Rounding:** Saw angle shown to 4 decimals. 
 - **Valid range / boundaries:** Included corner angle strictly between 0° and 180°.
 - **Assumptions / limitations:** The result assumes a symmetrical joint and gives the saw setting measured from a square crosscut. Compound angles, unequal miters, bevel cuts, trim profiles, blade kerf, and tool calibration are not modeled.
-- **Reference:** GEN-01 for mathematical identities; NIST-01 for applicable customary-unit conversions; or user-supplied product/site parameter. Where a manufacturer yield, coverage, density, or layout convention is needed, the user must use the exact product/site documentation; no universal value is assumed.
-- **Review status:** Arithmetic and dimensions desk-checked; domain-specific inputs or assumptions require product/site verification.
+- **Reference:** GEN-01 for mathematical identities; NIST-01 for applicable customary-unit conversions; or user-supplied product/site parameter. GEN-01 is a general mathematical identity reference, not a domain-specific design standard. NIST-01 is relevant only to unit conversions that appear in a particular formula; it does not validate material density, product yield, coverage, installation practice, or local code assumptions. Where a manufacturer yield, coverage, density, or layout convention is needed, use the exact product/site documentation; no universal value is assumed.
+- **Review status:** Internal arithmetic and regression behavior checked; domain-specific inputs and assumptions require product/site verification. No independent professional validation is claimed.
 
 ### 45. Elimination Method Calculator
 
@@ -608,8 +608,8 @@ The implementation contains simplified quantity estimators and idealized mechani
 - **Rounding:** Solution display rounded for readability; exact fractions are not guaranteed. 
 - **Valid range / boundaries:** Finite coefficients/constants within the shared ±1e12 input magnitude guard; degenerate and dependent systems classified.
 - **Assumptions / limitations:** This tool demonstrates a two-variable linear-system method using decimal arithmetic. Displayed values are rounded for readability; verify exact fractions or additional precision when required by coursework or technical work.
-- **Reference:** GEN-01 for mathematical identities; NIST-01 for applicable customary-unit conversions; or user-supplied product/site parameter. Where a manufacturer yield, coverage, density, or layout convention is needed, the user must use the exact product/site documentation; no universal value is assumed.
-- **Review status:** Arithmetic and dimensions desk-checked; domain-specific inputs or assumptions require product/site verification.
+- **Reference:** GEN-01 for mathematical identities; NIST-01 for applicable customary-unit conversions; or user-supplied product/site parameter. GEN-01 is a general mathematical identity reference, not a domain-specific design standard. NIST-01 is relevant only to unit conversions that appear in a particular formula; it does not validate material density, product yield, coverage, installation practice, or local code assumptions. Where a manufacturer yield, coverage, density, or layout convention is needed, use the exact product/site documentation; no universal value is assumed.
+- **Review status:** Internal arithmetic and regression behavior checked; domain-specific inputs and assumptions require product/site verification. No independent professional validation is claimed.
 
 ### 46. French Drain Calculator
 
@@ -621,8 +621,8 @@ The implementation contains simplified quantity estimators and idealized mechani
 - **Rounding:** Volumes/drop shown to 4 decimals. 
 - **Valid range / boundaries:** Positive geometry/diameter/density; slope and waste 0–100%; pipe outside diameter must fit trench width and depth.
 - **Assumptions / limitations:** This estimate uses a rectangular trench cross-section and subtracts the full cylindrical pipe outside-diameter displacement. It requires the pipe diameter to fit within both trench width and depth. It does not design drainage capacity, bedding clearance, filter fabric, perforations, fittings, cleanouts, outlet conditions, or soil suitability. Real trenches and bedding are irregular; verify the layout for site conditions.
-- **Reference:** GEN-01 for mathematical identities; NIST-01 for applicable customary-unit conversions; or user-supplied product/site parameter. Where a manufacturer yield, coverage, density, or layout convention is needed, the user must use the exact product/site documentation; no universal value is assumed.
-- **Review status:** Arithmetic and dimensions desk-checked; domain-specific inputs or assumptions require product/site verification.
+- **Reference:** GEN-01 for mathematical identities; NIST-01 for applicable customary-unit conversions; or user-supplied product/site parameter. GEN-01 is a general mathematical identity reference, not a domain-specific design standard. NIST-01 is relevant only to unit conversions that appear in a particular formula; it does not validate material density, product yield, coverage, installation practice, or local code assumptions. Where a manufacturer yield, coverage, density, or layout convention is needed, use the exact product/site documentation; no universal value is assumed.
+- **Review status:** Internal arithmetic and regression behavior checked; domain-specific inputs and assumptions require product/site verification. No independent professional validation is claimed.
 
 ### 47. Psi To Gpm
 
@@ -647,8 +647,8 @@ The implementation contains simplified quantity estimators and idealized mechani
 - **Rounding:** Displayed numeric values generally use four decimal places; integer material counts use ceiling where partial units cannot be purchased. 
 - **Valid range / boundaries:** Any finite numeric value within the shared ±1e12 input magnitude guard.
 - **Assumptions / limitations:** Conversions are mathematical estimates based on the stated units and assumptions. Confirm precision and conventions required by your application.
-- **Reference:** GEN-01 for mathematical identities; NIST-01 for applicable customary-unit conversions; or user-supplied product/site parameter. Where a manufacturer yield, coverage, density, or layout convention is needed, the user must use the exact product/site documentation; no universal value is assumed.
-- **Review status:** Arithmetic and dimensions desk-checked; domain-specific inputs or assumptions require product/site verification.
+- **Reference:** GEN-01 for mathematical identities; NIST-01 for applicable customary-unit conversions; or user-supplied product/site parameter. GEN-01 is a general mathematical identity reference, not a domain-specific design standard. NIST-01 is relevant only to unit conversions that appear in a particular formula; it does not validate material density, product yield, coverage, installation practice, or local code assumptions. Where a manufacturer yield, coverage, density, or layout convention is needed, use the exact product/site documentation; no universal value is assumed.
+- **Review status:** Internal arithmetic and regression behavior checked; domain-specific inputs and assumptions require product/site verification. No independent professional validation is claimed.
 
 ### 49. Turkey Thawing Calculator
 

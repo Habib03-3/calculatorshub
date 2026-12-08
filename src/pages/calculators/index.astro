@@ -1,4 +1,19 @@
 ---
 import BaseLayout from '../../layouts/BaseLayout.astro'; import CalculatorCard from '../../components/CalculatorCard.astro'; import calculators from '../../data/calculators.json'; import Search from '../../components/Search.astro';
 ---
-<BaseLayout title="All Calculators | CalcucalculatorsHubs" description="Browse all 50 free online calculators across construction, math, conversion, health, and food topics."><section class="page-hero"><div class="container"><span class="eyebrow">THE CALCULATOR DIRECTORY</span><h1>All Calculators</h1><p>Explore the full collection of practical tools and transparent calculation methods.</p><Search /></div></section><section class="section"><div class="container"><p class="results-count">{calculators.length} calculators available</p><div class="calculator-grid">{calculators.map(calculator=><CalculatorCard calculator={calculator}/>)}</div></div></section></BaseLayout>
+<BaseLayout title="All Calculators | CalcucalculatorsHubs" description="Browse all 50 free online calculators across construction, math, conversion, health, and food topics."><section class="page-hero"><div class="container"><span class="eyebrow">THE CALCULATOR DIRECTORY</span><h1>All Calculators</h1><p>Explore the full collection of practical tools and transparent calculation methods.</p><Search /></div></section><section class="section"><div class="container"><div class="directory-controls"><label for="directory-category">Filter by category</label><select id="directory-category"><option value="all">All categories</option>{[...new Set(calculators.map(calculator=>calculator.category))].map(category=><option value={category.toLowerCase()}>{category}</option>)}</select><p class="results-count" id="directory-count" aria-live="polite">{calculators.length} calculators available</p></div><div class="calculator-grid" id="directory-grid">{calculators.map(calculator=><CalculatorCard calculator={calculator}/>)}</div></div></section><script>
+  const categoryFilter = document.querySelector('#directory-category');
+  const directoryCards = [...document.querySelectorAll('#directory-grid .calculator-card')];
+  const directoryCount = document.querySelector('#directory-count');
+  categoryFilter?.addEventListener('change', () => {
+    const selected = categoryFilter.value;
+    let visible = 0;
+    directoryCards.forEach(card => {
+      const show = selected === 'all' || card.dataset.cat === selected;
+      card.hidden = !show;
+      if (show) visible += 1;
+    });
+    directoryCount.textContent = `${visible} calculator${visible === 1 ? '' : 's'} available`;
+  });
+</script>
+</BaseLayout>

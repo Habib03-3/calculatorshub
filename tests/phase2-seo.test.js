@@ -30,9 +30,13 @@ test('all five category pages have useful category-specific guidance and valid c
   assert.match(read('src/pages/categories/[slug].astro'), /category\.guide/);
 });
 
-test('calculator pages state the unit-system and no automatic conversion behaviour', () => {
+test('calculator pages explain displayed units and formula-driven conversions', () => {
   const page = read('src/pages/calculators/[slug].astro');
-  assert.match(page, /does not detect your location or automatically convert entered values/);
+  assert.match(page, /Use the unit or format displayed beside each field/);
+  assert.match(page, /Where the formula requires a unit conversion|The formula uses the displayed units/);
+  const data = JSON.parse(read('src/data/calculators.json'));
+  assert.ok(data.find(c => c.slug === 'asphalt-calculator').steps.some(step => step.includes('converts thickness to feet')));
+  assert.ok(data.find(c => c.slug === 'beam-deflection-calculator').formula.includes('P L'));
 });
 
 test('social preview metadata uses the existing optimized 1024px logo', () => {

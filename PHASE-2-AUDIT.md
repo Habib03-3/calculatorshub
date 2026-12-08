@@ -1,3 +1,5 @@
+> **Historical report:** This document records an earlier phase and is superseded by `FINAL_REMEDIATION_REPORT.md` for the current source status. Use `TECHNICAL_SEO_VERIFICATION.md` and `REMAINING_ISSUES.md` for current verification and outstanding manual checks.
+
 > **Historical report notice:** This is a historical Phase 2 report. Its test counts and verification statements describe Phase 2 only; use PHASE-4.1-FINAL-AUDIT.md for current status.
 
 > **Historical report:** This file records Phase 2 findings and validation. Phase 3 and Phase 4 changes supersede earlier status statements. For current source status and remaining QA, see [PHASE-4-AUDIT.md](./PHASE-4-AUDIT.md).

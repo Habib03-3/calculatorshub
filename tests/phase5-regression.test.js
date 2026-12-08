@@ -111,7 +111,7 @@ test('public indexing is enabled and sitemap advertises the canonical public URL
   assert.match(site, /https:\/\/calcucalculatorshubs\.online/);
   assert.match(site, /allowIndexing: true/);
   assert.match(layout, /'index, follow'/);
-  assert.doesNotMatch(layout, /noindex|nofollow/i);
+  assert.match(layout, /robotsOverride \|\| \(site\.allowIndexing \? 'index, follow' : 'noindex, follow'\)/);
   assert.ok(robots.includes('Allow: /') && robots.includes('Sitemap:'));
   assert.doesNotMatch(sitemap, /'\/blog\/'/);
   assert.match(sitemap, /calculators\.map/);
@@ -131,4 +131,11 @@ test('site templates provide skip navigation, labeled search/forms and live resu
   assert.match(calculatorPage, /id="calc-error" class="calc-error" role="alert"/);
   assert.match(calculatorPage, /id="calc-result" class="calc-result" aria-live="polite"/);
   assert.match(css, /button:focus-visible[^}]*outline:3px solid #1768b7/);
+});
+
+
+test('Food category is indexable even when it contains only one calculator', () => {
+  const categoryPage = fs.readFileSync(new URL('../src/pages/categories/[slug].astro', import.meta.url), 'utf8');
+  assert.match(categoryPage, /const robots = 'index, follow';/);
+  assert.doesNotMatch(categoryPage, /category\.slug === 'food'.*noindex/);
 });

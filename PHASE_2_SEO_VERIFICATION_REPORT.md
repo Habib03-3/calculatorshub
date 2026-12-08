@@ -1,3 +1,7 @@
+> **Historical report/checklist:** This file belongs to an earlier project phase. The current source status is documented in `FINAL_REMEDIATION_REPORT.md`, `TECHNICAL_SEO_VERIFICATION.md`, and `REMAINING_ISSUES.md`.
+
+> **Historical report:** This document records an earlier phase and is superseded by `FINAL_REMEDIATION_REPORT.md` for the current source status. Use `TECHNICAL_SEO_VERIFICATION.md` and `REMAINING_ISSUES.md` for current verification and outstanding manual checks.
+
 # Phase 2 SEO Remaining Issues, Live Verification & Final Optimization
 
 **Project:** CalculatorsHub / current in-code brand `CalcucalculatorsHubs`  

@@ -14,7 +14,7 @@ import BaseLayout from '../layouts/BaseLayout.astro';
       <button class="button button-primary" id="contact-submit" type="submit">Send message</button>
       <p class="muted small" id="contact-status" role="status" aria-live="polite"></p>
     </form>
-    <script is:inline>
+    <script>
       const contactForm = document.querySelector('#contact-form');
       const contactStatus = document.querySelector('#contact-status');
       const contactSubmit = document.querySelector('#contact-submit');

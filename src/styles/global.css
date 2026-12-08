@@ -328,3 +328,17 @@ button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,su
   html{scroll-behavior:auto}
   *,*::before,*::after{animation:none!important;transition:none!important}
 }
+
+
+/* Directory and content-quality improvements */
+.directory-controls { display:flex; flex-wrap:wrap; align-items:center; gap:.75rem 1rem; margin:0 0 1.25rem; }
+.directory-controls label { font-weight:600; }
+.directory-controls select { min-width:12rem; padding:.65rem .8rem; border:1px solid var(--border, #d5dce5); border-radius:.5rem; background:#fff; color:inherit; }
+.directory-controls .results-count { margin:0; }
+#directory-grid .calculator-card[hidden] { display:none; }
+.category-subcategories { display:grid; gap:2rem; }
+.subcategory { padding-bottom:1.5rem; border-bottom:1px solid var(--border, #e5e7eb); }
+.subcategory > p { max-width:70ch; color:var(--muted, #5b6573); }
+.byline { margin-top:.75rem; font-size:.9rem; color:var(--muted, #5b6573); }
+.review-note { margin:1rem 0; padding:1rem; border:1px solid var(--border, #d5dce5); border-radius:.75rem; background:var(--surface-soft, #f8fafc); }
+.review-note p:last-child { margin-bottom:0; }

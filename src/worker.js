@@ -1,6 +1,4 @@
 const RESEND_ENDPOINT = 'https://api.resend.com/emails';
-const DESTINATION_EMAIL = 'habibwebdeveloper3@gmail.com';
-const TEST_SENDER = 'CalcucalculatorsHubs <onboarding@resend.dev>';
 const MAX_BODY_BYTES = 12_000;
 
 function json(data, status = 200) {
@@ -27,7 +25,7 @@ async function handleContact(request, env) {
   const origin = request.headers.get('Origin');
   const expectedOrigin = `${requestUrl.protocol}//${requestUrl.host}`;
   const configuredOrigin = (env.ALLOWED_ORIGIN || '').replace(/\/$/, '');
-  if (!origin || origin !== expectedOrigin || (configuredOrigin && origin !== configuredOrigin)) {
+  if (!configuredOrigin || !origin || origin !== expectedOrigin || origin !== configuredOrigin) {
     return json({ error: 'Request origin could not be verified.' }, 403);
   }
 
@@ -48,7 +46,10 @@ async function handleContact(request, env) {
   let data;
   try {
     const raw = await request.text();
-    if (raw.length > MAX_BODY_BYTES) return json({ error: 'Message is too large.' }, 413);
+    // Content-Length may be absent or inaccurate; enforce the limit in UTF-8 bytes, not JS characters.
+    if (new TextEncoder().encode(raw).byteLength > MAX_BODY_BYTES) {
+      return json({ error: 'Message is too large.' }, 413);
+    }
     data = JSON.parse(raw);
   } catch {
     return json({ error: 'Invalid JSON request.' }, 400);
@@ -66,7 +67,11 @@ async function handleContact(request, env) {
   if (name.length < 2 || subject.length < 3 || message.length < 10) {
     return json({ error: 'Please provide a little more detail in each field.' }, 400);
   }
-  if (!env.RESEND_API_KEY) return json({ error: 'The contact service is not configured yet. Please try again later.' }, 503);
+  const destinationEmail = cleanText(env.CONTACT_TO_EMAIL, 254);
+  const sender = cleanText(env.RESEND_FROM, 254);
+  if (!env.RESEND_API_KEY || !validEmail(destinationEmail) || !sender || !sender.includes('<') || !sender.includes('>')) {
+    return json({ error: 'The contact service is not configured yet. Please try again later.' }, 503);
+  }
 
   const safeSubject = subject.replace(/[\r\n]+/g, ' ').slice(0, 160);
   const text = [
@@ -89,8 +94,8 @@ async function handleContact(request, env) {
         'Content-Type': 'application/json'
       },
       body: JSON.stringify({
-        from: env.RESEND_FROM || TEST_SENDER,
-        to: [DESTINATION_EMAIL],
+        from: sender,
+        to: [destinationEmail],
         reply_to: email,
         subject: `CalcucalculatorsHubs contact: ${safeSubject}`,
         text

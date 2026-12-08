@@ -27,8 +27,8 @@ npm run preview
 - Public pages use absolute HTTPS canonical URLs on `https://calcucalculatorshubs.online`.
 - Public pages default to `index, follow`.
 - `robots.txt` allows public crawling and advertises `https://calcucalculatorshubs.online/sitemap.xml`.
-- `sitemap.xml` includes the homepage, calculator directory, category directory, all category pages, all 50 calculator pages, informational/legal pages, and the public blog index.
-- The blog is currently a Coming Soon page. It is indexable because this migration explicitly requests indexing of the public blog index; consider publishing useful articles before prioritizing it in search.
+- `sitemap.xml` includes the homepage, calculator directory, category directory, all category pages, all 50 calculator pages, and informational/legal pages. The noindex blog index is intentionally excluded.
+- The blog is currently a Coming Soon page, carries `noindex, follow`, and is excluded from the sitemap until useful articles are ready. The 404 page is also `noindex, follow`. Food category remains `index, follow`.
 - Private/admin/API paths are not added to the sitemap. The Worker contact endpoint remains `/api/contact`.
 
 ## Cloudflare Worker setup (manual dashboard work required)
@@ -38,14 +38,14 @@ This archive does not change live DNS, Cloudflare settings, or production deploy
 2. Deploy the Worker only when you are ready, using your normal reviewed release process.
 3. Attach `calcucalculatorshubs.online` as a custom domain to the intended Cloudflare Worker and confirm DNS and HTTPS.
 4. If using `www.calcucalculatorshubs.online`, configure a Cloudflare redirect rule from `https://www.calcucalculatorshubs.online/*` to `https://calcucalculatorshubs.online/$1` with status 301. Do not route the www hostname to a second origin.
-5. Set the Worker variable `ALLOWED_ORIGIN` to `https://calcucalculatorshubs.online`.
-6. Store `RESEND_API_KEY` as a Worker secret. For production email, verify a sender domain with Resend and set `RESEND_FROM` to an address on that verified domain.
-7. Confirm the apex domain serves the site over HTTPS, test `/api/contact`, `/robots.txt`, and `/sitemap.xml`, then submit the sitemap in Google Search Console.
+5. Set Worker variables `ALLOWED_ORIGIN=https://calcucalculatorshubs.online`, `CONTACT_TO_EMAIL` (the intended owner inbox), and `RESEND_FROM` (a sender identity on a domain verified in Resend).
+6. Store `RESEND_API_KEY` as a Worker secret. The contact API intentionally returns a safe configuration error until all required values are present.
+7. Confirm the apex domain serves the site over HTTPS, test `/api/contact`, `/robots.txt`, and `/sitemap.xml`, then submit the sitemap in Google Search Console only when launch is approved.
 
-The Worker uses Workers Static Assets and handles `/api/contact`; no Cloudflare Pages adapter is used. Existing rate limiting and API validation remain in place.
+The Worker uses Workers Static Assets and handles `/api/contact`; no Cloudflare Pages adapter is used. The Wrangler configuration declares a `CONTACT_LIMITER` binding (5 requests per minute per IP); confirm this binding is active in the deployed Worker. The API also validates origin, content type, field lengths, UTF-8 request-body size and the honeypot.
 
 ## Contact form
-The contact form sends JSON to `/api/contact`. The Worker validates origin, content type, fields, honeypot, and rate limit, then sends email through Resend. The API key remains server-side. Configure the production `ALLOWED_ORIGIN`, `RESEND_API_KEY`, and (if applicable) `RESEND_FROM` values in Cloudflare.
+The contact form sends JSON to `/api/contact`. The Worker requires an exact configured origin, validates content type and fields, checks a honeypot and rate limit, and sends email through Resend only when `CONTACT_TO_EMAIL`, `RESEND_FROM`, and the `RESEND_API_KEY` secret are configured. No destination inbox or test sender is hard-coded in the Worker.
 
 ## Calculation scope and limitations
 - Calculation logic is centralized in `src/lib/calculations.js`.
@@ -62,9 +62,18 @@ src/
   lib/               Calculation engine and site configuration
   pages/              Home, categories, calculators, legal, blog, robots and sitemap
   styles/             Responsive design system
-public/               Logo, favicon, manifest and static assets
+public/               Logo, favicon, manifest, 50 calculator OG PNGs and static assets
 tests/               Calculation and Worker regression tests
 ```
 
-## Verification status
-See the migration report delivered with this archive for the commands actually run and any remaining environment limitations. Do not treat historical phase audit results as proof that this migrated archive has passed a clean install, production build, browser QA, or Cloudflare preview.
+## Final remediation status
+See `FINAL_REMEDIATION_REPORT.md`, `TECHNICAL_SEO_VERIFICATION.md`, and `REMAINING_ISSUES.md` for the current authoritative status. Historical phase reports are retained as history and are superseded by the final remediation report. Automated tests are run against this archive; a clean Astro build and deployed Cloudflare/browser verification must still be completed in an environment where `npm ci` succeeds.
+
+## GitHub upload file-count optimization
+
+The 50 calculator-specific social preview images are generated by the Astro route
+`src/pages/og/[slug].svg.ts`, so they do not need 50 separate PNG files in `public/og/`.
+Each calculator page points to its own `/og/<calculator-slug>.svg` image URL.
+This keeps the source repository below GitHub's 100-file browser-upload batch limit.
+Some social platforms have limited SVG preview support, so test the deployed preview
+on the platforms where you plan to share calculator links.

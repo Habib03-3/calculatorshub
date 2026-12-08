@@ -24,11 +24,12 @@ Visitors may submit corrections through the Contact Us page. See the separate Co
 
 ## Owner confirmations required before publication
 
-- **[OWNER TO CONFIRM]** Official public brand name and legal/publishing entity, if any.
-- **[OWNER TO CONFIRM]** Who creates and maintains calculator and editorial content (person, team or organisation); publish names only with permission.
+- **Public brand name:** CalcucalculatorsHubs.
+- **Content author and maintainer:** Habib Ullah.
+- **Legal/publishing entity:** Not supplied; this draft does not claim a company or legal entity.
 - **[OWNER TO CONFIRM]** Whether content receives a pre-publication review; who performs it, what is checked and how review dates are recorded. Do not claim expert review unless supported by named qualifications and actual review records.
 - **[OWNER TO CONFIRM]** Source selection and citation policy, including how sources are updated.
 - **[OWNER TO CONFIRM]** Whether AI-assisted drafting or editing is used and, if so, how factual checking is performed.
-- **[OWNER TO CONFIRM]** Contact channel and expected process for editorial questions.
+- **Contact channel:** The current `/contact/` page. The owner still needs to confirm who monitors submissions and what response process can be promised.
 - **[OWNER TO CONFIRM]** Whether content is updated on a schedule or only when issues are reported.
 

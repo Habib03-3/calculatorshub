@@ -1,3 +1,5 @@
+> **Implementation history:** This report records the policy-page implementation phase. For current test totals and release status, use `FINAL_REMEDIATION_REPORT.md` and `REMAINING_ISSUES.md`.
+
 # CalculatorsHub Policy Pages Implementation Report
 
 **Project:** CalculatorsHub  
@@ -49,7 +51,7 @@ Canonical values are generated from the existing `site.url` (`https://calcucalcu
 
 ## Verification
 
-- `npm test`: **89 passed, 0 failed**.
+- `npm test`: historical phase result **89 passed, 0 failed**; the current archive test result is recorded in `FINAL_REMEDIATION_REPORT.md`.
 - `npm ci`: **timed out** in this environment; dependency installation did not complete.
 - `npm run build`: **not completed**; `astro: not found` because the Astro dependency is not installed in the working environment.
 - Package manifest and lockfile were not intentionally changed; no dependency versions were changed.

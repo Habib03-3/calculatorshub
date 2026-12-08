@@ -32,6 +32,80 @@
         "Beam Deflection Calculator",
         "beam-deflection-calculator"
       ]
+    ],
+    "subcategories": [
+      {
+        "name": "Materials, paving and masonry",
+        "description": "Estimate paving layers, masonry units, mortar and related material quantities.",
+        "slugs": [
+          "asphalt-calculator",
+          "sand-calculator",
+          "concrete-block-calculator",
+          "brick-calculator",
+          "mortar-calculator",
+          "road-base-calculator",
+          "crushed-stone-calculator",
+          "paver-sand-calculator"
+        ]
+      },
+      {
+        "name": "Landscaping, drainage and water volume",
+        "description": "Plan landscape aggregates, drainage trenches, ponds, pools and tank capacity.",
+        "slugs": [
+          "pool-volume-calculator",
+          "tank-volume-calculator",
+          "pond-volume-calculator",
+          "river-rock-calculator",
+          "landscape-rock-calculator",
+          "rip-rap-calculator",
+          "stone-weight-calculator",
+          "french-drain-calculator"
+        ]
+      },
+      {
+        "name": "Fencing, framing and lumber",
+        "description": "Estimate fence layouts, posts, framing members, lumber and floor-joist counts.",
+        "slugs": [
+          "fence-calculator",
+          "fence-post-depth-calculator",
+          "framing-calculator",
+          "lumber-calculator",
+          "floor-joist-calculator"
+        ]
+      },
+      {
+        "name": "Roofing and structural geometry",
+        "description": "Review roof geometry and simplified structural estimates with their stated limitations.",
+        "slugs": [
+          "rafter-length-calculator",
+          "roof-truss-calculator",
+          "snow-load-calculator",
+          "beam-deflection-calculator",
+          "beam-load-calculator",
+          "retaining-wall-calculator",
+          "miter-angle-calculator"
+        ]
+      },
+      {
+        "name": "Walls, insulation and finishes",
+        "description": "Estimate wall coverings, batten layouts, insulation packages and deck finishes.",
+        "slugs": [
+          "siding-calculator",
+          "board-and-batten-calculator",
+          "insulation-calculator",
+          "wainscoting-calculator",
+          "shiplap-calculator",
+          "deck-stain-calculator"
+        ]
+      },
+      {
+        "name": "Area and project cost",
+        "description": "Convert area units and estimate a material cost from the entered rate.",
+        "slugs": [
+          "metal-roof-cost-calculator",
+          "square-yards-calculator"
+        ]
+      }
     ]
   },
   {

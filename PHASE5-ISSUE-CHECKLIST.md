@@ -1,3 +1,5 @@
+> **Historical report:** This document records an earlier phase and is superseded by `FINAL_REMEDIATION_REPORT.md` for the current source status. Use `TECHNICAL_SEO_VERIFICATION.md` and `REMAINING_ISSUES.md` for current verification and outstanding manual checks.
+
 # Phase 5 Issue Checklist
 
 **Audit date:** 2026-12-03  
