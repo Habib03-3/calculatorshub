@@ -4,7 +4,7 @@
 
 ## Purpose
 
-CalculatorsHub publishes calculator tools and explanatory material intended to make calculation methods, inputs, units and limitations easier to understand. The live project currently contains 50 calculator pages across construction, math, conversion, health and food categories.
+CalcucalculatorsHubs publishes calculator tools and explanatory material intended to make calculation methods, inputs, units and limitations easier to understand. The live project currently contains 50 calculator pages across construction, math, conversion, health and food categories.
 
 ## Content development
 

@@ -97,10 +97,10 @@ test('returns a safe error when Resend is not configured', async () => {
 });
 
 
-test('navigation replaces the duplicate Categories link with Blog and keeps the category dropdown', async () => {
+test('navigation removes Blog until articles are published and keeps the category dropdown', async () => {
   const fs = await import('node:fs');
   const layout = fs.readFileSync(new URL('../src/layouts/BaseLayout.astro', import.meta.url), 'utf8');
-  assert.match(layout, /href="\/blog\/">Blog/);
+  assert.doesNotMatch(layout, /href="\/blog\/">Blog/);
   assert.match(layout, /nav-dropdown/);
   assert.match(layout, /href="\/categories\/construction\/"/);
   assert.equal((layout.match(/>Categories</g) || []).length, 1);

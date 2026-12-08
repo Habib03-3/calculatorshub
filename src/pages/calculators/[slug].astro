@@ -11,7 +11,8 @@ export function getStaticPaths() {
 
 const { calculator: c } = Astro.props;
 const canonical = `${site.url}/calculators/${c.slug}/`;
-const related = (c.relatedSlugs || []).map(slug => calculators.find(item => item.slug === slug)).filter(Boolean).slice(0, 4);
+const ogImage = `${site.url}/og/${c.slug}.svg`;
+const related = (c.relatedSlugs || []).map(slug => calculators.find(item => item.slug === slug)).filter(Boolean).slice(0, 5);
 const defaults = Object.fromEntries(c.inputs.map(input => [input.key, input.default]));
 let sample = null;
 try { sample = calculate(c, defaults); } catch { sample = null; }
@@ -65,7 +66,36 @@ const mistakes = {
   wall_cover: 'Entering panel coverage as linear feet rather than square feet per unit, or counting openings inconsistently with the coverage figure.',
   psi_gpm: 'Entering upstream supply pressure instead of pressure drop across the valve, or using a Cv value for a different valve or fluid.',
 };
-const mistake = mistakes[c.profile] || `For the ${c.name.toLowerCase()}, verify the selected inputs, unit conventions, and model assumptions before using the estimate.`;
+const useCases = {
+  'sand-calculator': 'Use this estimate for a general sand layer or fill area; it does not select a sand grade or calculate compaction.',
+  'paver-sand-calculator': 'This page estimates a bedding layer beneath pavers. It is not a jointing-sand or polymeric-sand quantity calculator.',
+  'crushed-stone-calculator': 'Use this for a measured crushed-aggregate layer, such as a base or drainage fill; gradation and compaction are not inferred.',
+  'road-base-calculator': 'This estimate is for a compacted road or driveway sub-base layer. Confirm the specified aggregate blend and compaction requirements separately.',
+  'landscape-rock-calculator': 'This tool estimates decorative landscape-bed coverage and bulk quantity; it does not model a compacted structural base.',
+  'river-rock-calculator': 'Use this for rounded river-rock beds or decorative drainage areas. Rounded stone gradation and void space affect the selected bulk density.',
+  'stone-weight-calculator': 'This page emphasizes approximate weight for handling and transport planning, in addition to the calculated volume.',
+  'rip-rap-calculator': 'This estimate is for coarse rock armoring used to protect slopes or channels from erosion; hydraulic sizing and placement design are not calculated.',
+  'siding-calculator': 'This tool estimates exterior siding coverage units from wall area and product coverage; account for openings, trim and exposure separately.',
+  'shiplap-calculator': 'This page estimates shiplap board coverage for horizontal wall courses; board profile, reveal and starter/finish details are product-specific.',
+  'wainscoting-calculator': 'This estimate covers decorative lower-wall panels by stated product coverage; chair rails, panel layout and wall-height design are not inferred.',
+  'board-and-batten-calculator': 'This tool lays out vertical battens using on-center spacing and face width; openings, corner returns and trim may change the cut list.'
+};
+const useCase = useCases[c.slug];
+const slugMistakes = {
+  'sand-calculator': 'Using a depth in feet when the field expects inches, or assuming the tool selects sand type, moisture content or compaction.',
+  'paver-sand-calculator': 'Treating bedding depth as joint width, or using this bedding-layer estimate to order polymeric jointing sand.',
+  'crushed-stone-calculator': 'Using a loose-fill depth as the required compacted depth, or assuming the calculator accounts for aggregate gradation and compaction.',
+  'road-base-calculator': 'Using finished surface dimensions instead of the road-base footprint, or overlooking the specified compacted layer thickness.',
+  'landscape-rock-calculator': 'Using a density for a different decorative stone size or including a depth intended for a structural base layer.',
+  'river-rock-calculator': 'Selecting a bulk density that does not match rounded stone size, gradation or moisture, or entering depth in feet instead of inches.',
+  'stone-weight-calculator': 'Using solid-rock particle density instead of bulk density with voids, or confusing pounds with US short tons.',
+  'rip-rap-calculator': 'Treating the quantity estimate as hydraulic or erosion-control design, or choosing a layer depth without a site-specific placement specification.',
+  'siding-calculator': 'Using gross wall area without accounting for openings, or confusing a package coverage figure with linear board length.',
+  'shiplap-calculator': 'Ignoring the board reveal or effective face coverage, or using nominal board width instead of the installed coverage width.',
+  'wainscoting-calculator': 'Using the full wall height when only the lower-wall panel area is being covered, or overlooking rails and trim.',
+  'board-and-batten-calculator': 'Entering clear gaps instead of on-center spacing, or overlooking end battens, corners, openings and trim returns.'
+};
+const mistake = slugMistakes[c.slug] || mistakes[c.profile] || `For the ${c.name.toLowerCase()}, verify the selected inputs, unit conventions, and model assumptions before using the estimate.`;
 const crumbs = { '@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: [
   { '@type': 'ListItem', position: 1, name: 'Home', item: site.url + '/' },
   { '@type': 'ListItem', position: 2, name: c.category, item: site.url + `/categories/${c.categorySlug}/` },
@@ -74,12 +104,12 @@ const crumbs = { '@context': 'https://schema.org', '@type': 'BreadcrumbList', it
 const pageSchema = { '@context': 'https://schema.org', '@type': 'WebPage', name: c.name, description: c.metaDescription, url: canonical, isPartOf: { '@type': 'WebSite', name: 'CalcucalculatorsHubs', url: site.url } };
 const appSchema = { '@context': 'https://schema.org', '@type': 'WebApplication', name: c.name, description: c.metaDescription, url: canonical, applicationCategory: 'UtilitiesApplication', operatingSystem: 'Any (web browser)', inLanguage: 'en-US', isAccessibleForFree: true, offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' } };
 ---
-<BaseLayout title={c.seoTitle} description={c.metaDescription} canonical={canonical}>
+<BaseLayout title={c.seoTitle} description={c.metaDescription} canonical={canonical} ogImage={ogImage} ogImageAlt={`${c.name} calculator graphic`}>
   <script type="application/ld+json" set:html={JSON.stringify(pageSchema)} />
   <script type="application/ld+json" set:html={JSON.stringify(appSchema)} />
   <script type="application/ld+json" set:html={JSON.stringify(crumbs)} />
   <div class="container breadcrumb"><a href="/">Home</a><span>/</span><a href="/categories/">Categories</a><span>/</span><a href={`/categories/${c.categorySlug}/`}>{c.category}</a><span>/</span><span aria-current="page">{c.name}</span></div>
-  <section class="calculator-page-head"><div class="container"><span class="eyebrow">{c.category.toUpperCase()} CALCULATOR</span><h1>{c.name}</h1><p>{c.intro}</p></div></section>
+  <section class="calculator-page-head"><div class="container"><span class="eyebrow">{c.category.toUpperCase()} CALCULATOR</span><h1>{c.primaryKeyword || c.name}</h1><p>{c.intro}</p></div></section>
   <section class="container calculator-layout">
     <div class="calculator-panel">
       <div class="panel-heading"><div><span class="eyebrow">INTERACTIVE TOOL</span><h2>Enter your values</h2></div><span class="live-pill">Ready to calculate</span></div>
@@ -89,24 +119,28 @@ const appSchema = { '@context': 'https://schema.org', '@type': 'WebApplication',
       </form>
       <div id="calc-error" class="calc-error" role="alert" hidden></div>
       <section id="calc-result" class="calc-result" aria-live="polite" hidden><span class="eyebrow">YOUR RESULT</span><h3 id="result-primary"></h3><dl id="result-details"></dl><div class="result-actions"><button id="copy-result" class="button button-secondary" type="button" disabled>Copy result</button><button id="download-pdf" class="button button-primary" type="button">Download PDF</button><button id="share-result" class="button button-secondary" type="button">Share Result</button><span id="copy-status" class="copy-status" aria-live="polite"></span><span id="share-status" class="copy-status" role="status" aria-live="polite"></span></div></section>
-      <div class="formula-box"><h3>Formula used</h3><p>{c.formula}</p></div>
+
       <p class="muted small">Inputs are processed locally in your browser; this calculator does not require an account.</p>
     </div>
-    <aside class="calculator-aside"><div class="aside-card"><h2>About this calculator</h2><p>{sidebarDescription}</p><h3>Before you calculate</h3><ul>{c.inputs.map(input => <li data-field-summary-key={input.key} hidden={hiddenDefaultKeys.has(input.key)}>{input.label}{input.unit ? ` (${input.unit})` : ''}</li>)}</ul></div><div class="aside-note"><strong>Important limitation</strong><p>{c.disclaimer}</p></div></aside>
+    <aside class="calculator-aside"><div class="aside-card"><h2>About this calculator</h2><p>{sidebarDescription}</p><h3>Before you calculate</h3><ul>{c.inputs.map(input => <li data-field-summary-key={input.key} hidden={hiddenDefaultKeys.has(input.key)}>{input.label}{input.unit ? ` (${input.unit})` : ''}</li>)}</ul></div></aside>
   </section>
   <section class="section content-section"><div class="container narrow">
-    <h2>How to use the {c.name.toLowerCase()}</h2><ol>{c.steps.map(step => <li>{step}</li>)}</ol>
-    <h2>Inputs and measurement units</h2><p class="unit-guidance"><strong>Unit system:</strong> This calculator uses the units shown beside each input. It does not detect your location or automatically convert entered values. Convert measurements before calculating and check the displayed result units.</p><p>Use the units shown beside each field. The current example starts with: {inputSummary}.</p>
-    <h2>Formula and calculation method</h2><p>{c.formula}</p><p>The calculation uses the entered values and displays key intermediate quantities with the result. Review the assumptions carefully; an omitted variable is not automatically accounted for.</p>
+    <h2>How to use the {String(c.primaryKeyword || c.name).toLowerCase()}</h2><ol>{c.steps.map(step => <li>{step}</li>)}</ol>
+    {useCase && <p>{useCase}</p>}
+    <h2>Inputs and measurement units</h2><p class="unit-guidance">Enter {inputSummary}. Match each value to the unit shown beside its field; this tool does not detect your location or automatically convert entered values.</p>
+    <h2>Formula and calculation method</h2><p>{c.formula}</p>
     <h2>Worked example using the default inputs</h2>{sample ? <><p>{c.example}</p><p><strong>Calculated output:</strong> {sample.primary}.</p><ul>{sample.details.map(([label,value]) => <li><strong>{label}:</strong> {String(value)}</li>)}</ul></> : <p>{c.example}</p>}
+    {c.profile === 'million_lakh' && <><h2>Million, lakh and crore explained</h2><p>In the South Asian numbering system, 1 lakh is 100,000 and 1 crore is 10,000,000. Therefore, 1 crore = 10 million = 100 lakh.</p><table><thead><tr><th>Millions</th><th>Lakhs</th></tr></thead><tbody>{[1,2,5,10,50].map(value => <tr><td>{value}</td><td>{value * 10}</td></tr>)}</tbody></table></>}
     <h2>Understanding your result</h2><p>{c.interpretation}</p>
-    <h2>Common input mistakes</h2><p>{mistake}</p>
+    <h2>Common mistakes</h2><ul><li>{mistake}</li><li>Mixing measurement units without converting them first.</li><li>Using approximate or outside dimensions where the tool asks for inside, average, or finished dimensions.</li></ul>
     <h2>Frequently asked questions</h2><div class="faq-list">{c.faqs.map(faq => <details><summary>{faq.q}</summary><p>{faq.a}</p></details>)}</div>
     {c.profile === 'bodyfat' && <p class="source-note">Formula reference: <a href="https://www.nationalacademies.org/read/11511/chapter/7" rel="noopener noreferrer">National Academies review of DoD circumference-based body-fat equations</a>. This tool does not reproduce the Navy's official measurement and rounding workflow.</p>}
     {c.profile === 'heart' && <p class="source-note">Maximum-heart-rate estimate reference: <a href="https://pubmed.ncbi.nlm.nih.gov/11153730/" rel="noopener noreferrer">Tanaka, Monahan and Seals (2001)</a>. The age equation describes a population estimate and does not predict an individual's exact maximum heart rate. The heart-rate-reserve calculation is explained by <a href="https://www.mayoclinic.org/healthy-lifestyle/fitness/in-depth/exercise-intensity/art-20046887" rel="noopener noreferrer">Mayo Clinic</a>.</p>}
     {c.profile === 'glycemic' && <p class="source-note">Glycemic-load formula reference: <a href="https://glycemicindex.com/faqs/" rel="noopener noreferrer">University of Sydney Glycemic Index FAQ</a>. Results depend on the accuracy and preparation context of the entered GI and carbohydrate values.</p>}
     {c.profile === 'thaw' && <p class="source-note">Food-safety guidance: <a href="https://www.foodsafety.gov/food-safety-charts/meat-poultry-charts" rel="noopener noreferrer">FoodSafety.gov turkey thawing guidance</a>. Keep refrigerator temperature at 40°F or below; change cold water every 30 minutes; cook immediately after cold-water thawing.</p>}
     {c.profile === 'snow' && <p class="source-note">Reference context: <a href="https://www.iccsafe.org/wp-content/uploads/DemystifyingLoads_24IBC_ASCE7-22_EC-85122-Part1.pdf" rel="noopener noreferrer">ICC educational material on 2024 IBC / ASCE 7-22 snow loads</a>. Obtain site-specific ground snow load from the <a href="https://ascehazardtool.org/" rel="noopener noreferrer">ASCE Hazard Tool</a> and verify all applicable provisions in the adopted standard.</p>}
+    {['snow','beam','beam_load','roof_pitch','truss'].includes(c.profile) && <p class="engineering-warning"><strong>Engineering verification required:</strong> Verify this estimate with a licensed engineer before construction or structural use.</p>}
+    {['heart','bodyfat','glycemic'].includes(c.profile) && <div class="review-placeholder"><p><strong>Author:</strong> TODO — add named qualified author.</p><p><strong>Medical reviewer:</strong> TODO — add qualified reviewer.</p><p><strong>Last updated:</strong> December 8, 2026.</p></div>}
     <h2>Disclaimer</h2><p>{c.disclaimer}</p>
   </div></section>
   {related.length > 0 && <section class="section section-soft"><div class="container"><div class="section-heading"><div><span class="eyebrow">RELATED TOOLS</span><h2>Calculators related to {c.name.toLowerCase()}</h2></div><a class="text-link" href={`/categories/${c.categorySlug}/`}>View {c.category.toLowerCase()} category →</a></div><div class="calculator-grid">{related.map(calculator => <a class="calculator-card" data-cat={calculator.categorySlug} href={`/calculators/${calculator.slug}/`}><span class="card-category">{calculator.category}</span><h3>{calculator.name}</h3><p>{calculator.description}</p><span class="card-link">Open calculator →</span></a>)}</div></div></section>}

@@ -38,8 +38,8 @@ test('calculator pages state the unit-system and no automatic conversion behavio
 test('social preview metadata uses the existing optimized 1024px logo', () => {
   const layout = read('src/layouts/BaseLayout.astro');
   assert.match(layout, /og:image[^\n]*calcucalculatorshubs-logo-1024\.webp/);
-  assert.match(layout, /og:image:width" content="1024"/);
-  assert.match(layout, /og:image:height" content="576"/);
+  assert.match(layout, /og:image:width" content=\{ogImage \? "1200" : "1024"\}/);
+  assert.match(layout, /og:image:height" content=\{ogImage \? "630" : "576"\}/);
   assert.match(layout, /twitter:image[^\n]*calcucalculatorshubs-logo-1024\.webp/);
 });
 
@@ -61,10 +61,10 @@ test('editorial and correction policy proposals are clearly marked as drafts', (
 test('editorial and correction policy pages have unique SEO metadata, canonicals and one H1 each', () => {
   const editorial = read('src/pages/editorial-policy.astro');
   const correction = read('src/pages/content-correction-policy.astro');
-  assert.match(editorial, /title="Editorial Policy \| CalculatorsHub"/);
+  assert.match(editorial, /title="Editorial Policy \| CalcucalculatorsHubs"/);
   assert.match(editorial, /canonical=\{canonical\}/);
   assert.match(editorial, /const canonical = `\$\{site\.url\}\/editorial-policy\//);
-  assert.match(correction, /title="Content Correction Policy \| CalculatorsHub"/);
+  assert.match(correction, /title="Content Correction Policy \| CalcucalculatorsHubs"/);
   assert.match(correction, /canonical=\{canonical\}/);
   assert.match(correction, /const canonical = `\$\{site\.url\}\/content-correction-policy\//);
   for (const [name, source] of [['editorial', editorial], ['correction', correction]]) {

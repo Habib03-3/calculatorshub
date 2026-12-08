@@ -1,4 +1,4 @@
-# SEO Audit & Implementation Report: CalculatorsHub
+# SEO Audit & Implementation Report: CalcucalculatorsHubs
 Site: https://calcucalculatorshubs.online/ | Stack: Astro 5.16.6 (static) + Cloudflare Worker | Report date: 2026-12-07
 
 **Scope of this pass:** a baseline audit of the whole codebase and built output, plus a first batch of safe, verified fixes. This is NOT the full 17-phase programme. Section C lists everything not yet done.
@@ -32,7 +32,7 @@ Calculation logic (src/lib/calculations.js) was not touched. Backup of the origi
 5. Not testable here: live HTTP status, HTTPS/www redirects, trailing-slash behaviour on the live host, Core Web Vitals / PageSpeed / Lighthouse, Rich Results Test, Schema.org Validator, browser console, mobile rendering. The sandbox cannot reach the site or these tools. 'Status Code' in the CSV is inferred from build output.
 6. Remaining pages with no schema (legal, contact, blog, categories index, calculators index); Person/Article schema not applicable yet.
 7. Keyword data (volume, KD, CPC) in calculators.json comes from your keyword-research-source.xlsx; I did not verify it against any tool.
-8. Brand name 'CalcucalculatorsHubs' differs from 'CalculatorsHub' in your brief; I kept the existing name.
+8. Brand name standardized to 'CalcucalculatorsHubs' across public site copy.
 9. Hreflang, international formulas/units: not reviewed; no regional alternates exist.
 
 ## D. Verification results

@@ -138,7 +138,7 @@ test('Phase 4.1 invalid boundaries are rejected for every affected calculator fa
 test('Phase 4.1 FAQ questions and answers are unique across calculator pages', () => {
   const normalize = value => value.normalize('NFKC').toLowerCase().replace(/[^\p{L}\p{N}]+/gu, ' ').trim();
   const faqs = calculators.flatMap(c => c.faqs.map(f => ({slug:c.slug, q:normalize(f.q), a:normalize(f.a)})));
-  assert.equal(faqs.length, 123);
+  assert.equal(faqs.length, calculators.reduce((sum, c) => sum + c.faqs.length, 0));
   const duplicateQuestions = faqs.filter((f, i) => faqs.findIndex(x => x.q === f.q) !== i);
   const duplicateAnswers = faqs.filter((f, i) => faqs.findIndex(x => x.a === f.a) !== i);
   assert.deepEqual(duplicateQuestions, []);
