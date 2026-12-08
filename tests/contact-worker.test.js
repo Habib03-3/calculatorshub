@@ -35,6 +35,22 @@ test('rejects a missing or mismatched origin', async () => {
   assert.equal(response.status, 403);
 });
 
+test('accepts the configured public origin when Cloudflare exposes an internal request host', async () => {
+  const originalFetch = globalThis.fetch;
+  globalThis.fetch = async () => new Response(JSON.stringify({ id: 'proxied_origin_test' }), { status: 200 });
+  try {
+    const proxiedRequest = new Request('https://calculatorshub.workers.dev/api/contact', {
+      method: 'POST',
+      headers: { Origin: origin, 'Content-Type': 'application/json' },
+      body: JSON.stringify(valid)
+    });
+    const response = await worker.fetch(proxiedRequest, baseEnv);
+    assert.equal(response.status, 200);
+  } finally {
+    globalThis.fetch = originalFetch;
+  }
+});
+
 test('rejects contact submissions until an exact allowed origin is configured', async () => {
   const env = { ...baseEnv };
   delete env.ALLOWED_ORIGIN;

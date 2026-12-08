@@ -36,11 +36,19 @@ async function handleContact(request, env) {
     return json({ error: 'Method not allowed.' }, 405);
   }
 
-  const requestUrl = new URL(request.url);
   const origin = request.headers.get('Origin');
-  const expectedOrigin = `${requestUrl.protocol}//${requestUrl.host}`;
-  const configuredOrigin = (env.ALLOWED_ORIGIN || '').replace(/\/$/, '');
-  if (!configuredOrigin || !origin || origin !== expectedOrigin || origin !== configuredOrigin) {
+  let configuredOrigin = '';
+  let receivedOrigin = '';
+  try {
+    configuredOrigin = new URL(env.ALLOWED_ORIGIN || '').origin;
+    receivedOrigin = new URL(origin || '').origin;
+  } catch {
+    // Missing or malformed origins are rejected below.
+  }
+  // Validate the browser-supplied Origin against the explicitly configured site origin.
+  // Do not compare it with request.url: Cloudflare routing/proxy layers can expose a
+  // different internal host even when the browser submits from the correct public site.
+  if (!configuredOrigin || !origin || receivedOrigin !== configuredOrigin || origin !== receivedOrigin) {
     return json({ error: 'Request origin could not be verified.' }, 403);
   }
 
