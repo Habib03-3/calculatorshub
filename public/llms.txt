@@ -1,0 +1,26 @@
+# CalculatorsHub
+
+> CalculatorsHub provides free online calculators for everyday,
+> mathematical, construction, conversion, health, and food-related calculations.
+
+Website: https://calcucalculatorshubs.online/
+
+## Calculator Categories
+
+- Construction: https://calcucalculatorshubs.online/category/construction/
+- Math: https://calcucalculatorshubs.online/category/math/
+- Conversion: https://calcucalculatorshubs.online/category/conversion/
+- Health: https://calcucalculatorshubs.online/category/health/
+- Food: https://calcucalculatorshubs.online/category/food/
+
+## Main Pages
+
+- Homepage: https://calcucalculatorshubs.online/
+- About: https://calcucalculatorshubs.online/about/
+- Contact: https://calcucalculatorshubs.online/contact/
+- Editorial Policy: https://calcucalculatorshubs.online/editorial-policy/
+- Content Correction Policy: https://calcucalculatorshubs.online/content-correction-policy/
+
+## Publisher
+
+Habib Ullah
