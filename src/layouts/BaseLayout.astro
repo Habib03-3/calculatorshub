@@ -58,7 +58,13 @@ const socialImageType = ogImage ? 'image/svg+xml' : 'image/webp';
       </div>
     </header>
     <main id="main"><slot /></main>
-    <footer class="site-footer"><div class="container footer-grid"><div><a href="/" class="footer-brand">CalcucalculatorsHubs</a><p>Clear calculations. Practical answers.</p><p class="muted">Tools and estimates are provided for informational purposes.</p></div><div><h2>Explore</h2><a href="/calculators/">All Calculators</a><a href="/categories/construction/">Construction</a><a href="/categories/math/">Math</a><a href="/categories/conversion/">Conversion</a><a href="/categories/health/">Health</a><a href="/categories/food/">Food</a></div><div><h2>Company</h2><a href="/about/">About Us</a><a href="/contact/">Contact Us</a><a href="/privacy/">Privacy Policy</a><a href="/terms/">Terms</a><a href="/disclaimer/">Disclaimer</a><a href="/methodology/">Calculation Methodology</a><a href="/editorial-policy/">Editorial Policy</a><a href="/content-correction-policy/">Content Correction Policy</a></div></div><div class="container footer-bottom">© {new Date().getFullYear()} CalcucalculatorsHubs. All rights reserved.</div></footer>
+    <footer class="site-footer"><div class="container footer-grid"><div><a href="/" class="footer-brand">CalcucalculatorsHubs</a><p>Clear calculations. Practical answers.</p><p class="muted">Tools and estimates are provided for informational purposes.</p></div><div><h2>Explore</h2><a href="/calculators/">All Calculators</a><a href="/categories/construction/">Construction</a><a href="/categories/math/">Math</a><a href="/categories/conversion/">Conversion</a><a href="/categories/health/">Health</a><a href="/categories/food/">Food</a></div><div><h2>Company</h2><a href="/about/">About Us</a><a href="/contact/">Contact Us</a><a href="/privacy/">Privacy Policy</a><a href="/terms/">Terms</a><a href="/disclaimer/">Disclaimer</a><a href="/methodology/">Calculation Methodology</a><a href="/editorial-policy/">Editorial Policy</a><a href="/content-correction-policy/">Content Correction Policy</a></div></div><div class="container footer-bottom">© {new Date().getFullYear()} CalcucalculatorsHubs. All rights reserved.</div>
+      <div class="container" style="display:flex; justify-content:center; padding:16px 0;">
+        <a href="https://solvertools.com/tool/calcucalculatorshubs" aria-label="Listed on Solver Tools">
+          <img src="https://solvertools.com/assets/images/badge.png" alt="Listed on Solver Tools" height="54" loading="lazy" />
+        </a>
+      </div>
+    </footer>
     <script>
       const menu=document.querySelector('.menu-toggle'); const nav=document.querySelector('#main-nav');
       menu?.addEventListener('click',()=>{const open=menu.getAttribute('aria-expanded')==='true';menu.setAttribute('aria-expanded',String(!open));nav?.classList.toggle('is-open',!open)});
